@@ -1,0 +1,12 @@
+{
+  "label": "Bài Tập Python",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "slug": "/python-tutorials/python-exercises",
+    "description": "Dễ -> Trung bình -> Khó."
+  },
+  "customProps": {
+    "description": "Dễ -> Trung bình -> Khó."
+  }
+}

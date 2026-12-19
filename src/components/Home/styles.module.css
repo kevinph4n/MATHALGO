@@ -1,0 +1,390 @@
+/* untyped text: keeps its space, invisible */
+.rest {
+  visibility: hidden;
+}
+
+/* blinking caret (zero width) */
+.caret {
+  display: inline-block;
+  width: 0;
+  height: 1em;
+  margin-right: -2px;
+  border-right: 2px solid currentColor;
+  vertical-align: -0.12em;
+  animation: caretBlink 0.9s steps(1, end) infinite;
+}
+
+@keyframes caretBlink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* screen readers only */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}
+
+/* newest articles (home hero) */
+.newest {
+  width: 100%;
+  max-width: 650px;
+  padding: 1rem 1rem 0.5rem;
+  border: 1px solid var(--ma-line);
+  border-radius: 6px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  text-align: left;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1100px) {
+  .newest {
+    max-width: none;
+  }
+}
+
+.newestHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 0.3rem 0.35rem;
+}
+
+.newestTitle {
+  margin: 0;
+  font-family: var(--ma-font-mono);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ifm-font-color-secondary);
+}
+
+.newestAll {
+  font-family: var(--ma-font-mono);
+  font-size: 0.78rem;
+  color: var(--ifm-color-primary);
+  white-space: nowrap;
+}
+
+.newestAll:hover {
+  color: var(--ifm-color-primary-dark);
+}
+
+.newestList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.newestItem + .newestItem {
+  border-top: 1px solid var(--ma-line);
+}
+
+.newestRow {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 82px;
+  padding: 0.6rem 0.3rem;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.newestRow:hover,
+.newestRow:focus-visible {
+  background: color-mix(in srgb, var(--ifm-color-primary) 7%, transparent);
+  color: inherit;
+  text-decoration: none;
+}
+
+.newestAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 700;
+  user-select: none;
+}
+
+.newestMain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.newestTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.newestTime {
+  font-family: var(--ma-font-mono);
+  font-size: 0.7rem;
+  color: var(--ifm-font-color-secondary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.newestHeadline {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ifm-font-color-base);
+  overflow-wrap: anywhere;
+}
+
+.newestAuthor {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  color: var(--ifm-font-color-secondary);
+}
+
+.newestEmpty {
+  margin: 0;
+  padding: 1rem 0.3rem;
+  color: var(--ifm-font-color-secondary);
+}
+
+.skeleton {
+  display: block;
+  height: 46px;
+  border-radius: 6px;
+  background: var(--ma-line);
+}
+
+/* phones: no avatar, more room for the title */
+@media (max-width: 600px) {
+  .newestRow {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .newestRow .newestAvatar {
+    display: none;
+  }
+}
+
+/* ---------- MATHALGO: "ALGO" lật + đổi màu (FlipWordmark.js) ---------- */
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.flip {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  /* room for the full letters, clipped above / below */
+  padding: 0.04em 0 0.1em;
+  margin: -0.04em 0 -0.1em;
+  perspective: 600px;
+}
+
+.flipSizer {
+  visibility: hidden;
+}
+
+.flipWord {
+  position: absolute;
+  left: 0;
+  top: 0.04em;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+
+.flipA {
+  color: var(--ma-flip-a);
+}
+
+.flipB {
+  color: var(--ma-flip-b);
+}
+
+/* waiting below the box */
+.flipNext {
+  transform: translateY(105%) rotateX(-80deg);
+}
+
+/* lật: chữ cũ đi lên + ngửa ra sau, chữ mới từ dưới lên (650ms, đổi cùng ROLL_MS) */
+.flipRolling .flipCurrent {
+  animation: flipOut 650ms cubic-bezier(0.7, 0, 0.25, 1) forwards;
+}
+
+.flipRolling .flipNext {
+  animation: flipIn 650ms cubic-bezier(0.7, 0, 0.25, 1) forwards;
+}
+
+@keyframes flipOut {
+  to {
+    transform: translateY(-105%) rotateX(80deg);
+  }
+}
+
+@keyframes flipIn {
+  from {
+    transform: translateY(105%) rotateX(-80deg);
+  }
+  to {
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+/* glitch tagline (src/components/Home/GlitchLine.js) */
+.glitchLine {
+  position: relative;
+  display: inline-block;
+  /* the frame is drawn letter by letter (no kerning between spans): turn kerning off
+     for the real text too, so both have the same width and the last word never drops */
+  font-kerning: none;
+  font-variant-ligatures: none;
+}
+
+/* ghép 2 class cho chắc: lúc build, cssnano gộp các rule "visibility: hidden" lại rồi dời lên trước,
+   nếu chỉ ghi .glitchRealHidden thì .glitchReal { visibility: visible } đứng sau sẽ thắng, chữ thật hiện sẵn từ đầu */
+.glitchReal.glitchRealHidden {
+  visibility: hidden;
+}
+
+/* frame drawn on top of the (hidden) real text, same line breaks
+   (a little extra room on the right: rounding can never push the last word down) */
+.glitchLayer {
+  position: absolute;
+  inset: 0 -0.4em 0 0;
+  white-space: pre-wrap;
+}
+
+.glitchNoise {
+  color: var(--ifm-color-primary);
+}
+
+.glitchWait {
+  visibility: hidden;
+}
+
+/* noise letter drawn on top of its hidden real letter: the line never re-wraps */
+.glitchSlot {
+  position: relative;
+  display: inline-block;
+}
+
+.glitchSlot .glitchNoise {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* shake + split colors, same as the page transition wordmark */
+.glitchActive {
+  animation: glitchJitter 60ms steps(2) infinite;
+  text-shadow: 2px 0 rgba(201, 184, 255, 0.85), -2px 0 rgba(243, 195, 163, 0.75);
+}
+
+@keyframes glitchJitter {
+  0% {
+    transform: translate(-2.5px, 0);
+  }
+  50% {
+    transform: translate(2.5px, -1px);
+  }
+  100% {
+    transform: translate(-1px, 1px);
+  }
+}
+
+/* every few flickers: harder shake + slant, like a torn video frame */
+.glitchBig {
+  animation: glitchTear 50ms steps(2) infinite;
+  text-shadow: 3px 0 rgba(201, 184, 255, 0.9), -3px 0 rgba(243, 195, 163, 0.8);
+}
+
+@keyframes glitchTear {
+  0% {
+    transform: translate(-5px, 1px) skewX(-8deg);
+  }
+  50% {
+    transform: translate(4px, -1px) skewX(6deg);
+  }
+  100% {
+    transform: translate(-2px, 0) skewX(-3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitchActive,
+  .glitchBig {
+    animation: none;
+    text-shadow: none;
+  }
+}
+
+/* con moth viết bằng code C++ (src/components/Home/BinaryMoth.js, chương trình ở mothPrograms.js): cột phải hero */
+.moth {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  /* to hơn cột (400px), lệch sang trái vào khoảng trống giữa 2 cột để kg tràn ra mép phải màn hình */
+  width: clamp(520px, 46vw, 720px);
+  aspect-ratio: 200 / 110;
+  transform: translate(-64%, -50%);
+  pointer-events: none;
+  /* màu chữ code: thường / từ khoá / số / chú thích / đầu bút (đang gõ) */
+  --moth-color: #1d1b24;
+  --moth-kw: #6d5bd0; /* oải hương */
+  --moth-num: #d0764f; /* đào đất, như ALGO */
+  --moth-com: #8a8496;
+  --moth-fresh: #000000;
+}
+
+[data-theme='dark'] .moth {
+  --moth-color: #a9dcc6; /* mint */
+  --moth-kw: #c9b8ff;
+  --moth-num: #f3c3a3;
+  --moth-com: #77748a;
+  --moth-fresh: #ffffff;
+}
+
+/* only on wide screens: on phones the box is full width and the moth would sit under the text */
+@media (max-width: 1099px) {
+  .moth {
+    display: none;
+  }
+}

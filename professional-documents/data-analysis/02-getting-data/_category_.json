@@ -1,0 +1,12 @@
+{
+  "label": "Lấy Dữ Liệu",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "slug": "/data-analysis/getting-data",
+    "description": "Kéo data từ file, database, API và website."
+  },
+  "customProps": {
+    "description": "Kéo data từ file, database, API và website."
+  }
+}

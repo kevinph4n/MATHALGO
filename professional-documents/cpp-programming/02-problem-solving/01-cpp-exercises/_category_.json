@@ -1,0 +1,12 @@
+{
+  "label": "Bài Tập C++",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "slug": "/cpp-programming/cpp-exercises",
+    "description": "Dễ -> Trung bình -> Khó."
+  },
+  "customProps": {
+    "description": "Dễ -> Trung bình -> Khó."
+  }
+}

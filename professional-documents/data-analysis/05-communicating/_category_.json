@@ -1,0 +1,12 @@
+{
+  "label": "Trình Bày Kết Quả",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "slug": "/data-analysis/communicating",
+    "description": "Biến phân tích thành một câu chuyện dễ hiểu, kèm một mini project từ đầu tới cuối."
+  },
+  "customProps": {
+    "description": "Biến phân tích thành một câu chuyện dễ hiểu, kèm một mini project từ đầu tới cuối."
+  }
+}

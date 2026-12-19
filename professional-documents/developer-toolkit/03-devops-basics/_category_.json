@@ -1,0 +1,12 @@
+{
+  "label": "DevOps Cơ Bản",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "slug": "/developer-toolkit/devops-basics",
+    "description": "Quản lý cấu hình, Git, CI/CD và đưa app lên cloud."
+  },
+  "customProps": {
+    "description": "Quản lý cấu hình, Git, CI/CD và đưa app lên cloud."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "label": "Khám Phá và Trực Quan Hóa",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "slug": "/data-analysis/exploring-visualizing",
+    "description": "EDA, biểu đồ và chút thống kê để đọc chúng cho đúng."
+  },
+  "customProps": {
+    "description": "EDA, biểu đồ và chút thống kê để đọc chúng cho đúng."
+  }
+}

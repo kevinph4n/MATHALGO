@@ -1,0 +1,12 @@
+{
+  "label": "Luyện Giải Bài",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "slug": "/python-tutorials/problem-solving",
+    "description": "Bài tập Python từ dễ tới khó, rồi tới các bài DSA."
+  },
+  "customProps": {
+    "description": "Bài tập Python từ dễ tới khó, rồi tới các bài DSA."
+  }
+}

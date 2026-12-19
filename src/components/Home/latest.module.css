@@ -1,0 +1,200 @@
+/* trang chủ: mục "Bài viết mới" (LatestArticles.js) */
+.section {
+  padding: 3.5rem 1rem 1rem;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.kicker {
+  margin-bottom: 0.35rem;
+  font-family: var(--ma-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--ifm-color-primary);
+}
+
+.title {
+  margin: 0 0 0.4rem;
+  font-family: var(--ifm-heading-font-family);
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+.all {
+  font-family: var(--ma-font-mono);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.intro {
+  max-width: 720px;
+  margin: 0 0 1.5rem;
+  font-family: var(--ma-font-serif);
+  color: var(--ifm-font-color-secondary);
+}
+
+.intro p {
+  margin: 0 0 0.5rem;
+}
+
+.intro p:last-child {
+  margin-bottom: 0;
+}
+
+.notice {
+  padding: 1.5rem 1rem;
+  border: 1px dashed var(--ma-line);
+  border-radius: 6px;
+  text-align: center;
+  color: var(--ifm-font-color-secondary);
+}
+
+/* 3 cột trên máy tính, 2 trên tablet, 1 trên điện thoại */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 1.15rem 1.2rem 1.1rem;
+  border: 1px solid var(--ma-line);
+  border-top-width: 4px;
+  border-radius: 6px;
+  background: var(--ifm-background-surface-color);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* viền trên pastel xoay vòng, giống thẻ "Khám phá thêm" */
+.card:nth-child(4n + 1) { border-top-color: var(--ma-lavender-soft); }
+.card:nth-child(4n + 2) { border-top-color: var(--ma-peach); }
+.card:nth-child(4n + 3) { border-top-color: var(--ma-mint); }
+.card:nth-child(4n + 4) { border-top-color: var(--ma-butter); }
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--ifm-color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -18px var(--ifm-color-primary);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cardDate {
+  font-family: var(--ma-font-mono);
+  font-size: 0.75rem;
+  color: var(--ifm-font-color-secondary);
+}
+
+.cardTitle {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+/* cả thẻ bấm được */
+.cardTitle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+}
+
+.cardTitle:hover {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.cardAbstract {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-family: var(--ma-font-serif);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ifm-font-color-secondary);
+}
+
+.cardAuthor {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.3rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.25rem;
+}
+
+.write {
+  padding: 0.55rem 1.1rem;
+  border: 1.5px dashed var(--ifm-color-primary);
+  border-radius: 4px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.write:hover {
+  background: color-mix(in srgb, var(--ifm-color-primary) 10%, transparent);
+  text-decoration: none;
+}
+
+/* đang tải */
+.cardSkeleton {
+  min-height: 170px;
+}
+
+.skeletonLine {
+  display: block;
+  height: 0.8rem;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--ma-line) 25%, color-mix(in srgb, var(--ma-line) 40%, transparent) 50%, var(--ma-line) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonLine { animation: none; }
+  .card { transition: none; }
+}

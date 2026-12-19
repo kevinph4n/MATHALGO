@@ -1,0 +1,12 @@
+{
+  "label": "Python Cơ Bản",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "slug": "/python-tutorials/basics",
+    "description": "Cú pháp, cấu trúc dữ liệu, hàm, file và class: đủ để tự viết chương trình thật."
+  },
+  "customProps": {
+    "description": "Cú pháp, cấu trúc dữ liệu, hàm, file và class: đủ để tự viết chương trình thật."
+  }
+}

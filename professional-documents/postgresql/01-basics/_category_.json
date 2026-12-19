@@ -1,0 +1,12 @@
+{
+  "label": "PostgreSQL Cơ Bản",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "slug": "/postgresql/basics",
+    "description": "Những thứ cần biết: bảng, kiểu dữ liệu và câu query SQL."
+  },
+  "customProps": {
+    "description": "Những thứ cần biết: bảng, kiểu dữ liệu và câu query SQL."
+  }
+}

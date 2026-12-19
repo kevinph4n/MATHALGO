@@ -1,0 +1,245 @@
+/* folder cards */
+.grid {
+  display: grid;
+  /* auto-fit: few courses stretch to fill the row instead of leaving empty columns */
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 16px;
+  background: var(--ifm-background-surface-color);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  color: inherit;
+  text-decoration: none;
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  transform: translateY(-2px);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* cover */
+.cover {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--ifm-color-emphasis-200);
+}
+
+.coverImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coverPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #0f766e, #1e3a8a);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* text */
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.8rem 0.4rem 0.4rem;
+}
+
+.provider {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.providerLogo {
+  width: 30px;
+  height: 30px;
+  padding: 3px;
+  border-radius: 6px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.description {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.meta {
+  margin-top: auto;
+  font-size: 0.8rem;
+  color: var(--ifm-color-emphasis-600);
+}
+
+/* folder index list (src/theme/DocCardList) */
+.docList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* document cards inside a folder (src/theme/DocCard) */
+.docCard {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+  background: var(--ifm-background-surface-color);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.docCard:hover {
+  color: inherit;
+  text-decoration: none;
+  border-color: var(--ifm-color-primary);
+}
+
+.docIndex {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 8px;
+  background: var(--ifm-color-emphasis-200);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--ifm-color-primary);
+}
+
+.docText {
+  min-width: 0;
+}
+
+.docTitle {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+
+.docDescription {
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--ifm-color-emphasis-700);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* ===== dòng bài / thư mục (giống 1 dòng Bài viết) ===== */
+.docRow {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 1rem;
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.docRow:hover,
+.docRow:focus-visible {
+  background: var(--ifm-hover-overlay);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.docRow .docIndex {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+
+.docCount {
+  font-size: 0.85rem;
+  color: var(--ifm-font-color-secondary);
+  white-space: nowrap;
+}
+
+/* bài đã "Đánh dấu đã hoàn thành" (src/lib/lessonProgress.js): vòng số thành dấu tích xanh + nhãn bên phải */
+.docRow .docIndexDone {
+  background: #2f8f63;
+  color: #fff;
+}
+
+[data-theme='dark'] .docRow .docIndexDone {
+  background: #4fbf8a;
+  color: #0f1f17;
+}
+
+.docDone {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(47, 143, 99, 0.12);
+  color: #2f8f63;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+[data-theme='dark'] .docDone {
+  background: rgba(79, 191, 138, 0.15);
+  color: #4fbf8a;
+}
+
+.docRowThumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+@media (max-width: 720px) {
+  .docRow {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    padding: 0.65rem 0.8rem;
+  }
+
+  .docRow .docIndex,
+  .docRowThumb {
+    width: 38px;
+    height: 38px;
+  }
+}

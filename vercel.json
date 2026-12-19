@@ -1,0 +1,108 @@
+{
+  "redirects": [
+    {
+      "source": "/cv-builder",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/read",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "(?<id>\\d{1,15})"
+        },
+        {
+          "type": "query",
+          "key": "v",
+          "value": "(?<v>\\d{1,6}\\.\\d{1,6}\\.\\d{1,6})"
+        }
+      ],
+      "destination": "/articles/:id/v/:v",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/read",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "(?<id>\\d{1,15})"
+        }
+      ],
+      "destination": "/articles/:id",
+      "statusCode": 301
+    },
+    {
+      "source": "/setup",
+      "destination": "/professional-documents/developer-toolkit",
+      "permanent": true
+    },
+    {
+      "source": "/setup/windows",
+      "destination": "/professional-documents/developer-toolkit/setup-windows",
+      "permanent": true
+    },
+    {
+      "source": "/setup/windows/:slug",
+      "destination": "/professional-documents/developer-toolkit/setup-windows/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/setup/macos",
+      "destination": "/professional-documents/developer-toolkit/setup-macos",
+      "permanent": true
+    },
+    {
+      "source": "/setup/macos/:slug",
+      "destination": "/professional-documents/developer-toolkit/setup-macos/:slug",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/articles/:id(\\d{1,15})",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/articles/:id(\\d{1,15})/",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/articles/:id(\\d{1,15})/v/:v",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/articles/:id(\\d{1,15})/v/:v/",
+      "destination": "/404.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        },
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.posthog.com; worker-src 'self' blob:; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+        }
+      ]
+    }
+  ]
+}

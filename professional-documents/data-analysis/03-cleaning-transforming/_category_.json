@@ -1,0 +1,12 @@
+{
+  "label": "Làm Sạch và Biến Đổi",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "slug": "/data-analysis/cleaning-transforming",
+    "description": "Dọn data lộn xộn, rồi biến nó về đúng dạng câu hỏi cần."
+  },
+  "customProps": {
+    "description": "Dọn data lộn xộn, rồi biến nó về đúng dạng câu hỏi cần."
+  }
+}

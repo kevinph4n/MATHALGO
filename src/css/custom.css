@@ -1,0 +1,188 @@
+/* global styles */
+
+/* ===== theme: Đêm Oải Hương (đổi màu / font ở đây) ===== */
+/* font: Google Fonts, khai báo ở docusaurus.config.js (stylesheets) */
+:root {
+  /* màu chính: oải hương */
+  --ifm-color-primary: #6d5bd0;
+  --ifm-color-primary-dark: #5e4bc7;
+  --ifm-color-primary-darker: #5947bd;
+  --ifm-color-primary-darkest: #4a3aa0;
+  --ifm-color-primary-light: #7e6ed6;
+  --ifm-color-primary-lighter: #8677d9;
+  --ifm-color-primary-lightest: #9d91e1;
+
+  /* nền + chữ */
+  --ifm-background-color: #f3f1f6;
+  --ifm-background-surface-color: #fbfafd;
+  --ifm-font-color-base: #1d1b24;
+  --ifm-navbar-background-color: #f3f1f6;
+  --ifm-footer-background-color: #1d1b24;
+  --ifm-toc-border-color: #dedae7;
+  --ifm-hr-border-color: #dedae7;
+
+  /* cỡ chữ gốc cả web: 15px (mặc định 16px), mọi rem co theo */
+  --ifm-font-size-base: 93.75%;
+
+  /* font */
+  --ifm-font-family-base: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ifm-heading-font-family: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --ma-font-serif: 'Literata', Georgia, serif;
+  --ma-font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* nút bo góc ít (kiểu Odylytics) */
+  --ifm-button-border-radius: 4px;
+
+  /* màu pastel phụ: nhãn, thẻ, ảnh bìa */
+  --ma-line: #dedae7;
+  --ma-ink-on-pastel: #24212c;
+  --ma-lavender-soft: #d9cffb;
+  --ma-peach: #f6d2bd;
+  --ma-mint: #cfe7dc;
+  --ma-butter: #f1e3b5;
+  --ma-sky: #cfe0f2;
+
+  /* chữ "Algo" ở trang chủ lật qua lại giữa 2 màu này (chế độ sáng) */
+  --ma-flip-a: #6d5bd0; /* oải hương đậm */
+  --ma-flip-b: #d0764f; /* đào đất */
+
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #c9b8ff;
+  --ifm-color-primary-dark: #b39dff;
+  --ifm-color-primary-darker: #a890ff;
+  --ifm-color-primary-darkest: #8a6cff;
+  --ifm-color-primary-light: #d6c8ff;
+  --ifm-color-primary-lighter: #ddd1ff;
+  --ifm-color-primary-lightest: #ebe4ff;
+
+  --ifm-background-color: #121216;
+  --ifm-background-surface-color: #1a1a20;
+  --ifm-font-color-base: #ece8e1;
+  --ifm-navbar-background-color: #121216;
+  --ifm-footer-background-color: #0d0d10;
+  --ifm-toc-border-color: #2a2a33;
+  --ifm-hr-border-color: #2a2a33;
+
+  --ma-line: #2a2a33;
+  --ma-ink-on-pastel: #17141f;
+  --ma-lavender-soft: #c9b8ff;
+  --ma-peach: #f3c3a3;
+  --ma-mint: #a9dcc6;
+  --ma-butter: #efdc9e;
+  --ma-sky: #a8cdf0;
+
+  /* chữ "Algo" lật qua lại giữa 2 màu này (chế độ tối, khác chế độ sáng) */
+  --ma-flip-a: #f3c3a3; /* đào */
+  --ma-flip-b: #a9dcc6; /* mint */
+
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* chữ trên nút màu chính: tối trên nền oải hương nhạt (dark mode)
+   nút viền (outline) thì không: nền trong suốt, chữ tối sẽ bị chìm */
+[data-theme='dark'] .button--primary:not(.button--outline) {
+  color: #17141f;
+}
+
+/* tiêu đề: chữ đậm, khít */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+/* navbar: viền mảnh thay vì bóng */
+.navbar {
+  box-shadow: none;
+  border-bottom: 1px solid var(--ma-line);
+}
+
+/* mobile navbar: hide right logo link */
+@media (max-width: 996px) {
+  .navbar__items--right .navbar__item[href*="mathalgo"],
+  .navbar__items--right a[class*="mathalgo"],
+  .navbar__items--right .navbar__item:has(img) {
+    display: none !important;
+  }
+}
+
+/* mobile sidebar alignment */
+.navbar-sidebar .menu__list {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+  box-sizing: border-box !important;
+}
+
+.navbar-sidebar .menu__list-item {
+  margin: 4px 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+/* sidebar link reset */
+.navbar-sidebar .menu__link {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  padding: 10px 12px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: 8px !important;
+  font-size: 1rem !important;
+  position: static !important;
+  transform: none !important;
+  left: 0 !important;
+}
+
+/* sidebar mathalgo link highlight */
+.navbar-sidebar .menu__link[href*="mathalgo"] {
+  border: 1px solid #333 !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  margin-top: 6px !important;
+  margin-bottom: 6px !important;
+}
+
+/* navbar logo: cropped image, a bit taller so the handwriting is readable */
+.navbar__logo {
+  height: 2.2rem;
+}
+
+/* link ngoài trong bài viết: tên miền nhỏ bên cạnh, link bị chặn gạch ngang (src/lib/linkSafety.js) */
+.ma-link-host {
+  font-size: 0.75em;
+  color: var(--ifm-font-color-secondary);
+  white-space: nowrap;
+}
+
+.ma-link-blocked {
+  text-decoration: line-through;
+  color: var(--ifm-font-color-secondary);
+  cursor: help;
+}
+
+/* navbar laptop nhỏ (997-1279px): chữ menu kg bị xuống 2 dòng */
+.navbar__item,
+.navbar__link {
+  white-space: nowrap;
+}
+
+@media (min-width: 997px) and (max-width: 1279px) {
+  .navbar__items .navbar__item {
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+    font-size: 0.86rem;
+  }
+
+  .navbar__title {
+    display: none;
+  }
+
+  .navbar__items--right a[href*='facebook'] {
+    display: none;
+  }
+}

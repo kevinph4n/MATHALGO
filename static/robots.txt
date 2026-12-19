@@ -1,0 +1,12 @@
+# MathAlgo
+User-agent: *
+Allow: /
+Disallow: /articles/write
+Disallow: /articles/review
+Disallow: /articles/deleted
+Disallow: /articles/images
+Disallow: /profile
+Disallow: /login
+Disallow: /reset-password
+
+Sitemap: https://www.mathalgo.com/sitemap.xml

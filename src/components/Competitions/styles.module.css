@@ -1,0 +1,111 @@
+/* category badge colors */
+.category_hackathon {
+  background: var(--ma-lavender-soft);
+}
+
+.category_cp {
+  background: var(--ma-sky);
+}
+
+.category_others {
+  background: var(--ifm-color-emphasis-300);
+}
+
+/* list (doubled class: beats Articles .row) */
+.row.row {
+  grid-template-columns: 42px minmax(0, 1fr) 20px 90px 104px;
+}
+
+/* no views column (SHOW_VIEW_COUNT = false) */
+.row.row.rowNoViews {
+  grid-template-columns: 42px minmax(0, 1fr) 20px 104px;
+}
+
+.itemClosed {
+  opacity: 0.6;
+}
+
+.closed {
+  color: #d9363e;
+  font-weight: 700;
+}
+
+/* posters */
+.posters {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--ifm-color-emphasis-200);
+}
+
+/* facts */
+.facts {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.25rem 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 10px;
+  background: var(--ifm-color-emphasis-100);
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.fact dt {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.fact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* deadline status */
+.status {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0 0.45rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  vertical-align: 1px;
+}
+
+.status_open {
+  background: #2f9e5b;
+}
+
+.status_closed {
+  background: #d9363e;
+}
+
+.actions {
+  margin-top: 1.75rem;
+}
+
+/* responsive */
+@media (max-width: 720px) {
+  .row.row {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .fact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+}

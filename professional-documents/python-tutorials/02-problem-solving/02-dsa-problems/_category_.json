@@ -1,0 +1,12 @@
+{
+  "label": "Bài Toán DSA",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "slug": "/python-tutorials/dsa-problems",
+    "description": "Nắm pattern trước, rồi giải bài từ dễ tới trung bình."
+  },
+  "customProps": {
+    "description": "Nắm pattern trước, rồi giải bài từ dễ tới trung bình."
+  }
+}

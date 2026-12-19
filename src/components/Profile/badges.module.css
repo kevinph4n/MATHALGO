@@ -1,0 +1,91 @@
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.role,
+.rank {
+  display: inline-block;
+  padding: 0.12rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: default;
+}
+
+/* ---------- roles: solid color, square corners, icon (đổi màu ở đây) ---------- */
+.role {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  border: 1.5px solid transparent;
+  background: #64748b;
+  color: #fff;
+}
+
+.roleIcon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: 0.35em;
+}
+
+.roleIcon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.role_admin { background: #0f766e; }
+.role_reviewer { background: #4f46e5; }
+.role_writer { background: #b45309; }
+.role_problem_setter { background: #be123c; }
+.role_developer { background: #475569; }
+.role_media { background: #0284c7; }
+
+/* ---------- ranks: filled, Codeforces colors ---------- */
+.rank {
+  --rank-color: #808080;
+  border: 1.5px solid var(--rank-color);
+  background: color-mix(in srgb, var(--rank-color) 16%, transparent);
+  color: var(--rank-color);
+}
+
+[data-theme='dark'] .rank {
+  background: color-mix(in srgb, var(--rank-color) 24%, transparent);
+}
+
+.rank_newbie { --rank-color: #808080; }
+.rank_pupil { --rank-color: #008000; }
+.rank_specialist { --rank-color: #03a89e; }
+.rank_expert { --rank-color: #0000ff; }
+.rank_candidate { --rank-color: #aa00aa; }
+.rank_master { --rank-color: #ff8c00; }
+.rank_grandmaster { --rank-color: #ff0000; }
+.rank_legendary { --rank-color: #ff0000; }
+
+/* dark mode: lighter shades so the text stays readable */
+[data-theme='dark'] .rank_newbie { --rank-color: #b0b0b0; }
+[data-theme='dark'] .rank_pupil { --rank-color: #4cc94c; }
+[data-theme='dark'] .rank_specialist { --rank-color: #3fd2c7; }
+[data-theme='dark'] .rank_expert { --rank-color: #6b8cff; }
+[data-theme='dark'] .rank_candidate { --rank-color: #d16ad1; }
+[data-theme='dark'] .rank_master { --rank-color: #ffa94d; }
+[data-theme='dark'] .rank_grandmaster { --rank-color: #ff5c5c; }
+[data-theme='dark'] .rank_legendary { --rank-color: #ff5c5c; }
+
+/* legendary: first letter black (white in dark mode), like Codeforces */
+.legendFirst {
+  color: #000;
+}
+
+[data-theme='dark'] .legendFirst {
+  color: #fff;
+}

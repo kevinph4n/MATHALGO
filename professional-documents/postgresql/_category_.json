@@ -1,0 +1,13 @@
+{
+  "label": "Cơ Sở Dữ Liệu Backend bằng PostgreSQL",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "slug": "/postgresql",
+    "description": "Từ SQL cơ bản tới một database an toàn: thiết kế, deploy lên Supabase, rồi khóa chặt bằng RLS."
+  },
+  "customProps": {
+    "description": "SQL cơ bản, thiết kế database, deploy lên Supabase và Row Level Security.",
+    "image": "img/documents/postgresql.jpg"
+  }
+}

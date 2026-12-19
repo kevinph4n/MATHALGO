@@ -1,0 +1,13 @@
+{
+  "label": "Setup cho Windows",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "slug": "/developer-toolkit/setup-windows",
+    "description": "Cài đặt công cụ trên Windows: C/C++, Python, Jupyter Notebook, Docker,..."
+  },
+  "customProps": {
+    "description": "C/C++, Python, Jupyter Notebook, Docker,... trên Windows.",
+    "image": "img/setup/for-Windows.png"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "label": "Bắt Đầu",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "slug": "/data-analysis/getting-started",
+    "description": "Data analysis là gì, quy trình làm, và load dataset đầu tiên vào pandas."
+  },
+  "customProps": {
+    "description": "Data analysis là gì, quy trình làm, và load dataset đầu tiên vào pandas."
+  }
+}

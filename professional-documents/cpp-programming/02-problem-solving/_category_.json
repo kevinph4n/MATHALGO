@@ -1,0 +1,12 @@
+{
+  "label": "Luyện Giải Bài",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "slug": "/cpp-programming/problem-solving",
+    "description": "Bài tập C++ từ dễ tới khó, rồi tới các bài DSA."
+  },
+  "customProps": {
+    "description": "Bài tập C++ từ dễ tới khó, rồi tới các bài DSA."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "label": "Lập Trình C/C++",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "slug": "/cpp-programming",
+    "description": "Khóa học này của MathAlgo cung cấp cho bạn những kiến thức thực chiến nhất, từ Lập trình C cho đến Lập trình C++ và Lập trình Robot / Vi điều khiển.\n\nPhần kiến thức được đảm bảo bởi những thành viên xuất thân từ các CLB STEM, VNU - HCMUT (Bách Khoa) các ngành Điện - Điện tử, Cơ điện tử và VNU - HCMUS (KHTN) các ngành Toán, Khoa học Máy tính, Khoa học Dữ liệu."
+  },
+  "customProps": {
+    "description": "Khóa học này của MathAlgo cung cấp cho bạn những kiến thức thực chiến nhất, từ Lập trình C cho đến Lập trình C++ và Lập trình Robot / Vi điều khiển.\n\nPhần kiến thức được đảm bảo bởi những thành viên xuất thân từ các CLB STEM, VNU - HCMUT (Bách Khoa) các ngành Điện - Điện tử, Cơ điện tử và VNU - HCMUS (KHTN) các ngành Toán, Khoa học Máy tính, Khoa học Dữ liệu.",
+    "image": "img/documents/cpp-programming.jpg"
+  }
+}

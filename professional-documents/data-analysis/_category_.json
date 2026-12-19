@@ -1,0 +1,13 @@
+{
+  "label": "Phân Tích Dữ Liệu bằng Python",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "slug": "/data-analysis",
+    "description": "Từ một câu hỏi tới kết luận rõ ràng: lấy data, làm sạch, khám phá, trực quan hóa và trình bày với pandas."
+  },
+  "customProps": {
+    "description": "Lấy data, làm sạch, khám phá, vẽ biểu đồ với pandas, tới mini project.",
+    "image": "img/documents/data-analysis.jpg"
+  }
+}

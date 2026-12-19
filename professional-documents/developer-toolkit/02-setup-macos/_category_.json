@@ -1,0 +1,13 @@
+{
+  "label": "Setup cho macOS",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "slug": "/developer-toolkit/setup-macos",
+    "description": "Cài đặt công cụ trên macOS: C/C++, Python,..."
+  },
+  "customProps": {
+    "description": "C/C++, Python,... trên macOS.",
+    "image": "img/setup/for-macOS.png"
+  }
+}

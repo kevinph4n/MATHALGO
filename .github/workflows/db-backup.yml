@@ -1,0 +1,78 @@
+# backup database Supabase mỗi đêm (miễn phí, chạy trên GitHub Actions)
+#
+# vì sao cần: Supabase gói Free KHÔNG có backup tự động. Mất DB = mất tài khoản + bài viết + mọi phiên bản.
+# repo này PUBLIC -> artifact ai cũng tải được -> file dump BẮT BUỘC mã hoá (AES-256) trước khi upload.
+# chạy mỗi ngày nên DB luôn có hoạt động (giúp project Free kg bị tạm dừng vì 7 ngày kg ai dùng).
+#
+# cài 1 lần (Settings > Secrets and variables > Actions > New repository secret):
+#   SUPABASE_DB_URL    chuỗi kết nối "Session pooler" (Supabase > Connect), dạng
+#                      postgresql://postgres.<ref>:<mật-khẩu>@aws-0-<region>.pooler.supabase.com:5432/postgres
+#                      (kg dùng "Direct connection": GitHub kg có IPv6)
+#   BACKUP_PASSPHRASE  mật khẩu mã hoá >= 20 ký tự, cất ở chỗ an toàn (mất nó = kg mở được backup)
+# khôi phục: xem supabase/BACKUP.md
+
+name: DB backup
+
+on:
+  schedule:
+    - cron: '17 19 * * *' # 02:17 giờ Việt Nam mỗi ngày
+  workflow_dispatch: # chạy tay: tab Actions > DB backup > Run workflow
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Cài pg_dump 17 (đọc được DB Postgres 15 / 17 của Supabase)
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" \
+            | sudo tee /etc/apt/sources.list.d/pgdg.list > /dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-17
+
+      - name: Dump, kiểm tra, mã hoá
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          PG=/usr/lib/postgresql/17/bin
+          if [ -z "${SUPABASE_DB_URL:-}" ]; then echo "::error::Thiếu secret SUPABASE_DB_URL"; exit 1; fi
+          if [ "${#BACKUP_PASSPHRASE}" -lt 20 ]; then echo "::error::BACKUP_PASSPHRASE phải có ít nhất 20 ký tự"; exit 1; fi
+
+          stamp=$(date -u +%Y%m%d-%H%M)
+          mkdir -p out
+          umask 077
+
+          # public (bài viết, phiên bản, profile...), auth (tài khoản), storage (danh sách ảnh; file ảnh nằm ngoài DB)
+          "$PG/pg_dump" "$SUPABASE_DB_URL" --format=custom --compress=9 --no-owner \
+            --schema=public --schema=auth --schema=storage --file=out/db.dump
+
+          # dump phải đọc được và có đủ bảng quan trọng, thiếu là báo lỗi (Actions gửi mail)
+          "$PG/pg_restore" --list out/db.dump > out/toc.txt
+          for t in "public articles" "public article_versions" "public profiles" "auth users"; do
+            grep -Eq "TABLE DATA $t( |$)" out/toc.txt || { echo "::error::Bản dump thiếu bảng $t"; exit 1; }
+          done
+          echo "Kích thước dump: $(du -h out/db.dump | cut -f1), $(grep -c 'TABLE DATA' out/toc.txt) bảng có dữ liệu"
+
+          openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt \
+            -in out/db.dump -out "out/mathalgo-$stamp.dump.enc" -pass env:BACKUP_PASSPHRASE
+          (cd out && sha256sum "mathalgo-$stamp.dump.enc" > "mathalgo-$stamp.dump.enc.sha256")
+          rm -f out/db.dump out/toc.txt
+
+      - name: Lưu bản backup (giữ 30 ngày)
+        uses: actions/upload-artifact@v4
+        with:
+          name: mathalgo-db-${{ github.run_id }}
+          path: out/
+          retention-days: 30
+          if-no-files-found: error

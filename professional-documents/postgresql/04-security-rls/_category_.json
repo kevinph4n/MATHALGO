@@ -1,0 +1,12 @@
+{
+  "label": "Bảo Mật với Row Level Security",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "slug": "/postgresql/security-rls",
+    "description": "Role, RLS policy và security definer function."
+  },
+  "customProps": {
+    "description": "Role, RLS policy và security definer function."
+  }
+}

@@ -1,0 +1,252 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+  margin: 2rem 0 3rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+
+
+.imageBox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 1.1rem;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ifm-color-emphasis-200);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 2px dashed var(--ifm-color-emphasis-400);
+  border-radius: 12px;
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.9rem;
+}
+
+/* image badges */
+.badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: calc(100% - 20px);
+}
+
+.level {
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(17, 17, 17, 0.78);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(4px);
+}
+
+.level::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #9ca3af;
+  vertical-align: 1px;
+}
+
+.levelBeginner::before {
+  background: #22c55e;
+}
+
+.levelIntermediate::before {
+  background: #f59e0b;
+}
+
+.levelAdvanced::before {
+  background: #ef4444;
+}
+
+.tag {
+  max-width: 100%;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: var(--tag-bg, #e5e7eb);
+  color: var(--tag-fg, #111827);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* tag colors */
+.tagPersonal {
+  --tag-bg: #bfdbfe;
+  --tag-fg: #1e3a8a;
+}
+
+.tagAward {
+  --tag-bg: linear-gradient(90deg, #fbcfe8, #e9d5ff);
+  --tag-fg: #6b21a8;
+}
+
+.tagTeam {
+  --tag-bg: #bbf7d0;
+  --tag-fg: #14532d;
+}
+
+.tagResearch {
+  --tag-bg: #fde68a;
+  --tag-fg: #78350f;
+}
+
+.tagCourse {
+  --tag-bg: #e2e8f0;
+  --tag-fg: #1e293b;
+}
+
+.title {
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin: 0 0 0.35rem;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+.tech {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+.techLabel {
+  font-weight: 600;
+  color: #e0307a;
+}
+
+[data-theme='dark'] .techLabel {
+  color: #ff4f93;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.people {
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.6rem;
+}
+
+.duration {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 20px 4px;
+  border: 3px solid #fff;
+  border-radius: 12px;
+  background: #000;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: normal;
+  text-decoration: none;
+}
+
+.github:hover {
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+[data-theme='light'] .github {
+  border-color: #000;
+}
+
+.status {
+  margin: 2rem 0 3rem;
+  text-align: center;
+  color: var(--ifm-color-emphasis-700);
+}
+
+@media (max-width: 996px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* finish date: mint pastel chip */
+.dateBadge {
+  --ifm-badge-background-color: var(--ma-mint);
+  --ifm-badge-border-color: var(--ma-mint);
+  --ifm-badge-color: var(--ma-ink-on-pastel);
+  border-color: var(--ma-mint);
+  background-color: var(--ma-mint);
+  color: #1a1a1a;
+}

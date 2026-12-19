@@ -1,0 +1,349 @@
+/* ---------- page ---------- */
+.page {
+  max-width: 960px;
+  margin: 2.5rem auto 4rem;
+  padding: 0 1rem;
+}
+
+.title {
+  margin: 0 0 0.35rem;
+  font-size: 2rem;
+}
+
+.intro {
+  margin: 0 0 1.5rem;
+  color: var(--ifm-font-color-secondary);
+}
+
+/* ---------- controls ---------- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.segment {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+/* mỗi lựa chọn là 1 nút riêng, nút đang chọn được tô màu */
+.segmentButton {
+  padding: 0.4rem 0.95rem;
+  border: 1.5px solid var(--ifm-color-emphasis-400);
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.segmentButton:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+.segmentButton.segmentActive,
+.segmentButton.segmentActive:hover {
+  border-color: var(--ifm-color-primary);
+  background-color: var(--ifm-color-primary);
+  color: #fff;
+}
+
+[data-theme='dark'] .segmentButton.segmentActive {
+  color: #17141f;
+}
+
+.segmentButton:focus-visible,
+.navButton:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 1px;
+}
+
+.periodNav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.periodLabel {
+  min-width: 13.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.navButton {
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ifm-font-color-base);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.navButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ---------- top 3: bục 2 · 1 · 3 ---------- */
+.podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.slotLeft { order: 1; }
+.slotCenter { order: 2; }
+.slotRight { order: 3; }
+
+/* đổi màu huy chương ở đây */
+.place1 { --medal: #d4a017; }
+.place2 { --medal: #9ca3af; }
+.place3 { --medal: #c27a3e; }
+.placeOther { --medal: var(--ifm-color-emphasis-500); }
+
+.podiumCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem 0.85rem 1.1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--medal) 9%, var(--ifm-background-color));
+  text-align: center;
+  color: inherit;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.slotCenter {
+  padding-top: 1.75rem;
+  padding-bottom: 1.6rem;
+}
+
+.podiumCard:hover {
+  text-decoration: none;
+  color: inherit;
+  border-color: var(--medal);
+  transform: translateY(-2px);
+}
+
+.medal {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 999px;
+  background: var(--medal);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.medalBig {
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.4rem;
+}
+
+.slotCenter .medalBig {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.65rem;
+}
+
+.podiumName {
+  margin-top: 0.6rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.slotCenter .podiumName {
+  font-size: 1.25rem;
+}
+
+.handle {
+  color: var(--ifm-font-color-secondary);
+  font-size: 0.85rem;
+  word-break: break-all;
+}
+
+.badgesWrap > div {
+  justify-content: center;
+  margin-top: 0.4rem;
+}
+
+.podiumScore {
+  margin-top: 0.6rem;
+}
+
+.scoreMain {
+  color: var(--medal);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.slotCenter .scoreMain {
+  font-size: 1.9rem;
+}
+
+.placeOther .scoreMain {
+  color: var(--ifm-font-color-base);
+}
+
+.scoreUnit {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.scoreSub {
+  color: var(--ifm-font-color-secondary);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- hạng 4 - 6 ---------- */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rowLink {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 14px;
+  background: var(--ifm-color-emphasis-100);
+  color: inherit;
+  transition: border-color 0.15s;
+}
+
+.rowLink:hover {
+  text-decoration: none;
+  color: inherit;
+  border-color: var(--medal);
+}
+
+.who {
+  flex: 1;
+  min-width: 0;
+}
+
+.rowName {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.rowScore {
+  flex: none;
+  text-align: right;
+}
+
+.rowScore .scoreMain {
+  font-size: 1.35rem;
+}
+
+/* ---------- notices ---------- */
+.notice {
+  padding: 2rem 1rem;
+  border: 1px dashed var(--ifm-color-emphasis-400);
+  border-radius: 12px;
+  text-align: center;
+  color: var(--ifm-font-color-secondary);
+}
+
+.noticeError {
+  border-style: solid;
+  border-color: var(--ifm-color-danger);
+  color: var(--ifm-color-danger);
+}
+
+.footnote {
+  margin: 1.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ifm-font-color-secondary);
+}
+
+@media (max-width: 760px) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .segment {
+    display: flex;
+  }
+
+  .segmentButton {
+    flex: 1;
+  }
+
+  .periodNav {
+    justify-content: space-between;
+  }
+
+  .periodLabel {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .podium {
+    gap: 0.5rem;
+  }
+
+  .podiumCard {
+    padding: 1rem 0.4rem 0.9rem;
+  }
+
+  .podiumName,
+  .slotCenter .podiumName {
+    font-size: 0.95rem;
+  }
+
+  .badgesWrap,
+  .scoreSub {
+    display: none;
+  }
+
+  .scoreMain,
+  .slotCenter .scoreMain {
+    font-size: 1.3rem;
+  }
+
+  .scoreUnit {
+    display: block;
+    font-size: 0.75rem;
+  }
+
+  .rowLink {
+    gap: 0.6rem;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .rowScore .scoreMain {
+    font-size: 1.1rem;
+  }
+}

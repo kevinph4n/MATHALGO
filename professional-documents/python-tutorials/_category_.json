@@ -1,0 +1,13 @@
+{
+  "label": "Lập Trình Python",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "slug": "/python-tutorials",
+    "description": "Học Python để làm được việc: nắm chắc nền tảng (cấu trúc dữ liệu, hàm, viết chương trình), rồi luyện giải bài tới mức DSA."
+  },
+  "customProps": {
+    "description": "Cú pháp, Hàm, Bài tập, DSA,... bằng Python",
+    "image": "img/documents/python-programming.jpg"
+  }
+}

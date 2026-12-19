@@ -1,0 +1,431 @@
+/* ---------- page ---------- */
+.page {
+  max-width: 1100px;
+  margin: 2.5rem auto 4rem;
+  padding: 0 1rem;
+}
+
+.pageHeader {
+  margin-bottom: 1.25rem;
+}
+
+.pageTitle {
+  margin: 0 0 0.35rem;
+  font-size: 2rem;
+}
+
+.pageIntro {
+  margin: 0;
+  color: var(--ifm-font-color-secondary);
+}
+
+.disclaimer {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-left: 4px solid #f0a030;
+  border-radius: 6px;
+  background: rgba(240, 160, 48, 0.12);
+  font-weight: 600;
+}
+
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.pickerLabel {
+  font-weight: 600;
+}
+
+.select {
+  min-width: 260px;
+  max-width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 8px;
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  cursor: pointer;
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 1px;
+}
+
+.roadmapIntro {
+  margin: 0 0 1rem;
+  color: var(--ifm-font-color-secondary);
+}
+
+.hint {
+  margin: 0.75rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ifm-font-color-base);
+}
+
+.notice {
+  padding: 1.5rem 1rem;
+  border: 1px dashed var(--ifm-color-emphasis-400);
+  border-radius: 10px;
+  text-align: center;
+  color: var(--ifm-font-color-secondary);
+}
+
+.noticeError {
+  border-style: solid;
+  border-color: rgba(220, 38, 38, 0.45);
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--ifm-color-danger-darkest, #7f1d1d);
+}
+
+[data-theme='dark'] .noticeError {
+  color: #fecaca;
+}
+
+/* ---------- chart ---------- */
+/* phones: the chart keeps its width and scrolls sideways */
+.scroller {
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chart {
+  --roadmap-label-w: 170px;
+  min-width: 760px;
+}
+
+/* ===== màu roadmap (theo màu xanh của web): đổi ở đây ===== */
+/* 4 mũi tên: cùng 1 tông xanh, đậm dần từ Beginner -> Professional (chữ trắng) */
+:root {
+  --roadmap-stage-1: #179279;
+  --roadmap-stage-2: #137e68;
+  --roadmap-stage-3: #106b59;
+  --roadmap-stage-4: #0e594a;
+
+  /* thanh: high = đặc, medium = nhạt, low = xám */
+  --roadmap-high-bg: #2e8555;
+  --roadmap-high-text: #ffffff;
+  --roadmap-medium-bg: rgba(46, 133, 85, 0.16);
+  --roadmap-medium-text: #1d5a3a;
+  --roadmap-medium-border: rgba(46, 133, 85, 0.45);
+  --roadmap-low-bg: var(--ifm-color-emphasis-100);
+  --roadmap-low-text: var(--ifm-color-emphasis-800);
+  --roadmap-low-border: var(--ifm-color-emphasis-300);
+}
+
+[data-theme='dark'] {
+  --roadmap-high-bg: #25c2a0;
+  --roadmap-high-text: #05231c;
+  --roadmap-medium-bg: rgba(37, 194, 160, 0.2);
+  --roadmap-medium-text: #bff0e3;
+  --roadmap-medium-border: rgba(37, 194, 160, 0.5);
+  --roadmap-low-bg: rgba(255, 255, 255, 0.06);
+  --roadmap-low-text: var(--ifm-color-emphasis-800);
+  --roadmap-low-border: var(--ifm-color-emphasis-300);
+}
+
+.headRow,
+.row {
+  display: grid;
+  grid-template-columns: var(--roadmap-label-w) minmax(0, 1fr);
+  align-items: center;
+}
+
+.headRow {
+  margin-bottom: 0.9rem;
+}
+
+.corner {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* stage arrows (beginner -> professional) */
+.stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.stage {
+  padding: 0.55rem 1.2rem;
+  background: var(--roadmap-stage-1);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%);
+}
+
+.stage:first-child {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
+}
+
+.stage:nth-child(2) {
+  background: var(--roadmap-stage-2);
+}
+
+.stage:nth-child(3) {
+  background: var(--roadmap-stage-3);
+}
+
+.stage:nth-child(4) {
+  background: var(--roadmap-stage-4);
+}
+
+/* priority rows */
+.row + .row .track {
+  border-top: none;
+}
+
+.rowLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-right: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.cell + .cell {
+  border-left: 1px solid var(--ifm-color-emphasis-300);
+}
+
+/* bars */
+.bar {
+  position: absolute;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.bar:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.bar:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.barSelected {
+  outline: 2px solid var(--ifm-font-color-base);
+  outline-offset: 2px;
+}
+
+.barText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar_high {
+  background: var(--roadmap-high-bg);
+  color: var(--roadmap-high-text);
+}
+
+.bar_medium {
+  background: var(--roadmap-medium-bg);
+  color: var(--roadmap-medium-text);
+  border: 1px solid var(--roadmap-medium-border);
+}
+
+.bar_low {
+  background: var(--roadmap-low-bg);
+  color: var(--roadmap-low-text);
+  border: 1px solid var(--roadmap-low-border);
+}
+
+/* ---------- clicked bar ---------- */
+.detail {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 10px;
+  background: var(--ifm-background-surface-color);
+}
+
+.detailHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.detailTitle {
+  margin: 0 0 0.35rem;
+  font-size: 1.3rem;
+}
+
+.detailMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  font-size: 0.88rem;
+  color: var(--ifm-font-color-secondary);
+}
+
+.detailBadge {
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.detailText {
+  margin: 0 0 1rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  color: var(--ifm-font-color-secondary);
+}
+
+.close {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ifm-font-color-base);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--ifm-hover-overlay);
+}
+
+/* learning links + free / paid tags */
+.resources {
+  margin-top: 0.25rem;
+}
+
+.resourcesTitle {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ifm-font-color-secondary);
+}
+
+.resourceList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resource {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.resource:first-child {
+  border-top: none;
+}
+
+.resourceName {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cost {
+  flex: none;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.cost_free {
+  background: rgba(46, 160, 67, 0.16);
+  color: #1f7a33;
+}
+
+.cost_paid {
+  background: rgba(219, 130, 20, 0.18);
+  color: #9a5a00;
+}
+
+[data-theme='dark'] .cost_free {
+  color: #6fdc8c;
+}
+
+[data-theme='dark'] .cost_paid {
+  color: #f5b85a;
+}
+
+.resourceNote {
+  flex-basis: 100%;
+  font-size: 0.85rem;
+  color: var(--ifm-font-color-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+
+  .bar:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .page {
+    margin-top: 1.5rem;
+  }
+
+  .select {
+    min-width: 0;
+    width: 100%;
+  }
+}

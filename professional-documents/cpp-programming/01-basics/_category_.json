@@ -1,0 +1,12 @@
+{
+  "label": "Lập trình C (Cơ Sở Lập Trình)",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "slug": "/cpp-programming/basics",
+    "description": "Để tiện cho việc vừa học C Programming, vừa ôn bài trên lớp thì MathAlgo có dựa trên những tài liệu được cung cấp trong môn Cơ Sở Lập Trình của **khoa Toán-Tin Học (FMCS - HCMUS)** để làm lại tài liệu học và ôn tập.\n\nMọi lời giải, giải thích chi tiết,...cho các file bài tập được biên soạn bởi **MathAlgo**.\n\nNgoài ra, chương trình học CSLT của khoa có dựa trên các tài liệu như Programming Logic and Design - 8th Edition (Joyce Farrell), C The Complete Reference - 4th Edition (Herbert Schildt), [C Reference](https://en.cppreference.com/c), [C Tutorial with Exercises](https://www.w3schools.com/c/index.php) (w3schools), [C Programming Exercises](https://www.w3resource.com/c-programming-exercises/) (w3resource)."
+  },
+  "customProps": {
+    "description": "Để tiện cho việc vừa học C Programming, vừa ôn bài trên lớp thì MathAlgo có dựa trên những tài liệu được cung cấp trong môn Cơ Sở Lập Trình của **khoa Toán-Tin Học (FMCS - HCMUS)** để làm lại tài liệu học và ôn tập.\n\nMọi lời giải, giải thích chi tiết,...cho các file bài tập được biên soạn bởi **MathAlgo**.\n\nNgoài ra, chương trình học CSLT của khoa có dựa trên các tài liệu như Programming Logic and Design - 8th Edition (Joyce Farrell), C The Complete Reference - 4th Edition (Herbert Schildt), [C Reference](https://en.cppreference.com/c), [C Tutorial with Exercises](https://www.w3schools.com/c/index.php) (w3schools), [C Programming Exercises](https://www.w3resource.com/c-programming-exercises/) (w3resource)."
+  }
+}

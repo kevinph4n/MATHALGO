@@ -1,0 +1,444 @@
+/* trang chủ: "Tụi mình là ai?" + mục tiêu (AboutMathAlgo.js)
+   hiệu ứng (đều tắt khi máy bật "giảm chuyển động"):
+   1. dải chữ chạy ngang         .ticker
+   2. ký hiệu toán bay sau nền    .glyph
+   3. "Tụi mình LÀ AI? / LÀM GÌ? / MUỐN GÌ?" lật chữ 3 màu   .flip (FlipWords.js)
+   4. 4 mục tiêu trượt vào lần lượt khi cuộn tới            .goal (trình duyệt hỗ trợ scroll-driven animation)
+   trình duyệt cũ: kg có hiệu ứng 4, chữ vẫn hiện đầy đủ */
+
+.about {
+  position: relative;
+  /* nằm sát ngay dưới hero: dải chữ chạy thành 1 băng nối liền viền dưới của hero */
+  margin-top: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--ma-line);
+  background: var(--ifm-background-surface-color);
+}
+
+/* ---------- 1. dải chữ chạy ---------- */
+.ticker {
+  overflow: hidden;
+  padding: 0.6rem 0;
+  background: var(--ma-lavender-soft);
+  color: var(--ma-ink-on-pastel);
+  white-space: nowrap;
+}
+
+.tickerTrack {
+  display: inline-flex;
+  width: max-content;
+  animation: tickerMove 38s linear infinite;
+}
+
+.tickerItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding-right: 1.1rem;
+  font-family: var(--ma-font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tickerStar {
+  color: var(--ma-flip-b);
+}
+
+/* nội dung lặp 2 lần: chạy đúng nửa chiều dài là khớp vòng */
+@keyframes tickerMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.about:hover .tickerTrack {
+  animation-play-state: paused;
+}
+
+/* ---------- nền + ký hiệu toán ---------- */
+.stage {
+  position: relative;
+  padding: 3.5rem 1rem 3.75rem;
+}
+
+.glyphs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.glyph {
+  position: absolute;
+  font-family: var(--ma-font-serif);
+  line-height: 1;
+  color: var(--ifm-color-primary);
+  opacity: 0.1;
+  animation: glyphFloat 18s ease-in-out infinite alternate;
+  user-select: none;
+}
+
+@keyframes glyphFloat {
+  from { transform: translate(0, 0) rotate(-6deg); }
+  to { transform: translate(18px, -36px) rotate(10deg); }
+}
+
+[data-theme='dark'] .glyph {
+  opacity: 0.14;
+}
+
+/* ---------- bố cục: trái giới thiệu, phải mục tiêu ---------- */
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+@media (min-width: 997px) {
+  .inner {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 3.5rem;
+    align-items: center;
+  }
+}
+
+.kicker {
+  margin-bottom: 0.6rem;
+  font-family: var(--ma-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--ifm-color-primary);
+}
+
+.title {
+  margin: 0 0 1.1rem;
+  font-family: var(--ifm-heading-font-family);
+  font-size: clamp(2rem, 5.5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+/* ---------- "Tụi mình LÀ AI? / LÀM GÌ? / MUỐN GÌ?": lật chữ (FlipWords.js) ----------
+   giống "ALGO" ở hero (Home/styles.module.css .flip), chừa thêm chỗ phía trên cho dấu tiếng Việt (Ì, Ố, À) */
+.about {
+  --tone-cam: #d0764f; /* đào đất, như ALGO chế độ sáng */
+  --tone-mint: #3f9a78; /* mint đậm: mint nhạt trên nền sáng sẽ kg đọc được */
+  --tone-lavender: var(--ifm-color-primary);
+}
+
+[data-theme='dark'] .about {
+  --tone-cam: #f3c3a3; /* đào, như ALGO chế độ tối */
+  --tone-mint: #a9dcc6;
+  --tone-lavender: var(--ifm-color-primary);
+}
+
+.flip {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.2em 0 0.12em;
+  margin: -0.2em 0 -0.12em;
+  perspective: 600px;
+}
+
+/* mọi chữ nằm chung 1 ô, ẩn: ô rộng bằng chữ dài nhất */
+.flipSizer {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+.flipWord {
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  white-space: nowrap;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+
+.flipSizer::before,
+.flipWord::before {
+  content: attr(data-text);
+}
+
+.tone_cam { color: var(--tone-cam); }
+.tone_mint { color: var(--tone-mint); }
+.tone_lavender { color: var(--tone-lavender); }
+
+/* chờ sẵn phía dưới */
+.flipNext {
+  transform: translateY(110%) rotateX(-80deg);
+}
+
+/* lật 650ms, đổi cùng ROLL_MS trong FlipWords.js */
+.flipRolling .flipCurrent {
+  animation: aboutFlipOut 650ms cubic-bezier(0.7, 0, 0.25, 1) forwards;
+}
+
+.flipRolling .flipNext {
+  animation: aboutFlipIn 650ms cubic-bezier(0.7, 0, 0.25, 1) forwards;
+}
+
+@keyframes aboutFlipOut {
+  to { transform: translateY(-110%) rotateX(80deg); }
+}
+
+@keyframes aboutFlipIn {
+  from { transform: translateY(110%) rotateX(-80deg); }
+  to { transform: translateY(0) rotateX(0); }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.body {
+  margin: 0 0 0.9rem;
+  font-family: var(--ma-font-serif);
+  font-size: clamp(1rem, 2.4vw, 1.12rem);
+  line-height: 1.75;
+  color: var(--ifm-font-color-secondary);
+}
+
+/* ---------- 2 trang giới thiệu bấm qua lại (AboutPager) ---------- */
+/* các trang chồng lên cùng 1 ô lưới: khung cao bằng trang dài nhất, đổi trang kg làm phần dưới nhảy */
+.pages {
+  display: grid;
+}
+
+.page {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(18px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.pageActive {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s;
+}
+
+.pageTitle {
+  margin: 0 0 0.6rem;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ifm-heading-color);
+}
+
+.pagerBar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+.pagerButton {
+  display: inline-grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  padding: 0;
+  border: 1px solid var(--ma-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ifm-font-color-base);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pagerButton:hover {
+  border-color: var(--ifm-color-primary);
+  background: var(--ifm-color-emphasis-100);
+}
+
+.pagerButton:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.pagerCount {
+  min-width: 3.2rem;
+  font-family: var(--ma-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--ifm-font-color-secondary);
+}
+
+/* ---------- 4 mục tiêu ---------- */
+.goalsTitle {
+  margin: 0 0 1rem;
+  font-family: var(--ma-font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ifm-font-color-secondary);
+}
+
+.goalList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goal {
+  --tone: var(--ma-lavender-soft);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--ma-line);
+  border-left: 4px solid var(--tone);
+  border-radius: 6px;
+  background: var(--ifm-background-color);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.goal[data-tone='peach'] { --tone: var(--ma-peach); }
+.goal[data-tone='mint'] { --tone: var(--ma-mint); }
+.goal[data-tone='butter'] { --tone: var(--ma-butter); }
+
+.goal:hover,
+.goal:focus-within {
+  border-color: var(--ifm-color-primary);
+  border-left-color: var(--tone);
+  transform: translateX(6px);
+  box-shadow: -6px 10px 24px -20px var(--ifm-color-primary);
+}
+
+.goalNo {
+  flex: none;
+  min-width: 2.4rem;
+  font-family: var(--ma-font-mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  background: linear-gradient(135deg, var(--ma-flip-a), var(--ma-flip-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.goalBody {
+  min-width: 0;
+}
+
+.goalTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+/* cả thẻ bấm được */
+.goalTitle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+}
+
+.goalTitle:hover {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.goalArrow {
+  display: inline-block;
+  transition: transform 0.18s ease;
+}
+
+.goal:hover .goalArrow {
+  transform: translateX(4px);
+}
+
+.goalText {
+  margin: 0.2rem 0 0;
+  font-family: var(--ma-font-serif);
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--ifm-font-color-secondary);
+}
+
+/* ---------- hiệu ứng theo cuộn (chỉ trình duyệt hỗ trợ) ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .goal {
+      animation: goalIn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+/* dùng `translate` (kg phải `transform`) để kg đè hiệu ứng rê chuột của .goal:hover */
+@keyframes goalIn {
+  from {
+    opacity: 0;
+    translate: 40px 0;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* ---------- giảm chuyển động ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tickerTrack,
+  .glyph {
+    animation: none;
+  }
+
+  .goal,
+  .goalArrow,
+  .page,
+  .pageActive {
+    transition: none;
+  }
+
+  .page {
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .stage {
+    padding: 2.5rem 1rem 2.75rem;
+  }
+
+  .goal {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .goalNo {
+    min-width: 2rem;
+    font-size: 1.35rem;
+  }
+}

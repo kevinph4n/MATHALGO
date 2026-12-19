@@ -1,0 +1,12 @@
+{
+  "label": "Thiết Kế Database",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "slug": "/postgresql/database-design",
+    "description": "Bảng, key, quan hệ giữa các bảng, constraint và index."
+  },
+  "customProps": {
+    "description": "Bảng, key, quan hệ giữa các bảng, constraint và index."
+  }
+}

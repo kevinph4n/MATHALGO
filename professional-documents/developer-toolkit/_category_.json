@@ -1,0 +1,13 @@
+{
+  "label": "Hành Trang Developer",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "slug": "/developer-toolkit",
+    "description": "Những thứ dev nào cũng cần ngoài việc viết code: cài đặt công cụ (Windows / macOS), DevOps, Git, deploy,..."
+  },
+  "customProps": {
+    "description": "Setup Windows / macOS, DevOps, Git, CI/CD,... những thứ dev nào cũng cần ngoài code.",
+    "image": "img/documents/hanhtrangdev.jpg"
+  }
+}

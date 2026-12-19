@@ -1,0 +1,115 @@
+/* khung "Đánh dấu đã hoàn thành" cuối bài học (LessonComplete.js) */
+.box {
+  --lesson-green: #2f8f63;
+  --lesson-green-soft: rgba(47, 143, 99, 0.08);
+  margin-top: 2.5rem;
+  padding: 1.1rem 1.25rem;
+  border: 1.5px solid var(--lesson-green);
+  border-radius: 10px;
+  background: var(--lesson-green-soft);
+}
+
+[data-theme='dark'] .box {
+  --lesson-green: #4fbf8a;
+  --lesson-green-soft: rgba(79, 191, 138, 0.1);
+}
+
+.boxDone {
+  --lesson-green-soft: rgba(47, 143, 99, 0.16);
+}
+
+[data-theme='dark'] .boxDone {
+  --lesson-green-soft: rgba(79, 191, 138, 0.18);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-weight: 700;
+  color: var(--ifm-heading-color);
+}
+
+.check {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--lesson-green);
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+.button,
+.undo {
+  padding: 0.55rem 1.1rem;
+  border: 1.5px solid var(--lesson-green);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.button {
+  background: var(--lesson-green);
+  color: #fff;
+}
+
+[data-theme='dark'] .button {
+  color: #0f1f17;
+}
+
+.button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.undo {
+  background: transparent;
+  color: var(--lesson-green);
+}
+
+.undo:hover:not(:disabled) {
+  background: var(--lesson-green-soft);
+}
+
+.button:disabled,
+.undo:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.button:focus-visible,
+.undo:focus-visible {
+  outline: 2px solid var(--lesson-green);
+  outline-offset: 2px;
+}
+
+.note,
+.error {
+  margin: 0.7rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ifm-font-color-secondary);
+}
+
+.error {
+  color: var(--ifm-color-danger);
+}
+
+@media (max-width: 520px) {
+  .button,
+  .undo {
+    width: 100%;
+  }
+}
