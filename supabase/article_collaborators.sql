@@ -24,7 +24,9 @@ alter table public.notifications
     'article_returned',
     'article_collaborator',
     'collab_invite',
-    'collab_response'
+    'collab_response',
+    'team_request_approved',
+    'team_request_rejected'
   ));
 
 create table if not exists public.article_collab_invites (

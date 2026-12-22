@@ -876,6 +876,7 @@
 }
 
 .blockCard {
+  position: relative;
   padding: 0.45rem 0.6rem 0.6rem;
   border: 1px solid var(--ifm-color-emphasis-300);
   border-left-width: 3px;
@@ -958,7 +959,65 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
-  margin-bottom: 0.3rem;
+}
+
+.blockHint kbd,
+.blockAddKeys kbd {
+  padding: 0 0.3rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--ifm-background-color);
+  font-family: inherit;
+  font-size: 0.72rem;
+  box-shadow: none;
+}
+
+.blockAddBelow {
+  position: absolute;
+  bottom: -0.8rem;
+  left: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 999px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-secondary);
+  font: inherit;
+  font-size: 0.76rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 0.12s;
+  cursor: pointer;
+}
+
+.blockCard:hover .blockAddBelow,
+.blockAddBelow:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.blockAddBelow:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+.blockAddKeys {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  color: var(--ifm-font-color-secondary);
+}
+
+@media (hover: none) {
+  .blockAddBelow {
+    display: none;
+  }
 }
 
 .blockTools button,

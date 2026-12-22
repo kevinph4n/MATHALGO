@@ -3,10 +3,10 @@ begin;
 insert into public.people_teams (slug, name, responsibility, kind, sort_order)
 values
   ('tpm', 'Technical Product Manager (TPM)', '', 'contributor', 1),
-  ('engineering', 'Engineering', '', 'contributor', 2),
-  ('pd-xd', 'Product Design and Experience Design (PD & XD)', '', 'contributor', 3),
-  ('executive-assistants', 'Executive Assistants', '', 'contributor', 4),
-  ('research-assistants', 'Research Assistants', '', 'contributor', 5),
+  ('research-fellows', 'Research Fellows', '', 'contributor', 2),
+  ('engineering', 'Engineering', '', 'contributor', 3),
+  ('pd-xd', 'Product Design and Experience Design (PD & XD)', '', 'contributor', 4),
+  ('executive-assistants', 'Executive Assistants', '', 'contributor', 5),
   ('advisory-board', 'Advisory Board', '', 'contributor', 6),
   ('alumni', 'Alumni', '', 'contributor', 7)
 on conflict (slug) do update
@@ -20,13 +20,13 @@ update public.people set team_slug = 'tpm', role = 'Co-Founder & Technical Produ
 update public.people set team_slug = 'engineering', role = 'Software Engineer | K26 FMCS - HCMUS' where id = 3;
 update public.people set team_slug = 'pd-xd', role = 'Product & Experience Designer | K26 FMCS - HCMUS' where id = 4;
 update public.people set team_slug = 'engineering', role = 'Software Engineer | K26 FMCS - HCMUS' where id = 5;
-update public.people set team_slug = 'research-assistants', role = 'Research Assistant | K26 FIT - HCMUS' where id = 6;
+update public.people set team_slug = 'research-fellows', role = 'Research Assistant | K26 FIT - HCMUS' where id = 6;
 update public.people set team_slug = 'pd-xd', role = 'Marketing & Media | K52 SIBM - UEH' where id = 7;
 
 delete from public.people_teams
 where slug in (
   'founding-team', 'advisors', 'technical-writers', 'problem-set-contributors',
-  'developers', 'media-contributors', 'academic-reviewers'
+  'developers', 'media-contributors', 'academic-reviewers', 'research-assistants'
 );
 
 commit;

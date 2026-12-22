@@ -288,6 +288,16 @@ const LiveMathEditor = forwardRef(function LiveMathEditor(
     getSelection() {
       return selectionRef.current;
     },
+    // đọc lại vùng đang bôi đen ngay lúc gọi, phòng khi bôi đen bằng chuột kéo ra ngoài ô hoặc Ctrl+A
+    syncSelection() {
+      const root = rootRef.current;
+      if (!root || composingRef.current) return selectionRef.current;
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0 && root.contains(sel.anchorNode)) {
+        selectionRef.current = getSelectionOffsets(root);
+      }
+      return selectionRef.current;
+    },
     prepareSelection(start, end = start) {
       pendingSelRef.current = { start, end };
       selectionRef.current = { start, end };

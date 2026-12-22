@@ -24,6 +24,21 @@ function sortForIndex(articles) {
 // /articles (route do plugins/articles-static thêm; trước đây là src/pages/articles/index.js)
 // list = danh sách lúc build -> HTML có sẵn link tới từng bài (Google lần ra được kg cần JS)
 // mở trang: tải lại từ Supabase (bài mới đăng, lượt xem). Lỗi mà đã có danh sách lúc build thì giữ.
+// khung bài viết gợi ý cho người viết, hiện ngay dưới phần giới thiệu
+const ARTICLE_OUTLINE = [
+  { title: 'Tóm tắt', text: 'Vài câu nói bài giải quyết vấn đề gì và kết quả chính là gì, để người đọc biết có nên đọc tiếp.' },
+  {
+    title: 'Đóng góp và động lực',
+    text: 'Vì sao vấn đề này đáng quan tâm, và bài thêm được gì so với những gì đã có, ví dụ một cách nhìn mới hay một chứng minh khác.',
+  },
+  { title: 'Nội dung', text: 'Phần chính gồm định nghĩa, định lý, chứng minh, ví dụ, code, đi từ nền tảng lên nâng cao.' },
+  { title: 'Ứng dụng', text: 'Kiến thức này được dùng ở đâu, trong bài toán hay hệ thống thật nào.' },
+  {
+    title: 'Câu hỏi mở',
+    text: 'Những câu hỏi bài chưa trả lời, để người khác đọc xong viết tiếp. Bài viết tiếp thì trích dẫn lại bài này.',
+  },
+];
+
 export default function ArticleIndexRoute({ list }) {
   const built = list && list.source !== 'none' ? sortForIndex(list.articles || []) : null;
 
@@ -99,6 +114,20 @@ export default function ArticleIndexRoute({ list }) {
                 khơi dậy những bước đầu tiên trên con đường nghiên cứu.
               </p>
             </div>
+            <section className={styles.outline} aria-labelledby="article-outline-title">
+              <h2 id="article-outline-title" className={styles.outlineTitle}>
+                Khung bài viết (tham khảo)
+              </h2>
+              <ol className={styles.outlineList}>
+                {ARTICLE_OUTLINE.map((part) => (
+                  <li key={part.title}>
+                    <strong>{part.title}</strong>
+                    <span>{part.text}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className={styles.outlineNote}>Khung chỉ để tham khảo, bài của bạn không cần theo đúng từng mục.</p>
+            </section>
           </div>
           <div className={styles.headerActions}>
             {/* "Đã xoá": chỉ admin / reviewer thấy */}

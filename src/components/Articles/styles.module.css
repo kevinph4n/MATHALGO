@@ -984,6 +984,42 @@
   margin-bottom: 0;
 }
 
+.outline {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 10px;
+  background: var(--ifm-background-surface-color);
+}
+
+.outlineTitle {
+  margin: 0 0 0.55rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.outlineList {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-left: 1.3rem;
+  color: var(--ifm-font-color-secondary);
+  font-size: 0.92rem;
+}
+
+.outlineList strong {
+  margin-right: 0.4rem;
+  color: var(--ifm-font-color-base);
+}
+
+.outlineNote {
+  margin: 0.6rem 0 0;
+  color: var(--ifm-font-color-secondary);
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
 @media (max-width: 720px) {
   .rowAbstract {
     padding: 0 0.8rem 0.7rem calc(0.8rem + 38px + 0.75rem);

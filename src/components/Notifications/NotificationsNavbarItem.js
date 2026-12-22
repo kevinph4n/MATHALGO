@@ -31,7 +31,7 @@ function NotificationLeading({ item }) {
   if ((item.kind === 'article_comment' || item.kind === 'comment_reply') && item.actor_name) {
     return <Avatar src={item.actor_avatar} name={item.actor_name} size={32} />;
   }
-  const symbols = { article_published: '✓', article_returned: '!', article_collaborator: '+', collab_invite: '+', collab_response: '✓' };
+  const symbols = { article_published: '✓', article_returned: '!', article_collaborator: '+', collab_invite: '+', collab_response: '✓', team_request_approved: '✓', team_request_rejected: '!' };
   const symbol = symbols[item.kind] || '↑';
   return (
     <span className={clsx(styles.kindIcon, styles[`kind_${item.kind}`])} aria-hidden="true">

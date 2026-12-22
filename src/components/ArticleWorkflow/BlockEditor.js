@@ -56,6 +56,7 @@ function MathBlockPreview({ tex, onOpen }) {
 
 function readNodeSelection(node, fallbackPos) {
   if (!node) return { start: fallbackPos, end: fallbackPos };
+  if (typeof node.syncSelection === 'function') return node.syncSelection();
   if (typeof node.getSelection === 'function') return node.getSelection();
   if (typeof node.selectionStart === 'number') {
     return { start: node.selectionStart, end: node.selectionEnd ?? node.selectionStart };
@@ -76,22 +77,40 @@ function AutoText({ value, onChange, inputRef, className, ...rest }) {
   return <textarea ref={el} className={className} value={value} onChange={onChange} rows={2} {...rest} />;
 }
 
-// thanh nút nhỏ: đậm, nghiêng, công thức, link, @ tham chiếu
-function InlineToolbar({ onWrap, onInsert, labels }) {
+// nút đậm, nghiêng, công thức, link chỉ hiện khi đang bôi đen chữ trong khối
+// ô @ tham chiếu thì hiện khi bài có nhãn để tham chiếu
+function InlineToolbar({ onWrap, onInsert, labels, showFormat, mod }) {
+  if (!showFormat && labels.length === 0) return null;
   return (
     <div className={styles.blockTools}>
-      <button type="button" title="In đậm" onMouseDown={(e) => e.preventDefault()} onClick={() => onWrap('**', '**', 'chữ đậm')}>
-        <strong>B</strong>
-      </button>
-      <button type="button" title="In nghiêng" onMouseDown={(e) => e.preventDefault()} onClick={() => onWrap('*', '*', 'chữ nghiêng')}>
-        <em>I</em>
-      </button>
-      <button type="button" title="Công thức trong dòng" onMouseDown={(e) => e.preventDefault()} onClick={() => onWrap('$', '$', 'x^2')}>
-        ∑
-      </button>
-      <button type="button" title="Chèn link" onMouseDown={(e) => e.preventDefault()} onClick={() => onWrap('[', '](https://)', 'chữ hiện ra')}>
-        Link
-      </button>
+      {showFormat && (
+        <>
+          <button
+            type="button"
+            title={`In đậm (${mod}+B)`}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => onWrap('**', '**', 'chữ đậm')}>
+            <strong>B</strong>
+          </button>
+          <button
+            type="button"
+            title={`In nghiêng (${mod}+I)`}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => onWrap('*', '*', 'chữ nghiêng')}>
+            <em>I</em>
+          </button>
+          <button type="button" title="Công thức trong dòng" onMouseDown={(e) => e.preventDefault()} onClick={() => onWrap('$', '$', 'x^2')}>
+            ∑
+          </button>
+          <button
+            type="button"
+            title="Chèn link"
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => onWrap('[', '](https://)', 'chữ hiện ra')}>
+            Link
+          </button>
+        </>
+      )}
       {labels.length > 0 && (
         <select
           title="Tham chiếu tới định lý / định nghĩa trong bài"
@@ -137,6 +156,29 @@ const BlockEditor = forwardRef(function BlockEditor(
   const carets = useRef({});
   const titleCarets = useRef({});
   const focusNext = useRef(null);
+  const [selBlockId, setSelBlockId] = useState(null);
+  const [mod, setMod] = useState('Ctrl');
+
+  // máy Mac thì phím tắt là ⌘ thay vì Ctrl
+  useEffect(() => {
+    if (/Mac|iPhone|iPad/.test(window.navigator.platform || '')) setMod('⌘');
+  }, []);
+
+  // theo dõi chữ đang bôi đen nằm trong khối nào để hiện nút định dạng của khối đó
+  useEffect(() => {
+    const onSelectionChange = () => {
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
+        setSelBlockId(null);
+        return;
+      }
+      const anchor = sel.anchorNode instanceof Element ? sel.anchorNode : sel.anchorNode?.parentElement;
+      const host = anchor?.closest?.('[data-block-input]');
+      setSelBlockId(host ? host.getAttribute('data-block-input') : null);
+    };
+    document.addEventListener('selectionchange', onSelectionChange);
+    return () => document.removeEventListener('selectionchange', onSelectionChange);
+  }, []);
 
   // Recommend & Live Math theo khối và ô đang gõ (text hoặc title của env/h2/h3)
   const [activeBlockId, setActiveBlockId] = useState(null);
@@ -424,7 +466,25 @@ const BlockEditor = forwardRef(function BlockEditor(
     );
   };
 
+  const addParagraphBelow = (block) => insertAfter(block.id, [makeBlock({ type: 'p' })]);
+
   const handleBlockKeyDown = (block, event, field = 'text') => {
+    const withMod = event.ctrlKey || event.metaKey;
+    if (withMod && event.key === 'Enter') {
+      event.preventDefault();
+      addParagraphBelow(block);
+      return;
+    }
+    const isText = block.type === 'p' || block.type === 'env';
+    if (withMod && isText && field === 'text' && !event.shiftKey && !event.altKey) {
+      const key = event.key.toLowerCase();
+      if (key === 'b' || key === 'i') {
+        event.preventDefault();
+        if (key === 'b') wrap(block)('**', '**', 'chữ đậm');
+        else wrap(block)('*', '*', 'chữ nghiêng');
+        return;
+      }
+    }
     if (!popupVisible || activeBlockId !== block.id || activeField !== field) return;
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -478,14 +538,19 @@ const BlockEditor = forwardRef(function BlockEditor(
         <div className={styles.blockPalette} role="toolbar" aria-label="Thêm khối">
           <span className={styles.blockPaletteLabel}>+ Thêm:</span>
           {BLOCK_TYPES.map((t) => (
-            <button key={t.name} type="button" onClick={() => addBlock(t)}>
+            <button
+              key={t.name}
+              type="button"
+              title={t.type === 'p' ? `Phím tắt ${mod}+Enter, thêm ngay dưới khối đang gõ` : undefined}
+              onClick={() => addBlock(t)}>
               {t.name}
             </button>
           ))}
         </div>
         <p className={styles.blockHint}>
-          Khối mới nằm ngay sau khối đang chọn. Kéo <span aria-hidden="true">⋮⋮</span> hoặc bấm ↑↓ để đổi thứ tự. Ảnh: dùng
-          nút <strong>Tải ảnh lên</strong> bên dưới.
+          Khối mới nằm ngay sau khối đang chọn. Đang gõ thì bấm <kbd>{mod}</kbd>+<kbd>Enter</kbd> để thêm đoạn văn ngay
+          bên dưới. Bôi đen chữ để in đậm, in nghiêng, chèn công thức hay link. Kéo <span aria-hidden="true">⋮⋮</span>{' '}
+          hoặc bấm ↑↓ để đổi thứ tự. Ảnh thì dùng nút <strong>Tải ảnh lên</strong> bên dưới.
         </p>
 
         {blocks.map((block) => {
@@ -547,6 +612,15 @@ const BlockEditor = forwardRef(function BlockEditor(
                     </select>
                   )}
                   <span className={styles.spacer} />
+                  {isText && (
+                    <InlineToolbar
+                      onWrap={wrap(block)}
+                      onInsert={insertText(block)}
+                      labels={labels.filter((l) => l.label !== block.label)}
+                      showFormat={selBlockId === block.id}
+                      mod={mod}
+                    />
+                  )}
                   <button type="button" className={styles.blockIcon} onClick={() => move(block.id, -1)} aria-label="Đưa lên">
                     ↑
                   </button>
@@ -624,10 +698,6 @@ const BlockEditor = forwardRef(function BlockEditor(
                       onChange={(e) => update(block.id, { label: e.target.value.replace(/[^A-Za-z0-9_-]/g, '') })}
                     />
                   </div>
-                )}
-
-                {isText && (
-                  <InlineToolbar onWrap={wrap(block)} onInsert={insertText(block)} labels={labels.filter((l) => l.label !== block.label)} />
                 )}
 
                 {(block.type === 'h2' || block.type === 'h3') && (
@@ -796,7 +866,7 @@ const BlockEditor = forwardRef(function BlockEditor(
                           carets.current[block.id] = pos;
                           if (block.type === 'math') setActiveCaret(pos);
                         }}
-                        onKeyDown={(e) => block.type === 'math' && handleBlockKeyDown(block, e)}
+                        onKeyDown={(e) => handleBlockKeyDown(block, e)}
                         onFocus={(e) => {
                           if (block.type === 'math') {
                             setActiveBlockId(block.id);
@@ -822,6 +892,17 @@ const BlockEditor = forwardRef(function BlockEditor(
                     )}
                   </div>
                 )}
+
+                <button
+                  type="button"
+                  className={styles.blockAddBelow}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => addParagraphBelow(block)}>
+                  + Đoạn văn
+                  <span className={styles.blockAddKeys}>
+                    <kbd>{mod}</kbd>+<kbd>Enter</kbd>
+                  </span>
+                </button>
               </div>
 
               <div className={styles.blockNotes}>
