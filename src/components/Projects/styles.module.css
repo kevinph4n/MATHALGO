@@ -256,14 +256,6 @@
   scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
 }
 
-.teamHead {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
 .teamHeading {
   margin: 0 0 0.35rem;
   font-size: 1.35rem;
@@ -273,6 +265,10 @@
   max-width: 46rem;
   margin: 0;
   color: var(--ifm-font-color-secondary);
+}
+
+.teamCta {
+  margin-top: 0.75rem;
 }
 
 .teamDisclaimer {

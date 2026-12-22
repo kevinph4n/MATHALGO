@@ -112,18 +112,11 @@ export default function TeamRequests() {
 
   return (
     <section id="tim-dong-doi" className={styles.teamSection}>
-      <div className={styles.teamHead}>
-        <div>
-          <h2 className={styles.teamHeading}>Tìm đồng đội cho cuộc thi</h2>
-          <p className={styles.teamLead}>
-            Có ý tưởng cho một cuộc thi mà còn thiếu người? Đăng lên đây, MathAlgo duyệt xong thì bài hiện cho mọi người cùng
-            xem và gửi email ứng tuyển.
-          </p>
-        </div>
-        <Link className="button button--primary" to="/projects/team">
-          Đăng ý tưởng tìm đồng đội
-        </Link>
-      </div>
+      <h2 className={styles.teamHeading}>Tìm đồng đội cho cuộc thi</h2>
+      <p className={styles.teamLead}>Có ý tưởng cho một cuộc thi mà còn thiếu người?</p>
+      <Link className={clsx('button button--primary', styles.teamCta)} to="/projects/team">
+        Đăng ý tưởng tìm đồng đội
+      </Link>
 
       <p className={styles.teamDisclaimer}>
         <strong>Lưu ý:</strong> {TEAM_DISCLAIMER}
