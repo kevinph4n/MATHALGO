@@ -1,12 +1,12 @@
 {
-  "label": "Lập trình C cơ bản",
+  "label": "Lập Trình C",
   "position": 1,
   "link": {
     "type": "generated-index",
     "slug": "/cpp-programming/basics",
-    "description": "Khóa Lập trình C dành cho người mới bắt đầu, nhất là các bạn năm nhất học C lần đầu. Mỗi bài đi theo nhịp định nghĩa, cách hiểu, ví dụ chạy được và lỗi hay gặp, cuối bài có bài tự luyện kèm lời giải.\n\nToàn bộ giải thích, ví dụ, đề bài và lời giải do team **MathAlgo** tự viết, code đều đã compile và chạy thử.\n\nTài liệu tham khảo công khai: The C Programming Language (Kernighan, Ritchie), [C reference](https://en.cppreference.com/w/c) (cppreference), [C Tutorial](https://www.w3schools.com/c/index.php) (w3schools)."
+    "description": "Để tiện cho việc vừa học C Programming, vừa ôn bài trên lớp thì MathAlgo làm lại bộ tài liệu học và ôn tập này cho các bạn mới bắt đầu. Mục tiêu lớn nhất là giúp các bạn hiểu được bản chất và thuật toán đằng sau mỗi bài toán, thay vì học thuộc cách giải.\n\nMọi lời giải, giải thích chi tiết,...cho các file bài tập được biên soạn bởi **MathAlgo**.\n\nNgoài ra, các bạn có thể tham khảo thêm các tài liệu như C The Complete Reference - 4th Edition (Herbert Schildt), [C Reference](https://en.cppreference.com/c), [C Tutorial with Exercises](https://www.w3schools.com/c/index.php) (w3schools), [C Programming Exercises](https://www.w3resource.com/c-programming-exercises/) (w3resource)."
   },
   "customProps": {
-    "description": "Khóa Lập trình C dành cho người mới bắt đầu, nhất là các bạn năm nhất học C lần đầu. Mỗi bài đi theo nhịp định nghĩa, cách hiểu, ví dụ chạy được và lỗi hay gặp, cuối bài có bài tự luyện kèm lời giải.\n\nToàn bộ giải thích, ví dụ, đề bài và lời giải do team **MathAlgo** tự viết, code đều đã compile và chạy thử.\n\nTài liệu tham khảo công khai: The C Programming Language (Kernighan, Ritchie), [C reference](https://en.cppreference.com/w/c) (cppreference), [C Tutorial](https://www.w3schools.com/c/index.php) (w3schools)."
+    "description": "Để tiện cho việc vừa học C Programming, vừa ôn bài trên lớp thì MathAlgo làm lại bộ tài liệu học và ôn tập này cho các bạn mới bắt đầu. Mục tiêu lớn nhất là giúp các bạn hiểu được bản chất và thuật toán đằng sau mỗi bài toán, thay vì học thuộc cách giải.\n\nMọi lời giải, giải thích chi tiết,...cho các file bài tập được biên soạn bởi **MathAlgo**.\n\nNgoài ra, các bạn có thể tham khảo thêm các tài liệu như C The Complete Reference - 4th Edition (Herbert Schildt), [C Reference](https://en.cppreference.com/c), [C Tutorial with Exercises](https://www.w3schools.com/c/index.php) (w3schools), [C Programming Exercises](https://www.w3resource.com/c-programming-exercises/) (w3resource)."
   }
 }
