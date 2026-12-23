@@ -1,376 +1,290 @@
 ---
 id: cau-truc-dieu-khien
 slug: /cpp-programming/cau-truc-dieu-khien
-title: "(Lập Trình C) Cấu trúc điều khiển & Cấu trúc hóa"
-sidebar_label: "(Lập Trình C) Cấu trúc điều khiển & Cấu trúc hóa"
+title: "(Lập Trình C) Cấu trúc điều khiển & Code có cấu trúc"
+sidebar_label: "(Lập Trình C) Cấu trúc điều khiển & Code có cấu trúc"
 sidebar_position: 3
-description: "Chương trình phi cấu trúc; 3 cấu trúc điều khiển cơ bản; Xếp chồng và lồng nhau; Cấu trúc hóa logic; Đầu vào mồi (priming input); Biến cờ"
+description: "3 cấu trúc điều khiển cơ bản; Xếp chồng và lồng nhau; Code có cấu trúc và code rối; Đọc dữ liệu tới khi hết; Biến cờ"
 ---
 ---
-## **Lời giải bài tập về nhà (Lab 01)**
-
-***Đề: nhập giá gốc của một món hàng và phần trăm giảm giá (ví dụ 20 nghĩa là giảm 20%). In ra số tiền được giảm và giá sau khi giảm. Nhớ có prompt và nhãn.***
-
-***pseudocode:***
-```c
-start
-    declarations
-        num PERCENT_BASE = 100
-        num originalPrice, discountPercent
-        num discountAmount, finalPrice
-    output "Nhap gia goc: "
-    input originalPrice
-    output "Nhap phan tram giam gia: "
-    input discountPercent
-    discountAmount = originalPrice * discountPercent / PERCENT_BASE
-    finalPrice = originalPrice - discountAmount
-    output "So tien duoc giam: ", discountAmount
-    output "Gia sau khi giam: ", finalPrice
-stop
-```
-
-- Tách **`discountAmount`** ra một biến riêng thay vì viết 1 công thức dài, vừa dễ đọc vừa in được số tiền giảm luôn.
-- Lưu đồ thì vẽ đúng thứ tự trên: start, declarations, 2 cặp output/input (bình hành), 2 hình chữ nhật tính toán, 2 output, stop.
-
-***test:*** giá 200 000, giảm 20 thì được giảm 40 000, còn 160 000.
-
----
-
-## **I. Chương trình phi cấu trúc & "mã spaghetti"**
+## **I. 3 cấu trúc điều khiển cơ bản**
 
 ### **1/ Định nghĩa**
 
-- **Mã spaghetti**: code có logic rối, mũi tên nhảy tứ tung đan chéo nhau như đĩa mì Ý. Vẫn chạy được nhưng **khó hiểu, dễ lỗi, khó sửa**.
-- **Chương trình phi cấu trúc**: chương trình có chứa mã spaghetti.
+Mọi chương trình, dù dài cỡ nào, đều ghép từ đúng 3 kiểu khối:
 
-### **2/ Cách hiểu**
+- **Tuần tự (sequence)**: làm lần lượt từng lệnh từ trên xuống, không rẽ.
+- **Rẽ nhánh (selection)**: kiểm tra một điều kiện rồi chọn đường đi. Có 2 dạng:
+    - rẽ đôi: `if (dieuKien) { A } else { B }`
+    - rẽ đơn: `if (dieuKien) { A }`
+- **Lặp (loop)**: còn đúng điều kiện thì còn làm lại khối lệnh: `while (dieuKien) { A }`
 
-- Tưởng tượng đọc một cuốn truyện mà cứ vài dòng lại ghi "nhảy tới trang 87", tới trang 87 lại ghi "quay về trang 12". Đọc được, nhưng muốn sửa một chi tiết thì phải lần lại hết đường nhảy.
-- **Cấu trúc hóa** là viết lại để đọc từ trên xuống, mỗi đoạn có **1 chỗ vào và 1 chỗ ra** rõ ràng.
+Kết quả này có tên là **định lý Böhm–Jacopini** (1966): mọi thuật toán đều viết được chỉ bằng tuần tự, rẽ nhánh và lặp. Các lệnh như `for`, `do while`, `switch` học sau này chỉ là cách viết gọn hơn của 3 khối này.
+
+### **2/ Ví dụ cả 3 cấu trúc trong một chương trình**
+
+Nhập điểm của `n` bạn, đếm bao nhiêu bạn đậu (điểm từ 5 trở lên):
+
+```c
+#include <stdio.h>
+
+int main() {
+    int n, i = 0, soDau = 0;
+    double diem;
+    printf("So ban: ");
+    scanf("%d", &n);                 // tuần tự
+
+    while (i < n) {                  // lặp
+        printf("Diem ban thu %d: ", i + 1);
+        scanf("%lf", &diem);
+        if (diem >= 5) {             // rẽ nhánh
+            soDau = soDau + 1;
+        }
+        i = i + 1;
+    }
+
+    printf("So ban dau: %d/%d\n", soDau, n);
+    return 0;
+}
+```
+
+### **3/ Cách hiểu**
+
+- Mỗi khối có **đúng 1 cửa vào và 1 cửa ra**. Đi vào từ trên, làm xong thì đi ra ở dưới, không nhảy ngang.
+- Nhờ vậy mình có thể coi cả một khối như **một lệnh lớn**. Vòng `while` ở trên dù bên trong có `if`, nhìn từ ngoài vẫn chỉ là "bước 2: đọc điểm và đếm".
 
 ---
 
-## **II. 3 cấu trúc điều khiển cơ bản**
+## **II. Ghép các cấu trúc: xếp chồng và lồng nhau**
+
+### **1/ Hai kiểu ghép**
+
+- **Xếp chồng (stacking)**: khối này nằm **sau** khối kia. Cửa ra của khối trên nối vào cửa vào của khối dưới.
+- **Lồng nhau (nesting)**: khối này nằm **bên trong** khối kia, ví dụ một `if` nằm trong thân `while`, hay một `while` nằm trong nhánh `else`.
+
+Ví dụ ở mục I có cả 2 kiểu: phần nhập `n`, vòng `while` và lệnh in kết quả **xếp chồng** nhau, còn `if` thì **lồng** trong `while`.
+
+### **2/ Ví dụ lồng 2 vòng lặp**
+
+In bảng cửu chương từ 2 tới 4, mỗi bảng một dòng:
+
+```c
+#include <stdio.h>
+
+int main() {
+    int bang = 2;
+    while (bang <= 4) {
+        int k = 1;
+        while (k <= 9) {
+            printf("%d ", bang * k);
+            k = k + 1;
+        }
+        printf("\n");
+        bang = bang + 1;
+    }
+    return 0;
+}
+```
+
+Vòng ngoài chạy 3 lần, mỗi lần vòng trong chạy 9 lần, tổng cộng `3 × 9 = 27` lần in. Nhân số lần lặp của các vòng lồng nhau là cách nhanh nhất để ước lượng chương trình chạy lâu cỡ nào, và là nền của phần **độ phức tạp thuật toán** học ở các khóa sau.
+
+---
+
+## **III. Code có cấu trúc và code rối**
 
 ### **1/ Định nghĩa**
 
-- **Tuần tự (sequence)**: làm lần lượt từng bước, không rẽ.
-- **Lựa chọn (selection)**: lựa chọn kép **`if Q? then A else B endif`**, lựa chọn đơn **`if Q? then A endif`**.
-- **Vòng lặp (loop)**: **`while Q? do A endwhile`**.
-- **Mọi logic**, phức tạp cỡ nào, cũng xây được chỉ bằng 3 cấu trúc này.
+- **Code rối (spaghetti code)**: luồng chạy nhảy tới nhảy lui, thường do lạm dụng lệnh nhảy `goto`. Vẫn chạy được, nhưng **khó đọc, khó sửa, dễ sinh lỗi**.
+- **Code có cấu trúc**: chỉ ghép từ 3 cấu trúc cơ bản, đọc từ trên xuống là hiểu.
 
-***flowchart:*** *(từ trái qua: tuần tự, lựa chọn kép, lựa chọn đơn, vòng lặp while)*
+### **2/ Ví dụ**
 
-![alt text](img/03-ba-cau-truc.png)
+Cả 2 chương trình dưới đều tính tổng các số nguyên dương nhập vào, gặp số `0` thì dừng.
 
-***pseudocode:***
+***Bản rối, dùng `goto`:***
+
 ```c
-// lựa chọn kép
-if Q? then
-    A
-else
-    B
-endif
+#include <stdio.h>
 
-// vòng lặp while
-while Q? do
-    A
-endwhile
+int main() {
+    int x, tong = 0;
+nhap:
+    scanf("%d", &x);
+    if (x == 0) goto ketThuc;
+    if (x < 0) goto nhap;
+    tong = tong + x;
+    goto nhap;
+ketThuc:
+    printf("%d\n", tong);
+    return 0;
+}
 ```
 
-***Có thể bạn không biết...***: câu "mọi logic đều xây được bằng 3 cấu trúc" là một định lý đã được chứng minh (**định lý Böhm–Jacopini, 1966**). Nghĩa là lưu đồ rối cỡ nào cũng **luôn cấu trúc hóa được**. Bí thì nhớ 2 chiêu: **nhân bản đoạn bị dùng chung** và **thêm biến cờ / gộp điều kiện**.
+***Bản có cấu trúc:***
 
-### **2/ Cách hiểu**
+```c
+#include <stdio.h>
 
-- **Lựa chọn** giống ngã ba đường: hỏi 1 câu Yes/No, đi 1 trong 2 ngả, rồi 2 ngả **nhập lại thành 1 đường**.
-- **While** là "còn đúng thì còn làm": hỏi trước, Yes thì làm rồi quay lại hỏi, No thì thoát. Vì hỏi trước nên thân lặp có thể chạy **0 lần**.
+int main() {
+    int x, tong = 0;
+    scanf("%d", &x);
+    while (x != 0) {
+        if (x > 0) {
+            tong = tong + x;
+        }
+        scanf("%d", &x);
+    }
+    printf("%d\n", tong);
+    return 0;
+}
+```
 
-***Lưu ý***:
+- Bản rối phải dò từng nhãn `nhap`, `ketThuc` mới biết chương trình chạy theo thứ tự nào.
+- Bản có cấu trúc đọc một lần là thấy: đọc số, còn khác 0 thì cộng nếu dương rồi đọc tiếp, cuối cùng in tổng.
 
-- Trong thân while **phải có lệnh làm thay đổi điều kiện** (tăng biến đếm, nhập giá trị mới...), không thì lặp vô hạn.
-- Mũi tên quay về của vòng lặp phải trỏ về **ngay trước hình thoi điều kiện**.
-- 2 nhánh của lựa chọn phải **nhập lại tại một điểm** rồi mới đi tiếp.
+### **3/ Cách đưa code rối về có cấu trúc**
+
+1. Tìm chỗ nào **quay ngược lên trên**: đó là một vòng lặp. Điều kiện để quay lại chính là điều kiện của `while`.
+2. Tìm chỗ nào **chọn một trong hai đường**: đó là `if` hoặc `if else`.
+3. Phần còn lại chạy thẳng là tuần tự.
+4. Viết lại bằng `while` và `if`, rồi **chạy thử cả 2 bản với cùng một bộ dữ liệu** để chắc chắn kết quả giống nhau.
 
 ---
 
-## **III. Kết nối các cấu trúc**
+## **IV. Đọc dữ liệu tới khi hết: lệnh đọc trước vòng lặp**
 
-### **1/ 2 kiểu kết nối**
+### **1/ Vấn đề**
 
-- **Xếp chồng (stacking)**: nối đuôi nhau, cuối cấu trúc này nối vào đầu cấu trúc kia.
-- **Lồng nhau (nesting)**: một cấu trúc nằm **bên trong** cấu trúc khác.
-- Xếp bao nhiêu, lồng bao nhiêu tầng cũng được.
+Nhiều bài không cho biết trước có bao nhiêu số, chỉ nói "đọc tới khi gặp số `0`" hoặc "đọc tới hết dữ liệu". Muốn kiểm tra điều kiện dừng thì **phải có một số trong tay trước khi vào vòng lặp**.
 
-### **2/ Ví dụ xếp chồng** *(tuần tự, rồi lựa chọn, rồi vòng lặp)*
+### **2/ Mẫu chuẩn**
 
-![alt text](img/03-stacking.png)
-
-***pseudocode:***
 ```c
-process A
-process B
-if Q1? then
-    process C
-else
-    process D
-endif
-while Q2? do
-    process E
-endwhile
+scanf("%d", &x);              // đọc giá trị đầu tiên, trước vòng lặp
+while (x != DAU_HIEU_DUNG) {
+    /* xử lý x ở đây */
+    scanf("%d", &x);          // đọc giá trị tiếp theo, ở cuối thân vòng lặp
+}
 ```
 
-### **3/ Ví dụ lồng nhau** *(vòng lặp nằm trong nhánh Yes của lựa chọn)*
+Bản có cấu trúc ở mục III chính là mẫu này: `scanf` một lần trước `while`, và một lần ở cuối thân `while`.
 
-![alt text](img/03-nesting.png)
+### **3/ Đọc tới khi hết dữ liệu (EOF)**
 
-***pseudocode:***
+`scanf` trả về **số giá trị đọc được**. Khi hết dữ liệu nó trả về hằng `EOF`. Vì vậy có thể gộp "đọc" và "kiểm tra" vào cùng một chỗ:
+
 ```c
-if Q1? then
-    process I
-    while Q3? do
-        process L
-    endwhile
-    process K
-else
-    process D
-endif
+#include <stdio.h>
+
+int main() {
+    int x, dem = 0;
+    long long tong = 0;
+    while (scanf("%d", &x) == 1) {
+        tong = tong + x;
+        dem = dem + 1;
+    }
+    printf("Doc duoc %d so, tong = %lld\n", dem, tong);
+    return 0;
+}
 ```
 
-### **4/ Cách hiểu**
+Gõ từ bàn phím thì báo hết dữ liệu bằng `Ctrl + Z` rồi Enter trên Windows, hoặc `Ctrl + D` trên macOS và Linux.
 
-- Coi mỗi cấu trúc như **một viên Lego** có đúng **1 chốt vào** ở trên và **1 chốt ra** ở dưới.
-- Nhờ vậy mình có thể chồng viên này lên viên kia, hoặc nhét nguyên một viên vào chỗ "process X" của viên khác. Đó là toàn bộ bí mật của lập trình có cấu trúc.
+***Lỗi hay gặp***: chỉ đọc ở **đầu** thân vòng lặp mà không đọc trước vòng lặp. Khi đó giá trị dừng (ví dụ số `0`) vẫn bị xử lý thêm một lần trước khi vòng lặp kịp kiểm tra.
 
 ---
 
-## **IV. Khi nào logic "có cấu trúc"?**
+## **V. Biến cờ (flag)**
 
-logic **có cấu trúc** khi:
+### **1/ Định nghĩa**
 
-1. Chỉ gồm **tuần tự, lựa chọn, while**, nối với nhau bằng **xếp chồng** hoặc **lồng nhau**.
-2. Mỗi cấu trúc có **đúng 1 điểm vào và 1 điểm ra**.
+- **Biến cờ** là một biến chỉ nhận 2 giá trị, thường là `0` và `1`, dùng để **ghi nhớ một chuyện đã xảy ra hay chưa**.
+- Biến cờ là biến bình thường, không phải cấu trúc mới. Chương trình dùng biến cờ vẫn chỉ gồm 3 cấu trúc cơ bản.
 
-***cách kiểm tra nhanh một lưu đồ:***
+### **2/ Ví dụ**
 
-1. Mỗi hình thoi là **if** (2 nhánh đi xuống rồi nhập lại) hay **while** (1 nhánh quay ngược lên ngay trước nó)?
-2. Nếu là **if**: 2 nhánh có nhập lại ở **cùng một điểm** không? Giữa đường có mũi tên nào chui vào/chui ra không?
-3. Nếu là **while**: mũi tên quay về có trỏ **ngay trước hình thoi** không?
-4. Có hình nào bị **2 luồng khác nhau cùng đổ vào** giữa chừng không? Có là phi cấu trúc.
+Nhập 10 nhiệt độ đo trong ngày, báo xem có lúc nào âm độ không:
+
+```c
+#include <stdio.h>
+
+int main() {
+    double t;
+    int coAm = 0;                    // cờ: chưa thấy số âm
+    int i = 0;
+    while (i < 10) {
+        scanf("%lf", &t);
+        if (t < 0) {
+            coAm = 1;                // dựng cờ
+        }
+        i = i + 1;
+    }
+    if (coAm == 1) {
+        printf("Co luc duoi 0 do\n");
+    } else {
+        printf("Ca ngay deu tu 0 do tro len\n");
+    }
+    return 0;
+}
+```
+
+### **3/ Cách hiểu**
+
+- Cờ giống cái cờ trên hộp thư ở mấy phim Mỹ: có thư thì dựng cờ lên, ai đi ngang nhìn là biết, không cần mở hộp ra xem lại từng lá.
+- Đặt cờ **trước** vòng lặp, dựng cờ **trong** vòng lặp, xem cờ **sau** vòng lặp. Đừng in kết luận ngay trong vòng lặp, vì lúc đó chưa xét hết dữ liệu.
 
 ---
 
-## **V. Phân tích tính cấu trúc (slide 13)**
+## **Bài tự luyện**
 
-***Đề: nhận xét tính cấu trúc của F.1 và F.2***
-
-![alt text](img/03-f1-f2.png)
-
-### **1/ F.1 có cấu trúc**
-
-- **D?** có nhánh Yes đi vào thân rồi quay ngược lên đúng trước D?, nên đây là **while D**.
-- Thân lặp là **lựa chọn đơn E?**. Tức là **while lồng if**, hợp lệ:
+***Đề: chương trình dưới đây đọc các số nguyên tới khi gặp số `-1`, in ra số lớn nhất trong các số đã đọc (không tính `-1`). Viết lại không dùng `goto`, rồi chạy thử cả 2 bản với dữ liệu `4 9 2 7 -1`.***
 
 ```c
-while D? do
-    if E? then
-        F
-    endif
-endwhile
+#include <stdio.h>
+
+int main() {
+    int x, lonNhat = 0, coSo = 0;
+docSo:
+    scanf("%d", &x);
+    if (x == -1) goto inKetQua;
+    if (coSo == 0 || x > lonNhat) lonNhat = x;
+    coSo = 1;
+    goto docSo;
+inKetQua:
+    if (coSo == 1) printf("%d\n", lonNhat);
+    else printf("Khong co so nao\n");
+    return 0;
+}
 ```
 
-### **2/ F.2 không có cấu trúc**
-
-- Nhánh No của **H?** và nhánh No của **I?** cùng đổ vào **một hình J**, tức J bị **dùng chung**.
-- Vậy là lựa chọn I? không có điểm ra riêng, vi phạm quy tắc "1 vào 1 ra".
-
-***cách sửa:*** **nhân bản J**, cho nhánh No của I? có một J riêng. Logic vẫn y vậy.
-
-***flowchart F.2 sau khi cấu trúc hóa:***
-
-![alt text](img/03-f2-cau-truc.png)
-
-***pseudocode:***
-```c
-G
-if H? then
-    if I? then
-        K
-    else
-        J
-    endif
-else
-    J
-endif
-```
-
-***kiểm tra lại mọi đường đi:***
-
-| H? | I? | Gốc làm | Bản sửa làm |
-|---|---|---|---|
-| No | - | G, J | G, J |
-| Yes | No | G, J | G, J |
-| Yes | Yes | G, K | G, K |
-
----
-
-## **VI. Kỹ thuật "gỡ rối" (slide 15-16)**
-
-- Đi **từ trên xuống**, mỗi lần chỉ vẽ thêm **1 hình**.
-- Gặp **hình đã vẽ rồi** (bị dùng chung) thì **vẽ thêm một bản sao** chứ không kéo mũi tên về hình cũ.
-
-***bước 1-4:*** vẽ G, hỏi H?, nhánh No tới J, nhánh Yes tới I?
-
-![alt text](img/03-go-roi-1.png)
-
-***bước 5-7:*** nhánh No của I? cũng tới J, nên **vẽ J mới** thay vì nối về J cũ (nét đứt); thêm K cho nhánh Yes; cuối cùng nhập các nhánh lại
-
-![alt text](img/03-go-roi-2.png)
-
-***Lưu ý***: nhân bản trong lưu đồ là **hợp lệ và được khuyến khích**, đừng sợ trùng. Khi code thật mà đoạn bị nhân bản dài quá thì gom nó thành **mô-đun** rồi gọi ở cả 2 chỗ.
-
----
-
-## **VII. Cấu trúc hóa vòng lặp: đầu vào mồi (priming input)**
-
-### **1/ Logic phi cấu trúc**
-
-![alt text](img/03-eof-phi-cau-truc.png)
-
-- Chương trình đọc từng số, nhân đôi, in ra, cho tới khi hết dữ liệu (**`eof`** = end of file).
-- ***vì sao phi cấu trúc?*** mũi tên quay về **không trỏ về hình thoi `not eof?`** mà trỏ về **lệnh input nằm trước nó**. Hình thoi nằm giữa thân lặp nên đây **không phải while**.
-
-### **2/ Cách sửa**
-
-1. Đặt **1 lệnh input trước vòng lặp**, gọi là **đầu vào mồi (priming input)**.
-2. Vòng **while** hỏi **`not eof?`**.
-3. **Cuối thân lặp** input thêm lần nữa để có dữ liệu cho lần hỏi sau.
-
-***slide 18:*** bản (3) có cấu trúc nhưng **sai** vì chỉ nhập 1 lần rồi lặp vô hạn trên cùng 1 số; bản (4) **đúng**
-
-![alt text](img/03-eof-cac-buoc.png)
-
-***flowchart bản có cấu trúc:***
-
-![alt text](img/03-eof-cau-truc.png)
-
-***pseudocode:***
-```c
-start
-    declarations
-        num originalNumber
-        num calculatedAnswer
-    input originalNumber            // input mồi
-    while not eof do
-        calculatedAnswer = originalNumber * 2
-        output calculatedAnswer
-        input originalNumber        // input cho lần sau
-    endwhile
-stop
-```
-
-***GHI NHỚ***: mẫu **input mồi** dùng cho **mọi** bài "nhập cho tới khi ..." (nhập 0 thì dừng, nhập giá 0 thì dừng...):
+<details>
+<summary>Xem lời giải</summary>
 
 ```c
-input x
-while x chưa phải giá trị dừng do
-    xử lý x
-    input x
-endwhile
+#include <stdio.h>
+
+int main() {
+    int x, lonNhat = 0, coSo = 0;
+    scanf("%d", &x);                 // đọc trước vòng lặp
+    while (x != -1) {
+        if (coSo == 0 || x > lonNhat) {
+            lonNhat = x;
+        }
+        coSo = 1;
+        scanf("%d", &x);             // đọc số tiếp theo
+    }
+    if (coSo == 1) {
+        printf("%d\n", lonNhat);
+    } else {
+        printf("Khong co so nao\n");
+    }
+    return 0;
+}
 ```
 
----
+- `goto docSo` ở cuối là chỗ quay ngược lên, nên đó là vòng lặp. Điều kiện thoát là `x == -1`, vậy điều kiện tiếp tục lặp là `x != -1`.
+- `coSo` là biến cờ, dùng để biết đã đọc được số nào chưa. Nhờ cờ này mà dữ liệu toàn số âm như `-5 -3 -1` vẫn ra đúng `-3`.
 
-## **VIII. Dặn dò: cấu trúc hóa logic "tắm cho chó"**
+***Test***: `4 9 2 7 -1` ra `9`. Nhập ngay `-1` ra `Khong co so nao`.
 
-***Đề: lưu đồ phi cấu trúc (sách Farrell, tr.110-113)***
-
-![alt text](img/03-tam-cho-phi-cau-truc.png)
-
-### **1/ Đọc hiểu logic gốc**
-
-1. Catch dog (bắt chó).
-2. **Q1** Does dog run away? Yes thì quay về bước 1, No thì sang 3.
-3. Turn on water (mở nước).
-4. **Q2** Does dog run away? Yes thì nhảy tới 7, No thì sang 5.
-5. Get dog wet and apply shampoo.
-6. **Q3** Does dog run away? Yes thì nhảy tới 7, No thì nhảy tới 10.
-7. Turn off water (tắt nước).
-8. Catch dog (bắt lại).
-9. **Q4** Does dog have shampoo on? Yes thì nhảy tới 10, No thì quay về Q1.
-10. Rinse dog (xả nước), stop.
-
-***vì sao phi cấu trúc?***
-
-- "Turn off water" bị **Q2 và Q3 dùng chung**.
-- "Rinse dog" bị **Q3 và Q4 dùng chung**.
-- Q4 nhảy ngược về giữa chương trình, tạo một vòng lặp lớn **không có hình thoi ở đầu**.
-
-### **2/ Hướng giải**
-
-1. Vòng Q1 "bắt, chạy thì bắt lại" chính là **mẫu input mồi**: Catch dog trước, rồi **`while dog runs away: Catch dog`**.
-2. Vòng lớn (Q1 tới Q4) có **2 lối thoát** nên dùng **biến cờ `bathDone`**: chỗ nào bản gốc đi tới Rinse dog thì gán **`bathDone = "Yes"`**, còn vòng while lớn lặp khi **`bathDone = "No"`**.
-3. Đoạn "Turn off water, Catch dog, hỏi Q4" bị dùng chung thì **nhân bản** vào cả 2 nhánh.
-
-***flowchart đã cấu trúc hóa:***
-
-![alt text](img/03-tam-cho-cau-truc.png)
-
-***pseudocode:***
-```c
-start
-    declarations
-        string bathDone = "No"          // biến cờ, tới bước xả nước chưa?
-    Catch dog
-    while bathDone = "No" do
-        while dog runs away do          // vòng Q1
-            Catch dog
-        endwhile
-        Turn on water
-        if dog runs away then           // Q2
-            Turn off water
-            Catch dog
-            if dog has shampoo on then  // Q4 (bản sao 1)
-                bathDone = "Yes"
-            endif
-        else
-            Get dog wet and apply shampoo
-            if dog runs away then       // Q3
-                Turn off water
-                Catch dog
-                if dog has shampoo on then  // Q4 (bản sao 2)
-                    bathDone = "Yes"
-                endif
-            else
-                bathDone = "Yes"
-            endif
-        endif
-    endwhile
-    Rinse dog
-stop
-```
-
-***kiểm tra lại:***
-
-- **Chó ngoan suốt**: bắt, mở nước, xà phòng, Q3 No, cờ = Yes, thoát vòng, xả nước ✓
-- **Chạy mà còn xà phòng**: bắt lại, cờ = Yes, xả nước ✓ (giống Q4 = Yes)
-- **Chạy mà mất xà phòng**: cờ vẫn No, vòng lớn lặp lại từ Q1 ✓ (giống Q4 = No)
-
-***Lưu ý***: biến cờ chỉ là một biến bình thường, **không phải cấu trúc mới**, nên lưu đồ vẫn chỉ gồm 3 cấu trúc cơ bản.
-
----
-
-## **Bài tập về nhà**
-
-***Đề: cấu trúc hóa logic sau, viết lại bằng mã giả có cấu trúc:***
-
-```c
-B-1. Nhập x
-B-2. Nếu hết dữ liệu (eof) thì chuyển đến B-6
-B-3. Nếu x < 0 thì xuất "So am", ngược lại xuất "So khong am"
-B-4. Nhập x
-B-5. Quay lại B-2
-B-6. Kết thúc
-```
-
-- Gợi ý: B-1 chính là input mồi, B-2 là điều kiện của vòng lặp (nhớ đúng quy ước "Yes là tiếp tục lặp").
-- Lời giải nằm ở đầu bài [Lab 02](./04-lab02.md).
+</details>

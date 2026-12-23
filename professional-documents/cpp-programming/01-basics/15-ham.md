@@ -7,46 +7,6 @@ sidebar_position: 15
 description: "Định nghĩa hàm; Tham số và đối số; return; Phạm vi biến; Gọi bằng giá trị vs gọi bằng địa chỉ; Truyền mảng cho hàm; Nguyên mẫu hàm; Viết lại bài mảng theo kiểu chia hàm; Đệ quy"
 ---
 ---
-## **Lời giải bài tập về nhà (Lab 07)**
-
-***Đề: nhập 2 chuỗi S1, S2. Đếm số lần S2 xuất hiện trong S1. Ví dụ S1 = "con meo con cho con", S2 = "con" ra 3.***
-
-```c
-#include <stdio.h>
-#include <string.h>
-
-int main() {
-    char s1[256], s2[256];
-    int len1, len2, count = 0;
-
-    printf("Nhap chuoi S1: ");
-    fgets(s1, 256, stdin);
-    s1[strcspn(s1, "\n")] = '\0';
-    printf("Nhap chuoi S2: ");
-    fgets(s2, 256, stdin);
-    s2[strcspn(s2, "\n")] = '\0';
-
-    len1 = strlen(s1);
-    len2 = strlen(s2);
-    for (int i = 0; i <= len1 - len2; i++) {
-        int j = 0;
-        while (j < len2 && s1[i + j] == s2[j])
-            j++;
-        if (j == len2)
-            count++;
-    }
-
-    printf("S2 xuat hien %d lan trong S1\n", count);
-    return 0;
-}
-```
-
-***test:*** ví dụ của đề ra 3; "aaaa" với "aa" ra 3 (đếm cả các lần chồng lên nhau).
-
-- Lấy đúng vòng so khớp của thuật toán tìm chuỗi con ở Lab 07, chỉ khác là khớp thì **đếm rồi đi tiếp** chứ không bật cờ để dừng.
-
----
-
 ## **I. Định nghĩa hàm**
 
 ### **1/ Cú pháp**
@@ -59,15 +19,15 @@ int main() {
 
 ***ví dụ***
 ```c
-double computeRectangleArea(double length, double width) {
-    // length, width là tham số
-    double area = length * width;
-    return area;
+double tinhBMI(double canNang, double chieuCao) {
+    // canNang, chieuCao là tham số
+    double bmi = canNang / (chieuCao * chieuCao);
+    return bmi;
 }
 
 int main() {
-    double area = computeRectangleArea(3.0, 2.0);
-    // 3.0, 2.0 là đối số
+    double bmi = tinhBMI(60.0, 1.70);
+    // 60.0, 1.70 là đối số, bmi khoảng 20.76
     return 0;
 }
 ```
@@ -199,7 +159,7 @@ int sum(int a, int b) {
 
 ## **VI. Ví dụ: viết lại bài mảng theo kiểu chia hàm**
 
-- Gộp Mảng bài 1 + bài 2 + tìm min/max, **mỗi việc một hàm**.
+- Gộp mấy việc hay làm với mảng: tổng các số nguyên tố, trung bình cộng, đếm số lớn hơn trung bình, tìm min và max. **Mỗi việc một hàm**.
 - Đề kiểm tra hay yêu cầu **"viết hàm ..."**, nên tập viết theo khung này.
 
 ```c
@@ -349,12 +309,63 @@ in ra gì?
 
 ---
 
-## **Bài tập về nhà**
+## **Bài tự luyện**
 
-***Đề: viết 2 hàm rồi gọi thử trong main:***
+***Đề: viết 2 hàm rồi gọi thử trong `main`:***
 
-1. **`void divide(int a, int b, int *quotient, int *remainder)`**: trả về cả thương nguyên và số dư của a chia b qua 2 con trỏ.
-2. **`int isPalindromeNumber(int n)`**: trả về 1 nếu n là số đối xứng (vd 12321), 0 nếu không.
+1. **`void doiGiay(int tongGiay, int *gio, int *phut, int *giay)`**: đổi tổng số giây ra giờ, phút, giây, trả kết quả qua 3 con trỏ.
+2. **`int laSoHoanHao(int n)`**: trả về 1 nếu `n` là **số hoàn hảo**, 0 nếu không. Số hoàn hảo là số bằng tổng các ước dương nhỏ hơn nó, ví dụ `28 = 1 + 2 + 4 + 7 + 14`.
 
-- Gợi ý: hàm 2 lấy lại đúng lời giải bài tập về nhà ở đầu bài Mảng và Chuỗi, chỉ cần gói vào hàm.
-- Lời giải nằm ở đầu bài [Lab 08](./16-lab08.md).
+***Trong `main`: nhập một số giây rồi in dạng `H gio M phut S giay`, sau đó in mọi số hoàn hảo nhỏ hơn 10 000.***
+
+<details>
+<summary>Xem lời giải</summary>
+
+```c
+#include <stdio.h>
+
+void doiGiay(int tongGiay, int *gio, int *phut, int *giay);
+int laSoHoanHao(int n);
+
+int main() {
+    int t, h, m, s;
+    printf("Nhap so giay: ");
+    scanf("%d", &t);
+    doiGiay(t, &h, &m, &s);
+    printf("%d gio %d phut %d giay\n", h, m, s);
+
+    printf("So hoan hao nho hon 10000:");
+    for (int n = 2; n < 10000; n++)
+        if (laSoHoanHao(n))
+            printf(" %d", n);
+    printf("\n");
+    return 0;
+}
+
+void doiGiay(int tongGiay, int *gio, int *phut, int *giay) {
+    *gio = tongGiay / 3600;
+    *phut = tongGiay % 3600 / 60;
+    *giay = tongGiay % 60;
+}
+
+int laSoHoanHao(int n) {
+    int tong = 1;                      // 1 luôn là ước, n >= 2
+    for (int d = 2; d * d <= n; d++) {
+        if (n % d == 0) {
+            tong += d;
+            if (d != n / d)
+                tong += n / d;         // ước đi cặp với d
+        }
+    }
+    return n > 1 && tong == n;
+}
+```
+
+- `doiGiay` cần trả về 3 giá trị nên nhận 3 địa chỉ. Lúc gọi phải truyền `&h, &m, &s`.
+- Ước của `n` luôn đi theo cặp `d` và `n / d`, nên chỉ cần duyệt `d` tới căn của `n`. Riêng khi `d == n / d` (n là số chính phương) thì chỉ cộng một lần.
+
+***Test***: `3725` ra `1 gio 2 phut 5 giay`. Các số hoàn hảo nhỏ hơn 10 000 là `6 28 496 8128`.
+
+***Có thể bạn chưa biết***: mọi số hoàn hảo chẵn đều có dạng `2^(p−1) × (2^p − 1)` với `2^p − 1` là số nguyên tố, Euclid và Euler đã chứng minh điều này. Còn có số hoàn hảo lẻ nào không thì tới giờ vẫn chưa ai biết.
+
+</details>

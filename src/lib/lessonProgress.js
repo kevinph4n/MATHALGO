@@ -5,7 +5,7 @@ import useAuthSession from '../components/Auth/useAuthSession';
 // tiến độ học ở Góc Học Tập: bài nào đã "Đánh dấu đã hoàn thành"
 // - đã đăng nhập: lưu ở bảng lesson_progress trên supabase (supabase/lesson_progress.sql), máy nào cũng thấy
 // - chưa đăng nhập: lưu tạm trong trình duyệt (localStorage); đăng nhập vào là tự chuyển lên tài khoản rồi xoá bản tạm
-// mã bài = id của doc trong docusaurus (vd cpp-programming/01-basics/lab07-con-tro-voi-mang), đổi id trong front matter là mất tiến độ bài đó
+// mã bài = id của doc trong docusaurus (vd cpp-programming/01-basics/con-tro-va-mang), đổi id trong front matter là mất tiến độ bài đó
 
 const STORAGE_KEY = 'mathalgo:lessonProgress';
 const TABLE = 'lesson_progress';

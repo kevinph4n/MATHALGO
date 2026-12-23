@@ -7,54 +7,6 @@ sidebar_position: 13
 description: "Con trỏ là gì; & và *; Mảng trong bộ nhớ; Tên mảng là con trỏ hằng; Số học con trỏ; Con trỏ tới mảng vs mảng các con trỏ; Con trỏ chỉ mục; Con trỏ char và chuỗi; strtok; Mảng các con trỏ char"
 ---
 ---
-## **Lời giải bài tập về nhà (Bài tập Chuỗi)**
-
-***Đề: kiểm tra chuỗi đối xứng, bỏ qua dấu cách, không phân biệt hoa thường. Ví dụ "Never odd or even".***
-
-```c
-#include <stdio.h>
-#include <string.h>
-#include <ctype.h>
-
-int main() {
-    char s[256];
-    int left = 0, right, isPalindrome = 1;
-
-    printf("Nhap chuoi: ");
-    fgets(s, 256, stdin);
-    s[strcspn(s, "\n")] = '\0';
-    right = strlen(s) - 1;
-
-    while (left < right) {
-        if (s[left] == ' ') {
-            left++;
-        } else if (s[right] == ' ') {
-            right--;
-        } else {
-            if (tolower(s[left]) != tolower(s[right])) {
-                isPalindrome = 0;
-                break;
-            }
-            left++;
-            right--;
-        }
-    }
-
-    if (isPalindrome)
-        printf("Chuoi doi xung\n");
-    else
-        printf("Chuoi khong doi xung\n");
-    return 0;
-}
-```
-
-***test:*** "Never odd or even" đối xứng; "Abba" đối xứng; "hello" không.
-
-- **`left`** đi từ đầu vào, **`right`** đi từ cuối vào. Gặp dấu cách thì nhích qua, còn lại thì so 2 đầu, khác nhau là kết luận luôn rồi **`break`**.
-- So bằng **`tolower`** cả 2 bên nên "A" với "a" coi như nhau.
-
----
-
 ## **I. Con trỏ là gì**
 
 ### **1/ Định nghĩa**
@@ -98,14 +50,14 @@ Dùng **`*p`** khi p chưa trỏ vào đâu (đang là rác) là **chương trì
 
 ### **1/ Các phần tử nằm sát nhau**
 
-- **`int a[4] = {90, 91, 92, 93};`** (int 4 byte), bắt đầu ở địa chỉ 1000:
+- **`int a[4] = {7, 14, 21, 28};`** (int 4 byte), giả sử bắt đầu ở địa chỉ 2000:
 
 | Phần tử | a[0] | a[1] | a[2] | a[3] |
 |---|---|---|---|---|
-| Địa chỉ | 1000 | 1004 | 1008 | 1012 |
-| Giá trị | 90 | 91 | 92 | 93 |
+| Địa chỉ | 2000 | 2004 | 2008 | 2012 |
+| Giá trị | 7 | 14 | 21 | 28 |
 
-***Lưu ý***: slide vẽ int chiếm **2 byte** (1000, 1002...), đó là máy 16-bit đời cũ. Máy bây giờ **int = 4 byte**. Ý tưởng y vậy, chỉ khác con số.
+***Lưu ý***: một số tài liệu cũ vẽ `int` chiếm **2 byte**, đó là máy 16-bit đời cũ. Máy bây giờ `int` thường là **4 byte**. Muốn biết chắc trên máy mình thì in `sizeof(int)`.
 
 ### **2/ Cùng địa chỉ nhưng khác kiểu**
 
@@ -187,35 +139,37 @@ for (int *q = a; q < a + 5; q++)
 - **`int b[M][N]`**: **`int *p = (int *)b;`** thì **`b[i][j] = p[i * N + j]`**
 - **`int c[L][M][N]`**: **`int *p = (int *)c;`** thì **`c[i][j][k] = p[i * M * N + j * N + k]`**
 
-### **3/ Ví dụ (slide)**
+### **3/ Ví dụ**
+
+Bảng điểm 3 bạn, mỗi bạn 4 bài kiểm tra. Duyệt cả bảng bằng **một** con trỏ và **một** vòng lặp:
 
 ```c
-int a[4], b[4], c[4][3], d[4][3];
+#include <stdio.h>
 
-int *pa = a;
-// pa là con trỏ chỉ mục trỏ tới a[0]
-for (int i = 0; i < 4; i++) {
-    *(pa + i) = i;
-    // lưu giá trị vào a[i] thông qua pa
-    b[i] = *(pa + i);
-    // lấy a[i] thông qua pa rồi lưu vào b[i]
-}
+#define SO_BAN 3
+#define SO_BAI 4
 
-int *pc = (int *)c;
-// mảng nhiều chiều phải ép kiểu, pc trỏ tới c[0][0]
-for (int i = 0; i < 4; i++) {
-    for (int j = 0; j < 3; j++) {
-        *(pc + i * 3 + j) = i * 3 + j;
-        // lưu giá trị vào c[i][j]
-        d[i][j] = *(pc + i * 3 + j);
-        // lấy c[i][j] rồi lưu vào d[i][j]
-    }
+int main() {
+    int diem[SO_BAN][SO_BAI] = {
+        {7, 8, 6, 9},
+        {5, 9, 8, 7},
+        {10, 6, 7, 8},
+    };
+    int *p = (int *)diem;            // trỏ tới diem[0][0]
+    int tong = 0;
+    for (int k = 0; k < SO_BAN * SO_BAI; k++)
+        tong += *(p + k);
+    printf("Tong ca bang: %d\n", tong);
+
+    int i = 2, j = 1;                // ban thu 3, bai thu 2
+    printf("diem[%d][%d] = %d = p[%d]\n", i, j, diem[i][j], i * SO_BAI + j);
+    return 0;
 }
 ```
 
-***kết quả:*** a và b đều là 0 1 2 3; c và d đều là 0 tới 11 xếp theo hàng.
+***Kết quả:*** `Tong ca bang: 90` và `diem[2][1] = 6 = p[9]`. Phần tử hàng `i` cột `j` nằm ở vị trí `i × SO_BAI + j` trong dãy trải phẳng, vì trước nó có đủ `i` hàng, mỗi hàng `SO_BAI` phần tử.
 
-***Lưu ý***: **`sizeof(a)`** của mảng là kích thước **cả mảng** (4 × 4 = 16 byte), còn **`sizeof(pa)`** của con trỏ chỉ là kích thước **một địa chỉ** (8 byte trên máy 64-bit). **Con trỏ không biết mảng dài bao nhiêu.**
+***Lưu ý***: **`sizeof(diem)`** của mảng là kích thước **cả mảng** (12 × 4 = 48 byte), còn **`sizeof(p)`** của con trỏ chỉ là kích thước **một địa chỉ** (8 byte trên máy 64-bit). **Con trỏ không biết mảng dài bao nhiêu.**
 
 ---
 
@@ -224,40 +178,40 @@ for (int i = 0; i < 4; i++) {
 ### **1/ Ví dụ**
 
 ```c
-char s1[6] = {'H', 'e', 'l', 'l', 'o', '\0'};
-char s2[] = "Ciao";
-// s2 là mảng chứa bản sao của "Ciao", sửa được, vd s2[0] = 'c';
-char *ps = "Aloha";
+char s1[5] = {'T', 'o', 'a', 'n', '\0'};
+char s2[] = "Tin";
+// s2 là mảng chứa bản sao của "Tin", sửa được, vd s2[0] = 't';
+char *ps = "Algo";
 // ps là con trỏ tới hằng chuỗi, không được sửa ps[0] = 'a' (sập chương trình)
 ps = s1;
 // con trỏ thì đổi chỗ trỏ được
 ps = s2;
-// s2 = "Hi";
-// lỗi vì tên mảng là con trỏ hằng, phải dùng strcpy(s2, "Hi")
+// s2 = "Ly";
+// lỗi vì tên mảng là con trỏ hằng, phải dùng strcpy(s2, "Ly")
 ```
 
-### **2/ So sánh `char s[] = "Aloha";` và `char *ps = "Aloha";`**
+### **2/ So sánh `char s[] = "Algo";` và `char *ps = "Algo";`**
 
-- **Bản chất**: **`s[]`** là mảng 6 byte chứa **bản sao** chuỗi; **`*ps`** là con trỏ tới **hằng chuỗi** nằm ở **vùng chỉ đọc**.
+- **Bản chất**: **`s[]`** là mảng 5 byte chứa **bản sao** chuỗi; **`*ps`** là con trỏ tới **hằng chuỗi** nằm ở **vùng chỉ đọc**.
 - **Sửa kí tự**: **`s[]`** sửa được, **`*ps`** **không được**.
 - **Trỏ sang chuỗi khác**: **`s[]`** không được (phải **`strcpy`**), **`*ps`** được (**`ps = s1;`**).
-- **`sizeof`**: **`s[]`** ra 6, **`*ps`** ra 8 (kích thước con trỏ).
+- **`sizeof`**: **`s[]`** ra 5 (4 kí tự và `'\0'`), **`*ps`** ra 8 (kích thước con trỏ).
 
-***Lưu ý***: slide ghi hàm **`strcopy(s1, s2)`**, hàm này **không tồn tại**, tên đúng là **`strcpy`**. Viết **`strcopy`** trong bài thi là lỗi biên dịch.
+***Lưu ý***: hàm chép chuỗi tên là **`strcpy`**, không có hàm nào tên `strcopy`. Gõ nhầm tên là lỗi biên dịch.
 
 ### **3/ `strtok`: hàm tách từ**
 
 ```c
-char s[] = "This is a test";
+char s[] = "toan,tin,ly,hoa";
 // phải là mảng (vì strtok sửa chuỗi), không phải char *s = "..."
-char *word = strtok(s, " ");
-// lần 1 truyền chuỗi, trả về "This"
-while (word != NULL) {
-    printf("%s\n", word);
-    word = strtok(NULL, " ");
+char *mon = strtok(s, ",");
+// lần 1 truyền chuỗi, trả về "toan"
+while (mon != NULL) {
+    printf("%s\n", mon);
+    mon = strtok(NULL, ",");
     // mấy lần sau truyền NULL để đi tiếp
 }
-// tách xong thì s chỉ còn "This" (strtok đã thay các dấu cách bằng '\0')
+// tách xong thì s chỉ còn "toan" (strtok đã thay các dấu phẩy bằng '\0')
 ```
 
 ---
@@ -267,11 +221,11 @@ while (word != NULL) {
 ### **1/ Ví dụ**
 
 ```c
-char *errorMsgs[4] = {"Cannot Open File", "Read Error", "Write Error", "Media Failure"};
-printf("%s", errorMsgs[1]);
-// Read Error
+char *thu[7] = {"Thu Hai", "Thu Ba", "Thu Tu", "Thu Nam", "Thu Sau", "Thu Bay", "Chu Nhat"};
+printf("%s", thu[4]);
+// Thu Sau
 
-char names[4][20] = {"An", "Binh", "Chau", "Dung"};
+char mon[3][20] = {"Giai tich", "Dai so", "Lap trinh"};
 // so với mảng 2 chiều kí tự
 ```
 
@@ -280,7 +234,7 @@ char names[4][20] = {"An", "Binh", "Chau", "Dung"};
 - **Bộ nhớ**: mảng con trỏ thì chuỗi dài bao nhiêu chiếm bấy nhiêu; mảng 2 chiều thì dòng nào cũng 20 byte (phí nếu chuỗi ngắn).
 - **Sửa nội dung chuỗi**: mảng con trỏ không được (nếu trỏ tới hằng chuỗi); mảng 2 chiều được.
 - **Đổi chỗ 2 chuỗi**: mảng con trỏ chỉ cần đổi 2 con trỏ (nhanh); mảng 2 chiều phải **`strcpy`** 3 lần.
-- **Nhập từ bàn phím**: mảng con trỏ không được (chưa có chỗ chứa); mảng 2 chiều được (như Chuỗi bài 16).
+- **Nhập từ bàn phím**: mảng con trỏ không được (chưa có chỗ chứa); mảng 2 chiều được.
 
 ---
 
@@ -312,9 +266,54 @@ char names[4][20] = {"An", "Binh", "Chau", "Dung"};
 
 ---
 
-## **Bài tập về nhà**
+## **Bài tự luyện**
 
-***Đề: nhập mảng n số nguyên. Chỉ dùng con trỏ (không dùng dấu `[]` khi truy cập phần tử), hãy đảo ngược mảng rồi in ra.***
+***Đề: nhập mảng `n` số nguyên (n ≤ 100) và số nguyên `k`. Chỉ dùng con trỏ, không dùng dấu `[]` khi truy cập phần tử, hãy xoay mảng sang phải `k` bước rồi in ra. Ví dụ `1 2 3 4 5` xoay phải 2 bước thành `4 5 1 2 3`.***
 
-- Gợi ý: 2 con trỏ, một trỏ đầu, một trỏ cuối, đổi chỗ rồi nhích dần vào giữa (giống bài palindrome ở trên).
-- Lời giải nằm ở đầu bài [Lab 07](./14-lab07.md).
+<details>
+<summary>Xem lời giải</summary>
+
+```c
+#include <stdio.h>
+
+#define MAX 100
+
+// đảo đoạn từ con trỏ dau tới con trỏ cuoi
+void dao(int *dau, int *cuoi) {
+    while (dau < cuoi) {
+        int t = *dau;
+        *dau = *cuoi;
+        *cuoi = t;
+        dau++;
+        cuoi--;
+    }
+}
+
+int main() {
+    int a[MAX], n, k;
+    printf("Nhap n: ");
+    scanf("%d", &n);
+    for (int *p = a; p < a + n; p++)
+        scanf("%d", p);
+    printf("Nhap k: ");
+    scanf("%d", &k);
+
+    k %= n;
+    dao(a, a + n - 1);           // đảo cả mảng
+    dao(a, a + k - 1);           // đảo k phần tử đầu
+    dao(a + k, a + n - 1);       // đảo phần còn lại
+
+    for (int *p = a; p < a + n; p++)
+        printf("%d ", *p);
+    printf("\n");
+    return 0;
+}
+```
+
+- **Mẹo 3 lần đảo**: đảo cả mảng thì `k` phần tử cuối lên đầu nhưng bị ngược thứ tự, nên đảo lại từng đoạn cho đúng chiều. Không cần mảng phụ.
+- `k %= n` vì xoay `n` bước là quay về như cũ. Xoay 7 bước với mảng 5 phần tử giống xoay 2 bước.
+- `scanf("%d", p)` không cần `&` vì `p` đã là địa chỉ.
+
+***Test***: `n = 5`, mảng `1 2 3 4 5`, `k = 2` ra `4 5 1 2 3`. Với `k = 7` cũng ra `4 5 1 2 3`.
+
+</details>

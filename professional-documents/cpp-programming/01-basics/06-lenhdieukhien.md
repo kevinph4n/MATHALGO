@@ -7,37 +7,6 @@ sidebar_position: 6
 description: "{...}, <expression> if, switch, while, do while, for, break, continue, return"
 ---
 ---
-## **Lời giải bài tập về nhà (Nền tảng C)**
-
-***Đề: nhập 2 số nguyên a và b (b khác 0). In ra tổng, hiệu, tích, thương (2 chữ số thập phân) và phần dư.***
-
-```c
-#define _CRT_SECURE_NO_WARNINGS
-#include <stdio.h>
-
-int main() {
-    int a, b;
-
-    printf("Nhap a: ");
-    scanf("%d", &a);
-    printf("Nhap b (khac 0): ");
-    scanf("%d", &b);
-
-    printf("Tong: %d\n", a + b);
-    printf("Hieu: %d\n", a - b);
-    printf("Tich: %d\n", a * b);
-    printf("Thuong: %.2f\n", (double)a / b);
-    printf("Du: %d\n", a % b);
-    return 0;
-}
-```
-
-***test:*** a = 17, b = 5 ra tổng 22, hiệu 12, tích 85, thương 3.40, dư 2.
-
-- **`(double)a / b`** ép a sang số thực **trước** rồi mới chia nên ra 3.40. Viết **`a / b`** thì ra 3, còn **`(double)(a / b)`** thì ra 3.00.
-
----
-
 ## **I. Các loại lệnh trong C**
 
 - **Lệnh khối \{ ... \}**: gom nhiều lệnh thành một lệnh
@@ -93,34 +62,31 @@ if (i) {
 
 - **Dạng bậc thang của if - else if - else**
 
-***Đề: nhập số điểm và phân loại Grade (biết từ 80 điểm là A, từ 71 điểm mà dưới 80 là B, từ 61 điểm mà dưới 70 là C, còn lại D)***
+***Đề: nhập điểm trung bình thang 10, in xếp loại học lực: từ 8 trở lên là Gioi, từ 6.5 tới dưới 8 là Kha, từ 5 tới dưới 6.5 là Trung binh, dưới 5 là Yeu.***
 ```c
-#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 
 int main() {
-    double mark;
-    char grade;
-    printf("Nhap so diem: ");
-    scanf("%lf", &mark);
-    
-    if (mark >= 80)
-        grade = 'A';
-    else if (mark >= 71)
-        grade = 'B';
-    else if (mark >= 61)
-        grade = 'C';
+    double diem;
+    printf("Nhap diem trung binh: ");
+    scanf("%lf", &diem);
+
+    if (diem >= 8)
+        printf("Gioi\n");
+    else if (diem >= 6.5)
+        printf("Kha\n");
+    else if (diem >= 5)
+        printf("Trung binh\n");
     else
-        grade = 'D';
-    printf("Grade cua ban la: %c\n", grade);
+        printf("Yeu\n");
     return 0;
 }
 ```
 ***cách hiểu***: bậc thang chạy đúng 1 nhánh, gặp điều kiện đúng đầu tiên thì làm rồi thoát, bỏ qua phần còn lại.
 
-Các nhánh sau sẽ tự động biết là các điều kiện trước đã sai rồi, nên chỉ cần so đúng điều kiện của mình *(giống bài tập phân loại từ BMI lúc trước đã làm)*
+Các nhánh sau tự động biết là các điều kiện trước đã sai rồi, nên chỉ cần so đúng điều kiện của mình. Ví dụ tới nhánh `diem >= 6.5` thì chắc chắn `diem < 8`, không cần viết `diem >= 6.5 && diem < 8`.
 
-**VẬY NÊN THỨ TỰ ĐIỀU KIỆN RẤT QUAN TRỌNG**. tưởng tượng nếu cho **`mark >=61`** lên trước thì dù 90 điểm cũng sẽ ra **`grade = C`**
+**VẬY NÊN THỨ TỰ ĐIỀU KIỆN RẤT QUAN TRỌNG**. tưởng tượng nếu đưa **`diem >= 5`** lên đầu thì dù 9.5 điểm cũng ra **Trung binh**
 
 Ngược lại nếu các điều kiện là độc lập *(ví dụ có thể cùng lúc đúng như bài cập nhật max min)* thì **dùng nhiều if riêng, không dùng else if**
 
@@ -136,35 +102,32 @@ printf("%s\n", (n % 2 == 0) ? "Chan" : "Le");
 
 ### **3/ Lệnh `switch`**
 
-***Đề: Nhập ranking -> Hệ thống trả về loại huy chương tương ứng (biết hạng 1 vàng, hạng 2 bạc, hạng 3 và 4 đồng, còn lại không có huy chương)***
+***Đề: máy bán nước có 4 nút. Nút 1 là nước suối giá 8 000, nút 2 là trà giá 12 000, nút 3 và nút 4 đều là cà phê (đá và nóng) cùng giá 15 000. Nhập số nút, in tên món và giá. Nút khác thì in `Nut khong hop le`.***
 ```c
-#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 
 int main() {
-    int rank;
-    printf("Enter ur ranking: ");
-    scanf("%d", &rank);
+    int nut;
+    printf("Chon nut: ");
+    scanf("%d", &nut);
 
-    switch (rank) {
+    switch (nut) {
         case 1:
-            printf("Huy chuong vang.\n");
+            printf("Nuoc suoi: 8000\n");
             break;
         case 2:
-            printf("Huy chuong bac.\n");
+            printf("Tra: 12000\n");
             break;
         case 3:
         case 4:
-            printf("Huy chuong dong.\n");
+            printf("Ca phe: 15000\n");
             break;
         default:
-            printf("Khong co huy chuong.\n");
+            printf("Nut khong hop le\n");
             break;
     }
-
     return 0;
 }
-
 ```
 
 ***quy tắc của `switch`:***
@@ -176,38 +139,36 @@ int main() {
 
 ### **4/ Khi nào dùng `if`, khi nào dùng `switch`?**
 
-- **`if - else if`**: so **khoảng** (**`mark >= 80`**), so **số thực**, điều kiện có **`&&`**, **`||`**.
-- **`switch`**: so **bằng** với một danh sách **giá trị rời rạc**: menu 1-2-3, tháng 1-12, xếp loại **`'A'`**, **`'B'`**...
+- **`if - else if`**: so **khoảng** (**`diem >= 8`**), so **số thực**, điều kiện có **`&&`**, **`||`**.
+- **`switch`**: so **bằng** với một danh sách **giá trị rời rạc**: menu 1, 2, 3, tháng 1 tới 12, kí tự **`'A'`**, **`'B'`**...
 
-***Có thể bạn không biết...***: nếu ngưỡng là **bội của 10** thì vẫn ép khoảng thành switch được bằng **`switch (mark / 10)`**:
+***Có thể bạn không biết...***: nếu các ngưỡng cách đều nhau thì vẫn ép khoảng thành `switch` được, bằng cách chia cho bước nhảy để đưa mỗi khoảng về một số nguyên. Ví dụ quy đổi điểm thang 100 ra điểm chữ với các mốc 90, 80, 70:
 
 ```c
-#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 
 int main() {
-    double mark;
-    char grade;
+    int diem;
+    printf("Nhap diem thang 100: ");
+    scanf("%d", &diem);
 
-    printf("Nhap so diem: ");
-    scanf("%lf", &mark);
-
-    switch ((int)(mark / 10)) { //do nhập thang 100 thì quy về thang 10 là được case
-        case 10:case 9:case 8:
-            grade = 'A'; // mark tu 80 toi 100
+    switch (diem / 10) {
+        case 10:
+        case 9:
+            printf("A\n");      // từ 90 tới 100
+            break;
+        case 8:
+            printf("B\n");      // từ 80 tới 89
             break;
         case 7:
-            grade = 'B'; // mark tu 70 den can 80
+            printf("C\n");      // từ 70 tới 79
             break;
         default:
-            grade = 'F'; // mark duoi 70
+            printf("F\n");      // dưới 70
             break;
     }
-
-    printf("Grade cua ban la: %c\n", grade);
     return 0;
 }
-
 ```
 
 ---
@@ -253,9 +214,8 @@ while (i <= 100) {
 }
 ```
 
-***Đề: In số từ 1->100 bằng 2 cách for và while***
+***Đề: in các số từ 1 tới 100 bằng 2 cách, `for` và `while`.***
 ```c
-#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 
 int main() {
@@ -297,10 +257,10 @@ for (int x = 0, y = 10; x <= y; x++, y--)
     printf("x = %d, y = %d\n", x, y);
 ```
 
-***for bỏ trống phần gia tăng (slide):***
+***for bỏ trống phần gia tăng:***
 ```c
 for (int x = 1; x; ) {
-    printf("Enter an integer (0 to exit): ");
+    printf("Nhap so nguyen (0 de thoat): ");
     scanf("%d", &x);
 }
 // x được cập nhật bằng scanf trong thân, nhập 0 thì dừng
@@ -334,25 +294,39 @@ while (1) { ... if (...) break; }
     - trong **`while`** / **`do while`**: nhảy **thẳng tới kiểm tra điều kiện**.
 - Vòng lặp lồng nhau thì cả 2 chỉ tác động lên **vòng trong cùng** chứa nó.
 
-### **2/ Ví dụ (slide 19)**
+### **2/ Ví dụ**
+
+In các số từ 1 tới 20 trừ bội của 3, và dừng hẳn khi gặp số đầu tiên chia hết cho 17:
 
 ```c
-for (int i = 0; i < 10; i++) {
-    if (i == 5)
-        continue;
-        // không in 5
-    printf("i = %d", i);
-}
+#include <stdio.h>
 
-i = 0;
-while (i < 10) {
-    printf("i = %d", i);
-    i++;
-    // phải đặt trước continue
-    if (i == 5)
-        continue;
+int main() {
+    for (int i = 1; i <= 20; i++) {
+        if (i % 17 == 0)
+            break;           // thoát hẳn vòng lặp
+        if (i % 3 == 0)
+            continue;        // bỏ qua số này, sang số kế tiếp
+        printf("%d ", i);
+    }
+    printf("\n");
+
+    int i = 1;
+    while (i <= 20) {
+        int x = i;
+        i++;                 // phải tăng trước continue
+        if (x % 17 == 0)
+            break;
+        if (x % 3 == 0)
+            continue;
+        printf("%d ", x);
+    }
+    printf("\n");
+    return 0;
 }
 ```
+
+Cả 2 vòng đều in `1 2 4 5 7 8 10 11 13 14 16`.
 
 ***tại sao trong while phải tăng i trước continue?*** vì **`continue`** trong while nhảy **thẳng về điều kiện**. Nếu **`i++`** nằm sau continue thì tới lúc i = 5 lệnh tăng bị bỏ qua mãi, i kẹt ở 5, **lặp vô tận**. Còn for thì **`i++`** nằm ở phần gia tăng nên không sao.
 
@@ -360,19 +334,51 @@ while (i < 10) {
 
 ## **IV. Mấy mẫu vòng lặp dùng đi dùng lại**
 
-- **Đếm / tổng / tích**: khởi tạo **`count = 0; sum = 0; prod = 1;`**, trong vòng lặp **`count++; sum += x; prod *= x;`** (Lab05 bài 3, Mảng bài 2)
-- **Input mồi**: **`scanf(x); while (x != 0) { xử lý; scanf(x); }`** (Lệnh bài 3, 4, 5; Mảng bài 4)
-- **Tách chữ số**: **`while (n > 0) { d = n % 10; ...; n /= 10; }`** (Lệnh bài 6, 7, 11)
-- **Biến cờ**: **`found = 0; ... if (...) found = 1; ... if (found)`** (Lab06 bài 1, Mảng bài 8, 11)
-- **Max / min**: khởi tạo bằng **phần tử đầu**, so rồi cập nhật (Lệnh bài 5, Lab06 bài 1)
-- **Cập nhật dần**: **`power *= a; factorial *= k;`** thay vì tính lại từ đầu (Lab05 bài 5, Lệnh bài 10)
-- **Nhập lại khi sai**: **`do { scanf(n); } while (n không hợp lệ);`** (Lệnh bài 11)
+- **Đếm, tổng, tích**: khởi tạo `dem = 0; tong = 0; tich = 1;` trước vòng lặp, trong vòng lặp thì `dem++; tong += x; tich *= x;`
+- **Đọc trước vòng lặp**: `scanf(x); while (x != 0) { xử lý; scanf(x); }`
+- **Tách chữ số**: `while (n > 0) { d = n % 10; ...; n /= 10; }`
+- **Biến cờ**: `co = 0;` trước vòng lặp, `if (...) co = 1;` trong vòng lặp, `if (co)` sau vòng lặp.
+- **Lớn nhất, nhỏ nhất**: lấy **phần tử đầu tiên** làm mốc, so các phần tử còn lại rồi cập nhật.
+- **Cập nhật dần**: `luyThua *= a; giaiThua *= k;` thay vì tính lại từ đầu mỗi vòng.
+- **Nhập lại khi sai**: `do { scanf(n); } while (n không hợp lệ);`
 
+Bài tập Lệnh điều khiển ở bài sau dùng đủ cả 7 mẫu này.
 ---
 
-## **Bài tập về nhà**
+## **Bài tự luyện**
 
-***Đề: viết chương trình C nhập số nguyên dương n (nhập sai thì bắt nhập lại). In ra các số từ 1 đến n chia hết cho 3 nhưng không chia hết cho 5.***
+***Đề: nhập số nguyên `n` từ 1 tới 1000, nhập sai thì bắt nhập lại. In ra các số từ 1 tới `n` chia hết cho 4 hoặc cho 6 nhưng không chia hết cho 12, mỗi số cách nhau một dấu cách, rồi in tổng của chúng.***
 
-- Gợi ý: **`do while`** để bắt nhập lại, **`for`** + **`continue`** để bỏ qua số không thỏa.
-- Lời giải nằm ở đầu bài [Lab 05](./07-lab05.md).
+<details>
+<summary>Xem lời giải</summary>
+
+```c
+#include <stdio.h>
+
+int main() {
+    int n;
+    do {
+        printf("Nhap n (1..1000): ");
+        scanf("%d", &n);
+    } while (n < 1 || n > 1000);
+
+    int tong = 0;
+    for (int i = 1; i <= n; i++) {
+        if (i % 12 == 0)
+            continue;
+        if (i % 4 == 0 || i % 6 == 0) {
+            printf("%d ", i);
+            tong += i;
+        }
+    }
+    printf("\nTong: %d\n", tong);
+    return 0;
+}
+```
+
+- `do while` để bắt nhập lại, vì phải nhập ít nhất 1 lần rồi mới kiểm tra được.
+- Loại bội của 12 trước bằng `continue`, phần còn lại của thân vòng lặp chỉ còn lo điều kiện "chia hết cho 4 hoặc 6".
+
+***Test***: `n = 30` ra `4 6 8 16 18 20 28 30` và `Tong: 130`.
+
+</details>

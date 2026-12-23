@@ -7,39 +7,6 @@ sidebar_position: 5
 description: "Khung một chương trình C; _CRT_SECURE_NO_WARNINGS; int main vs void main; Kiểu dữ liệu và mã định dạng printf/scanf; Toán tử cần nhớ; 0 là SAI"
 ---
 ---
-## **Lời giải bài tập về nhà (Lab 02)**
-
-***Đề: nhập các số nguyên tới khi nhập số âm thì dừng. In ra có bao nhiêu số chẵn, bao nhiêu số lẻ.***
-
-***pseudocode:***
-```c
-start
-    declarations
-        num number
-        num evenCount = 0, oddCount = 0
-    output "Nhap so nguyen (so am de dung): "
-    input number
-    while number ≥ 0 do
-        if number % 2 = 0 then
-            evenCount = evenCount + 1
-        else
-            oddCount = oddCount + 1
-        endif
-        output "Nhap so nguyen (so am de dung): "
-        input number
-    endwhile
-    output "So luong so chan: ", evenCount
-    output "So luong so le: ", oddCount
-stop
-```
-
-- Điều kiện dừng là "số âm" (**`number < 0`**), phủ định ra điều kiện lặp **`number ≥ 0`**.
-- Số 0 cũng là số chẵn, nên nhập 0 vẫn được đếm.
-
-***test:*** 4 7 0 9 −1 ra 2 số chẵn, 2 số lẻ.
-
----
-
 ## **I. Khung một chương trình C**
 
 ### **1/ Mẫu dùng cho mọi bài**
@@ -62,7 +29,7 @@ int main() {
 ### **2/ Tại sao?**
 
 - ***`_CRT_SECURE_NO_WARNINGS`:*** Visual Studio coi **`scanf`** là "không an toàn" và báo lỗi **C4996**, không cho chạy. Dòng này tắt lỗi đó. Dùng Dev-C++, Code::Blocks hay gcc thì để cũng không sao. Code ở các bài sau sẽ ẩn dòng này cho gọn.
-- ***`int main()` hay `void main()`?*** slide dùng **`void main()`**, chạy được trên Visual Studio nhưng **không đúng chuẩn C**. **`int main()` + `return 0;`** mới là chuẩn, chạy được ở mọi nơi.
+- ***`int main()` hay `void main()`?*** nhiều tài liệu cũ dùng **`void main()`**, chạy được trên Visual Studio nhưng **không đúng chuẩn C**. **`int main()` + `return 0;`** mới là chuẩn, chạy được ở mọi nơi.
 
 ---
 
@@ -128,9 +95,39 @@ C **không có kiểu đúng/sai riêng**. **0 là SAI**, mọi số **khác 0 l
 
 ---
 
-## **Bài tập về nhà**
+## **Bài tự luyện**
 
-***Đề: viết chương trình C nhập 2 số nguyên a và b (giả sử b khác 0). In ra tổng, hiệu, tích, thương (lấy 2 chữ số thập phân) và phần dư của a chia b.***
+***Đề: nhập một số giây `t` (số nguyên không âm, có thể rất lớn, ví dụ 10 tỷ). In `t` dưới dạng `N ngay HH:MM:SS`, trong đó giờ, phút, giây luôn đủ 2 chữ số. Sau đó in xem `t` giây bằng bao nhiêu phần trăm của một tuần, lấy 3 chữ số thập phân.***
 
-- Gợi ý: thương phải là số thực, nhớ ép kiểu cho đúng chỗ.
-- Lời giải nằm ở đầu bài [Lệnh điều khiển](./06-lenhdieukhien.md).
+<details>
+<summary>Xem lời giải</summary>
+
+```c
+#include <stdio.h>
+
+int main() {
+    const long long GIAY_MOI_NGAY = 24 * 60 * 60;
+    const long long GIAY_MOI_TUAN = 7 * GIAY_MOI_NGAY;
+    long long t;
+    printf("Nhap so giay: ");
+    scanf("%lld", &t);
+
+    long long ngay = t / GIAY_MOI_NGAY;
+    long long conLai = t % GIAY_MOI_NGAY;
+    int gio = conLai / 3600;
+    int phut = conLai % 3600 / 60;
+    int giay = conLai % 60;
+
+    printf("%lld ngay %02d:%02d:%02d\n", ngay, gio, phut, giay);
+    printf("Bang %.3f%% cua mot tuan\n", (double)t / GIAY_MOI_TUAN * 100);
+    return 0;
+}
+```
+
+- 10 tỷ vượt giới hạn khoảng 2,1 tỷ của `int`, nên `t` phải là `long long` và nhập bằng `%lld`.
+- `%02d` in đủ 2 chữ số, thiếu thì thêm số 0 ở trước. Muốn in dấu `%` thì viết `%%`.
+- `(double)t / GIAY_MOI_TUAN` ép sang số thực **trước** khi chia, không thì chia nguyên ra 0.
+
+***Test***: `t = 200000` ra `2 ngay 07:33:20` và `Bang 33.069% cua mot tuan`.
+
+</details>

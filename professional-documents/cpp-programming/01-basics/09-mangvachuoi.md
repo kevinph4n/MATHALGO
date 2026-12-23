@@ -7,39 +7,6 @@ sidebar_position: 9
 description: "Mảng 1 chiều; Các thao tác mảng hay gặp; Mảng 2 chiều; Chuỗi kí tự và kí tự kết thúc; Nhập/xuất chuỗi; string.h; ctype.h và mã ASCII; Mảng các chuỗi, mảng n chiều"
 ---
 ---
-## **Lời giải bài tập về nhà (Bài tập Lệnh)**
-
-***Đề: nhập số nguyên dương n, cho biết n có phải số đối xứng không (vd 12321, 4554).***
-
-```c
-#include <stdio.h>
-
-int main() {
-    int n, temp, reversed = 0;
-
-    printf("Nhap so nguyen duong n: ");
-    scanf("%d", &n);
-
-    temp = n;
-    while (temp > 0) {
-        reversed = reversed * 10 + temp % 10;
-        temp = temp / 10;
-    }
-
-    if (reversed == n)
-        printf("%d la so doi xung\n", n);
-    else
-        printf("%d khong la so doi xung\n", n);
-    return 0;
-}
-```
-
-***test:*** 12321 đối xứng; 4554 đối xứng; 123 không.
-
-- Đảo ngược số (Lệnh bài 7) rồi so với số gốc. Đảo trên **bản sao `temp`**, vì đảo xong thì n bị chia về 0, hết lấy ra so.
-
----
-
 ## **I. Mảng 1 chiều**
 
 ### **1/ Định nghĩa**
@@ -53,26 +20,26 @@ int main() {
 #define MAX 100
 int a[5];
 // 5 phần tử a[0] .. a[4], chưa khởi tạo thì là rác
-int marks[3] = {7, 9, 10};
-int classes[5] = {1, 2, 3};
-// thiếu thì phần còn lại = 0, thành {1, 2, 3, 0, 0}
-int count[6] = {0};
+int soNgay[4] = {31, 28, 31, 30};
+int luotXem[5] = {12, 40, 7};
+// thiếu thì phần còn lại = 0, thành {12, 40, 7, 0, 0}
+int dem[10] = {0};
 // mẹo cho tất cả bằng 0
-double balances[] = {10000.5, 15000.12};
+double canNang[] = {52.5, 61.8};
 // bỏ trống kích thước thì máy tự đếm = 2
 int b[MAX];
-// kích thước phải là hằng, tức số viết thẳng hoặc #define
+// kích thước nên là hằng, tức số viết thẳng hoặc #define
 
-classes[2] = 1;
-// gán phần tử thứ 3
-myClass = classes[2];
-// đọc phần tử thứ 3
+luotXem[3] = 25;
+// gán phần tử thứ 4
+int x = luotXem[1];
+// đọc phần tử thứ 2, x = 40
 ```
 
 ### **3/ Quy tắc**
 
 - **Chỉ mục chạy từ 0 tới kích thước − 1**: mảng 5 phần tử có **`a[0]..a[4]`**, còn **`a[5]`** là **ngoài mảng**.
-- **Kích thước phải là hằng**: **`int a[n];`** với n là biến thì slide không cho. Khai báo dư **`a[MAX]`** rồi dùng biến **`n`** để nhớ số phần tử thật.
+- **Kích thước nên là hằng**: **`int a[n];`** với n là biến (gọi là VLA) chỉ có từ chuẩn C99, Visual Studio không hỗ trợ, và n lớn dễ làm tràn bộ nhớ ngăn xếp. Cách an toàn là khai báo dư **`a[MAX]`** rồi dùng biến **`n`** để nhớ số phần tử thật.
 - **C không kiểm tra vượt chỉ mục**: đụng **`a[10]`** của mảng 10 phần tử vẫn chạy, nhưng **ghi đè lên biến khác**, lỗi kiểu này tìm muốn khóc.
 - **Không gán hay so sánh cả mảng**: **`a = b;`** hay **`if (a == b)`** đều sai, phải duyệt từng phần tử.
 - **Số phần tử của mảng**: **`sizeof(a) / sizeof(a[0])`**, chỉ đúng ở **chỗ khai báo mảng**, vào trong hàm là sai (xem bài Hàm).
@@ -156,7 +123,7 @@ for (int i = 0; i < m; i++) {
 - **Tam giác dưới**: **`j < i`**, tức **`for (j = 0; j < i; j++)`**
 - **Tổng hàng / cột**: cố định i chạy j (hoặc ngược lại), nhớ **reset tổng = 0** mỗi hàng/cột
 
-***GHI NHỚ***: trải phẳng ma trận **n cột** ra mảng 1 chiều thì **`a[i][j]`** nằm ở vị trí **`i * n + j`**. Công thức này dùng ở Mảng bài 10 và bài Con trỏ.
+***GHI NHỚ***: trải phẳng ma trận **n cột** ra mảng 1 chiều thì **`a[i][j]`** nằm ở vị trí **`i * n + j`**. Công thức này dùng lại ở bài Con trỏ.
 
 ---
 
@@ -168,13 +135,13 @@ for (int i = 0; i < m; i++) {
 - Hàm chuỗi nào cũng nhìn **`'\0'`** để biết chuỗi hết ở đâu.
 
 ```c
-char words[6];
-// chứa chuỗi dài tối đa 5 (chừa 1 ô cho '\0')
-char s1[6] = {'H', 'e', 'l', 'l', 'o', '\0'};
-char s2[6] = "Hello";
+char ten[8];
+// chứa chuỗi dài tối đa 7 (chừa 1 ô cho '\0')
+char s1[5] = {'T', 'o', 'a', 'n', '\0'};
+char s2[5] = "Toan";
 // viết kiểu hằng chuỗi thì '\0' được thêm tự động
-char s3[] = "Hello";
-// kích thước tự tính = 6
+char s3[] = "Toan";
+// kích thước tự tính = 5
 
 for (int i = 0; s[i] != '\0'; i++)
     ...
@@ -183,8 +150,8 @@ for (int i = 0; s[i] != '\0'; i++)
 
 ### **2/ Phân biệt mấy kí hiệu dễ nhầm**
 
-- **`'H'`** (nháy đơn): **một kí tự**, kiểu **`char`**
-- **`"H"`** (nháy kép): **chuỗi** gồm **`'H'`** và **`'\0'`**
+- **`'T'`** (nháy đơn): **một kí tự**, kiểu **`char`**
+- **`"T"`** (nháy kép): **chuỗi** gồm **`'T'`** và **`'\0'`**
 - **`'\0'`**: kí tự kết thúc chuỗi, **mã 0**
 - **`'0'`**: chữ số không, **mã 48**
 
@@ -239,21 +206,21 @@ fgets(s, 256, stdin);
 
 - Kiểm tra chữ số: **`c >= '0' && c <= '9'`**. Lấy giá trị số: **`c - '0'`** (**`'7' - '0' = 7`**).
 - Thường sang hoa: **`c - 32`**. Hoa sang thường: **`c + 32`**.
-- Kí tự thực chất là số nên **làm chỉ mục được luôn**: **`count[(unsigned char)c]++`** (Lab06 bài 3, Chuỗi bài 6).
+- Kí tự thực chất là số nên **làm chỉ mục được luôn**: **`dem[(unsigned char)c]++`** đếm mỗi kí tự xuất hiện bao nhiêu lần.
 
 ---
 
 ## **IV. Mảng các chuỗi, mảng n chiều**
 
 ```c
-char citations[2][6];
-// 2 chuỗi, mỗi chuỗi dài tối đa 5
-char a[2][6] = {"Hello", "Ciao"};
-char b[2][6] = {{'H', 'e', 'l', 'l', 'o', '\0'}, {'C', 'i', 'a', 'o', '\0'}};
+char dsTen[30][20];
+// 30 chuỗi, mỗi chuỗi dài tối đa 19
+char a[2][5] = {"Toan", "Tin"};
+char b[2][5] = {{'T', 'o', 'a', 'n', '\0'}, {'T', 'i', 'n', '\0'}};
 // khởi tạo bằng danh sách kí tự, giống hệt a
 printf("%s", a[1]);
-// a[1] là nguyên chuỗi "Ciao"
-strcpy(a[0], "Hi");
+// a[1] là nguyên chuỗi "Tin"
+strcpy(a[0], "Ly");
 // đổi chuỗi phải dùng strcpy
 
 int c[2][3][4];
@@ -274,9 +241,44 @@ c[1][0][2] = 5;
 
 ---
 
-## **Bài tập về nhà**
+## **Bài tự luyện**
 
-***Đề: nhập mảng n số nguyên (n ≤ 100). Đếm có bao nhiêu số dương, bao nhiêu số âm, rồi in mảng theo thứ tự ngược lại.***
+***Đề: nhập mảng `n` số nguyên (n ≤ 100). In ra mảng sau khi đưa hết các số chẵn lên đầu và các số lẻ xuống cuối, giữ nguyên thứ tự xuất hiện trong mỗi nhóm. Ví dụ `5 8 3 2 7 6` thành `8 2 6 5 3 7`. In thêm có bao nhiêu số chẵn.***
 
-- Gợi ý: 2 biến đếm trong 1 vòng lặp, in ngược thì cho i chạy từ **`n - 1`** về 0.
-- Lời giải nằm ở đầu bài [Lab 06](./10-lab06.md).
+<details>
+<summary>Xem lời giải</summary>
+
+```c
+#include <stdio.h>
+
+#define MAX 100
+
+int main() {
+    int a[MAX], kq[MAX], n, k = 0;
+    printf("Nhap n: ");
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    for (int i = 0; i < n; i++)
+        if (a[i] % 2 == 0)
+            kq[k++] = a[i];
+    int soChan = k;
+    for (int i = 0; i < n; i++)
+        if (a[i] % 2 != 0)
+            kq[k++] = a[i];
+
+    for (int i = 0; i < n; i++)
+        printf("%d ", kq[i]);
+    printf("\nCo %d so chan\n", soChan);
+    return 0;
+}
+```
+
+- Duyệt 2 lần: lần đầu chép các số chẵn sang mảng kết quả, lần sau chép các số lẻ. Thứ tự trong mỗi nhóm giữ nguyên vì cả 2 lần đều duyệt từ trái qua.
+- `kq[k++] = a[i]` gán vào vị trí `k` rồi mới tăng `k`, nên `k` luôn là số phần tử đã có trong `kq`.
+- Số âm lẻ như `-3` có `-3 % 2 == -1` chứ không phải `1`, nên kiểm tra lẻ bằng `!= 0` mới đúng cho cả số âm.
+
+***Test***: `6` và `5 8 3 2 7 6` ra `8 2 6 5 3 7` và `Co 3 so chan`. Với `4` và `-3 -4 1 0` ra `-4 0 -3 1` và `Co 2 so chan`.
+
+</details>
