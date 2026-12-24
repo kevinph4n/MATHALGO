@@ -1,0 +1,187 @@
+/* 5 bộ màu pastel trung hoà cho cả nền sáng lẫn nền tối (theo palette Đêm Oải Hương) */
+:root {
+  --rn-butter-bg: rgba(241, 214, 114, 0.36);
+  --rn-butter-bg-hover: rgba(241, 214, 114, 0.56);
+  --rn-butter-line: rgba(196, 152, 24, 0.72);
+  --rn-butter-dot: #e6c24f;
+  --rn-butter-ink: #6e5200;
+
+  --rn-lavender-bg: rgba(176, 154, 240, 0.32);
+  --rn-lavender-bg-hover: rgba(176, 154, 240, 0.5);
+  --rn-lavender-line: rgba(109, 91, 208, 0.68);
+  --rn-lavender-dot: #9b83e6;
+  --rn-lavender-ink: #46329e;
+
+  --rn-mint-bg: rgba(126, 205, 173, 0.34);
+  --rn-mint-bg-hover: rgba(126, 205, 173, 0.52);
+  --rn-mint-line: rgba(48, 145, 108, 0.66);
+  --rn-mint-dot: #63bc98;
+  --rn-mint-ink: #1a5c42;
+
+  --rn-peach-bg: rgba(242, 167, 131, 0.34);
+  --rn-peach-bg-hover: rgba(242, 167, 131, 0.52);
+  --rn-peach-line: rgba(204, 104, 58, 0.68);
+  --rn-peach-dot: #e6956e;
+  --rn-peach-ink: #7d3616;
+
+  --rn-sky-bg: rgba(130, 184, 232, 0.33);
+  --rn-sky-bg-hover: rgba(130, 184, 232, 0.52);
+  --rn-sky-line: rgba(52, 122, 192, 0.68);
+  --rn-sky-dot: #6fa7dc;
+  --rn-sky-ink: #1d4e7d;
+}
+
+[data-theme='dark'] {
+  --rn-butter-bg: rgba(241, 214, 114, 0.22);
+  --rn-butter-bg-hover: rgba(241, 214, 114, 0.36);
+  --rn-butter-line: rgba(241, 214, 114, 0.7);
+  --rn-butter-dot: #edd274;
+  --rn-butter-ink: #f7e396;
+
+  --rn-lavender-bg: rgba(182, 162, 245, 0.24);
+  --rn-lavender-bg-hover: rgba(182, 162, 245, 0.38);
+  --rn-lavender-line: rgba(201, 184, 255, 0.72);
+  --rn-lavender-dot: #c1aff8;
+  --rn-lavender-ink: #e0d6ff;
+
+  --rn-mint-bg: rgba(126, 205, 173, 0.21);
+  --rn-mint-bg-hover: rgba(126, 205, 173, 0.35);
+  --rn-mint-line: rgba(134, 210, 179, 0.68);
+  --rn-mint-dot: #84d0b1;
+  --rn-mint-ink: #b2ebd3;
+
+  --rn-peach-bg: rgba(242, 167, 131, 0.22);
+  --rn-peach-bg-hover: rgba(242, 167, 131, 0.36);
+  --rn-peach-line: rgba(242, 178, 148, 0.72);
+  --rn-peach-dot: #f0b192;
+  --rn-peach-ink: #ffd1ba;
+
+  --rn-sky-bg: rgba(130, 184, 232, 0.22);
+  --rn-sky-bg-hover: rgba(130, 184, 232, 0.36);
+  --rn-sky-line: rgba(148, 196, 240, 0.72);
+  --rn-sky-dot: #93c1eb;
+  --rn-sky-ink: #c4e0fb;
+}
+
+/* Highlight được chèn thẳng vào text trong bài */
+.rn-mark {
+  color: inherit;
+  background-color: var(--rn-hl-bg, var(--rn-butter-bg));
+  border-radius: 3px;
+  padding: 0.06em 0.04em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  cursor: pointer;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.rn-mark:hover,
+.rn-mark-active {
+  background-color: var(--rn-hl-bg-hover, var(--rn-butter-bg-hover));
+}
+
+.rn-mark-noted {
+  border-bottom: 1.5px solid var(--rn-hl-line, var(--rn-butter-line));
+  border-bottom-left-radius: 1px;
+  border-bottom-right-radius: 1px;
+}
+
+/* Công thức KaTeX nằm trong đoạn highlight */
+.rn-katex-hl {
+  background-color: var(--rn-hl-bg, var(--rn-butter-bg));
+  border-radius: 4px;
+  padding: 0.05em 0.15em;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.rn-katex-hl:hover {
+  background-color: var(--rn-hl-bg-hover, var(--rn-butter-bg-hover));
+}
+
+/* Ánh xạ biến màu theo data-rn-color */
+[data-rn-color='butter'] {
+  --rn-hl-bg: var(--rn-butter-bg);
+  --rn-hl-bg-hover: var(--rn-butter-bg-hover);
+  --rn-hl-line: var(--rn-butter-line);
+  --rn-hl-dot: var(--rn-butter-dot);
+  --rn-hl-ink: var(--rn-butter-ink);
+}
+
+[data-rn-color='lavender'] {
+  --rn-hl-bg: var(--rn-lavender-bg);
+  --rn-hl-bg-hover: var(--rn-lavender-bg-hover);
+  --rn-hl-line: var(--rn-lavender-line);
+  --rn-hl-dot: var(--rn-lavender-dot);
+  --rn-hl-ink: var(--rn-lavender-ink);
+}
+
+[data-rn-color='mint'] {
+  --rn-hl-bg: var(--rn-mint-bg);
+  --rn-hl-bg-hover: var(--rn-mint-bg-hover);
+  --rn-hl-line: var(--rn-mint-line);
+  --rn-hl-dot: var(--rn-mint-dot);
+  --rn-hl-ink: var(--rn-mint-ink);
+}
+
+[data-rn-color='peach'] {
+  --rn-hl-bg: var(--rn-peach-bg);
+  --rn-hl-bg-hover: var(--rn-peach-bg-hover);
+  --rn-hl-line: var(--rn-peach-line);
+  --rn-hl-dot: var(--rn-peach-dot);
+  --rn-hl-ink: var(--rn-peach-ink);
+}
+
+[data-rn-color='sky'] {
+  --rn-hl-bg: var(--rn-sky-bg);
+  --rn-hl-bg-hover: var(--rn-sky-bg-hover);
+  --rn-hl-line: var(--rn-sky-line);
+  --rn-hl-dot: var(--rn-sky-dot);
+  --rn-hl-ink: var(--rn-sky-ink);
+}
+
+/* Số mũ nhỏ (1), (2)... cuối đoạn có note */
+.rn-badge {
+  display: inline-block;
+  margin-left: 0.14em;
+  margin-right: 0.06em;
+  padding: 0 0.24em;
+  font-size: 0.68em;
+  font-weight: 600;
+  line-height: 1.25;
+  vertical-align: super;
+  color: var(--rn-hl-ink, var(--rn-butter-ink));
+  background-color: var(--rn-hl-bg, var(--rn-butter-bg));
+  border: 1px solid var(--rn-hl-line, var(--rn-butter-line));
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.rn-badge:hover,
+.rn-badge-active,
+.rn-badge:focus-visible {
+  background-color: var(--rn-hl-bg-hover, var(--rn-butter-bg-hover));
+  transform: translateY(-1px);
+  outline: none;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.14);
+}
+
+/* Hiệu ứng nháy nhẹ khi bấm nhảy từ danh sách ghi chú */
+@keyframes rnPulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--rn-hl-line, var(--rn-butter-line));
+  }
+  45% {
+    box-shadow: 0 0 0 4px var(--rn-hl-bg-hover, var(--rn-butter-bg-hover));
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.rn-pulse {
+  animation: rnPulse 1.4s ease-out 1;
+}

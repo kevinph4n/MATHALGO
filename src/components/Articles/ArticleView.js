@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useRef } from 'react';
 import clsx from 'clsx';
 import { SHOW_VIEW_COUNT, formatCount, formatPostedAt, parseArticleDocument } from '../../lib/articleFormat';
 import ArticleBody from './ArticleBody';
@@ -7,6 +7,7 @@ import AuthorName from './AuthorName';
 import DeclarationBox from './DeclarationBox';
 import MathText, { SidenoteContext } from './MathText';
 import TopicBadge from './TopicBadge';
+import ReadingNotesLayer from '../ReadingNotes';
 import styles from './styles.module.css';
 
 // full article: topic, title, info bar, abstract, body
@@ -33,6 +34,7 @@ export default function ArticleView({
     (item) => !item.status || item.status === 'accepted',
   );
   const hasToc = reader && doc.headings.length > 0;
+  const notesContainerRef = useRef(null);
   // khai báo ở đầu bài cũng dùng được @nhan (vd "Chứng minh @karatsuba là của tác giả")
   const refsOnly = useMemo(() => ({ notes: {}, refs: doc.refs }), [doc]);
 
@@ -97,7 +99,16 @@ export default function ArticleView({
         </details>
       )}
 
-      <ArticleBody doc={doc} imageFolder={`articles/${article.id}`} />
+      <div ref={reader ? notesContainerRef : undefined}>
+        <ArticleBody doc={doc} imageFolder={`articles/${article.id}`} />
+      </div>
+      {reader && article.id && (
+        <ReadingNotesLayer
+          targetId={`article:${article.id}`}
+          containerRef={notesContainerRef}
+          contentKey={`${version || ''}:${article.content ? article.content.length : 0}`}
+        />
+      )}
       {after}
     </>
   );
