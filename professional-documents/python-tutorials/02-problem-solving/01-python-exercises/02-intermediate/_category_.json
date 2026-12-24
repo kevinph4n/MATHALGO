@@ -1,0 +1,11 @@
+{
+  "label": "Trung Bình",
+  "position": 2,
+  "link": {
+    "type": "doc",
+    "id": "python-tutorials/problem-solving/python-exercises/intermediate/index"
+  },
+  "customProps": {
+    "description": "Hành trình 10 ải luyện tư duy Python: kết hợp dict, list, xử lý chuỗi, hàm nhiều bước và file."
+  }
+}
