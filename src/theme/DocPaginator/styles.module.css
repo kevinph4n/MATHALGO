@@ -1,0 +1,68 @@
+/* thanh chuyển bài cuối mỗi bài học (DocPaginator) */
+.nav {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 0.8fr) 1fr;
+  grid-template-areas: 'prev toc next';
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.prev {
+  grid-area: prev;
+}
+
+.toc {
+  grid-area: toc;
+  text-align: center;
+}
+
+.next {
+  grid-area: next;
+  text-align: right;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 10px;
+  color: var(--ifm-font-color-base);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.card:hover {
+  border-color: var(--ifm-color-primary);
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.sub {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ifm-font-color-secondary);
+}
+
+.title {
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ifm-color-primary);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .nav {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'toc toc'
+      'prev next';
+  }
+}
