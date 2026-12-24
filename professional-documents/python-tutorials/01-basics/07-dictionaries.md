@@ -1,18 +1,18 @@
 ---
 id: dictionaries
 slug: /python-tutorials/dictionaries
-title: Dictionary
-sidebar_label: Dictionary
+title: "(Lập Trình Python) Dictionary"
+sidebar_label: "(Lập Trình Python) Dictionary"
 sidebar_position: 7
-description: Cặp key-value, kiểm tra key có tồn tại, .keys() và .values().
+description: "Cặp key: value; Thêm, sửa, xóa key; .values(), .keys() và .items()"
 ---
+---
+## **I. Dictionary**
 
-## Dictionary
-
-- dictionary (gọi tắt là dict) lưu dữ liệu theo từng cặp **key: value**, viết bằng ngoặc nhọn: `{"kevin": 2008}`
-- lấy value bằng key: `birth_years["kevin"]` ra `2008` (dict không dùng index số như list)
-- key **không được trùng** (gán trùng key thì value mới đè lên value cũ) và phải là kiểu immutable (string, số, tuple,...); value thì kiểu gì cũng được
-- thêm hoặc sửa: `birth_years["an"] = 2009`; xóa: `del birth_years["an"]`
+- Dictionary (gọi tắt là dict) lưu dữ liệu theo từng cặp **key: value**, viết bằng ngoặc nhọn: `{"kevin": 2008}`
+- Lấy value bằng key: `birth_years["kevin"]` ra `2008` (dict không dùng index số như list)
+- Key **không được trùng** (gán trùng key thì value mới đè lên value cũ) và phải là kiểu immutable (string, số, tuple,...); value thì kiểu gì cũng được
+- Thêm hoặc sửa: `birth_years["an"] = 2009`; xóa: `del birth_years["an"]`
 - `key in dict` kiểm tra **key** (không phải value) có tồn tại hay không
 
 ```python
@@ -30,7 +30,9 @@ True
 Đừng đặt tên biến là `dict`: nó sẽ che mất hàm `dict()` có sẵn của Python.
 :::
 
-## .values()
+---
+
+## **II. `.values()`**
 
 - `.values()` trả về tất cả value trong dict
 
@@ -43,11 +45,13 @@ print(birth_years.values())
 dict_values([2008, 2007, 2006])
 ```
 
-## .keys()
+---
+
+## **III. `.keys()`**
 
 - `.keys()` trả về tất cả key trong dict
-- kết quả có kiểu riêng (`dict_keys`), muốn xài như list bình thường thì bọc `list()` (ví dụ cuối)
-- dict giữ đúng thứ tự lúc thêm key vào (từ Python 3.7)
+- Kết quả có kiểu riêng (`dict_keys`), muốn xài như list bình thường thì bọc `list()` (ví dụ cuối)
+- Dict giữ đúng thứ tự lúc thêm key vào (từ Python 3.7)
 
 ```python
 birth_years = {"kevin": 2008, "kate": 2007, "nvi": 2006}
@@ -58,7 +62,7 @@ print(birth_years.keys())
 dict_keys(['kevin', 'kate', 'nvi'])
 ```
 
-- value có thể là kiểu bất kỳ, kể cả tuple hay list
+- Value có thể là kiểu bất kỳ, kể cả tuple hay list
 
 ```python
 scores = {"D": (4, 4, 4)}
@@ -78,4 +82,4 @@ print(list(birth_years.keys()))
 ['kevin', 'kate', 'nvi']
 ```
 
-- muốn lấy cả key lẫn value cùng lúc khi lặp thì dùng `.items()`: `for name, year in birth_years.items():`
+- Muốn lấy cả key lẫn value cùng lúc khi lặp thì dùng `.items()`: `for name, year in birth_years.items():`

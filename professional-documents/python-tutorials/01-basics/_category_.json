@@ -4,9 +4,9 @@
   "link": {
     "type": "generated-index",
     "slug": "/python-tutorials/basics",
-    "description": "Cú pháp, cấu trúc dữ liệu, hàm, file và class: đủ để tự viết chương trình thật."
+    "description": "Học Python cùng MathAlgo cho các bạn mới bắt đầu. Mục tiêu lớn nhất là giúp các bạn hiểu được bản chất đằng sau mỗi câu lệnh, thay vì học thuộc cú pháp.\n\nMọi ví dụ, giải thích chi tiết,... được biên soạn bởi **MathAlgo**.\n\nNgoài ra, các bạn có thể tham khảo thêm các tài liệu như Python Crash Course - 3rd Edition (Eric Matthes), [Python Documentation](https://docs.python.org/3/), [Python Tutorial with Exercises](https://www.w3schools.com/python/) (w3schools), [Python Exercises](https://www.w3resource.com/python-exercises/) (w3resource)."
   },
   "customProps": {
-    "description": "Cú pháp, cấu trúc dữ liệu, hàm, file và class: đủ để tự viết chương trình thật."
+    "description": "Học Python cùng MathAlgo cho các bạn mới bắt đầu. Mục tiêu lớn nhất là giúp các bạn hiểu được bản chất đằng sau mỗi câu lệnh, thay vì học thuộc cú pháp.\n\nMọi ví dụ, giải thích chi tiết,... được biên soạn bởi **MathAlgo**.\n\nNgoài ra, các bạn có thể tham khảo thêm các tài liệu như Python Crash Course - 3rd Edition (Eric Matthes), [Python Documentation](https://docs.python.org/3/), [Python Tutorial with Exercises](https://www.w3schools.com/python/) (w3schools), [Python Exercises](https://www.w3resource.com/python-exercises/) (w3resource)."
   }
 }

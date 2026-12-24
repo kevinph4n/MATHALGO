@@ -1,21 +1,21 @@
 ---
 id: objects-classes
 slug: /python-tutorials/objects-classes
-title: Object và Class (OOP Cơ Bản)
-sidebar_label: Object và Class
+title: "(Lập Trình Python) Object và Class (OOP Cơ Bản)"
+sidebar_label: "(Lập Trình Python) Object và Class"
 sidebar_position: 14
-description: Kiểu dữ liệu, method, class, __init__, thuộc tính (attribute) và kế thừa.
+description: "Object, kiểu (type) và method; Class, __init__ và self; Kế thừa (inheritance)"
 ---
+---
+- Mọi object trong Python đều có **một kiểu (type), cách lưu dữ liệu bên trong (bản thiết kế), và một bộ thao tác để làm việc với object đó (method)**
+- Một object là một **instance** (thực thể) của một **type** cụ thể
+- Ví dụ: Type 1 có Object 1, Object 2,...
 
-- mọi object trong Python đều có **một kiểu (type), cách lưu dữ liệu bên trong (bản thiết kế), và một bộ thao tác để làm việc với object đó (method)**
-- một object là một **instance** (thực thể) của một **type** cụ thể
-- ví dụ: Type 1 có Object 1, Object 2,...
+## **I. Object**
 
-## Object
+### **1/ Kiểu (type)**
 
-### Kiểu (type)
-
-- dùng `type()` để biết **kiểu của một object**
+- Dùng `type()` để biết **kiểu của một object**
 - `1` là một object kiểu `int`, `'kevin'` là một object kiểu `str`: trong Python cái gì cũng là object
 
 ```python
@@ -34,27 +34,29 @@ print(type('kevin'))
 <class 'str'>
 ```
 
-### Method
+### **2/ Method**
 
-- method là hàm gắn với một kiểu object, gọi bằng dấu chấm
-- ví dụ: **.sort(), .append()** của list, **.add()** của set
-- mỗi kiểu có bộ method riêng: list có `.append()` nhưng string thì không
+- Method là hàm gắn với một kiểu object, gọi bằng dấu chấm
+- Ví dụ: **.sort(), .append()** của list, **.add()** của set
+- Mỗi kiểu có bộ method riêng: list có `.append()` nhưng string thì không
 
-## Class
+---
 
-### Định nghĩa class
+## **II. Class**
 
-- class là **bản thiết kế** để tạo object; object tạo ra từ class gọi là instance
-- class gồm cả **Data attribute** (dữ liệu, ví dụ `brand`, `color`) **và Method** (hành động, ví dụ `drive()`)
-- bạn tự tạo class được, ví dụ:
+### **1/ Định nghĩa class**
 
-#### Class Car
+- Class là **bản thiết kế** để tạo object; object tạo ra từ class gọi là instance
+- Class gồm cả **Data attribute** (dữ liệu, ví dụ `brand`, `color`) **và Method** (hành động, ví dụ `drive()`)
+- Bạn tự tạo class được, ví dụ:
+
+#### **Class Car**
 
 -> **Data attribute**: brand, color
 
 - `__init__` là hàm **tự chạy khi tạo object mới**, dùng để gán giá trị ban đầu cho các attribute
 - `self` là chính object đang được tạo; `self.brand = brand` nghĩa là "lưu `brand` vào object này"
-- tạo object bằng cách gọi tên class như gọi hàm: `Car('VinFast', 'red')` (không cần truyền `self`, Python tự truyền)
+- Tạo object bằng cách gọi tên class như gọi hàm: `Car('VinFast', 'red')` (không cần truyền `self`, Python tự truyền)
 
 ```python
 class Car:  # định nghĩa class
@@ -73,10 +75,10 @@ print(my_car.brand, my_car.color)
 VinFast red
 ```
 
-#### Tạo instance của class Car
+#### **Tạo instance của class Car**
 
-- method khai báo bên trong class với tham số đầu tiên là `self`, nhờ vậy nó đọc được attribute của object (`self.color`, `self.brand`)
-- gọi method: `ten_object.ten_method()`
+- Method khai báo bên trong class với tham số đầu tiên là `self`, nhờ vậy nó đọc được attribute của object (`self.color`, `self.brand`)
+- Gọi method: `ten_object.ten_method()`
 
 ```python
 class Car(object):  # (object) có cũng được không có cũng được ở Python 3
@@ -140,9 +142,11 @@ print(person1.name)
 Hong Phuc
 ```
 
-## Thêm ví dụ (OOP trung cấp)
+---
 
-- in ra một class thì thấy `<class '__main__.TenClass'>`: `__main__` nghĩa là class được định nghĩa ngay trong file đang chạy
+## **III. Thêm ví dụ (OOP trung cấp)**
+
+- In ra một class thì thấy `<class '__main__.TenClass'>`: `__main__` nghĩa là class được định nghĩa ngay trong file đang chạy
 
 ```python
 # Class
@@ -171,7 +175,7 @@ print(type(Messi).__name__)
 WorldCup
 ```
 
-- attribute gắn với object qua `self.ten = gia_tri` trong `__init__`, đọc lại bằng `object.ten`
+- Attribute gắn với object qua `self.ten = gia_tri` trong `__init__`, đọc lại bằng `object.ten`
 
 ```python
 # biến gắn với object
@@ -193,7 +197,7 @@ Yes
 1 Wife
 ```
 
-- class không có `__init__` vẫn có method được, như `trash_talk()` dưới đây
+- Class không có `__init__` vẫn có method được, như `trash_talk()` dưới đây
 
 ```python
 class WorldCup_1:
@@ -208,7 +212,7 @@ messi.trash_talk()
 I have money!
 ```
 
-### Kế thừa (inheritance)
+### **1/ Kế thừa (inheritance)**
 
 - `class Con(Cha):` nghĩa là class con **kế thừa** class cha: con có sẵn mọi attribute và method của cha, rồi thêm của riêng nó
 - `issubclass(Con, Cha)` kiểm tra quan hệ kế thừa, trả về `True` / `False`
@@ -259,7 +263,7 @@ Short
 Messi
 ```
 
-- mỗi object giữ dữ liệu riêng của nó: `HungDan` và `HongPhuc` cùng class `student` nhưng `age`, `GPA` khác nhau
+- Mỗi object giữ dữ liệu riêng của nó: `HungDan` và `HongPhuc` cùng class `student` nhưng `age`, `GPA` khác nhau
 
 ```python
 class student:

@@ -1,8 +1,8 @@
 ---
 id: csv-json-apis
 slug: /python-tutorials/csv-json-apis
-title: Làm Việc với CSV, JSON và API
-sidebar_label: Làm Việc với CSV, JSON và API
+title: "(Lập Trình Python) Làm Việc với CSV, JSON và API"
+sidebar_label: "(Lập Trình Python) Làm Việc với CSV, JSON và API"
 sidebar_position: 13
 description: "Đọc / ghi file CSV, JSON và gọi web API bằng requests."
 draft: true

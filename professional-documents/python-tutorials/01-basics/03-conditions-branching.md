@@ -1,19 +1,19 @@
 ---
 id: conditions-branching
 slug: /python-tutorials/conditions-branching
-title: Điều Kiện và Rẽ Nhánh
-sidebar_label: Điều Kiện và Rẽ Nhánh
+title: "(Lập Trình Python) Điều Kiện và Rẽ Nhánh"
+sidebar_label: "(Lập Trình Python) Điều Kiện và Rẽ Nhánh"
 sidebar_position: 3
-description: Toán tử so sánh, if / elif / else và toán tử logic and / or.
+description: "Toán tử so sánh; Rẽ nhánh if, elif, else; Toán tử logic and, or, not"
 ---
+---
+## **I. Điều kiện**
 
-## Điều kiện
+### **1/ So sánh**
 
-### So sánh
-
-- toán tử so sánh luôn trả về `True` hoặc `False` (kiểu `bool`)
-- có 6 cái: `==` (bằng), `!=` (khác), `>` (lớn hơn), `<` (nhỏ hơn), `>=` (lớn hơn hoặc bằng), `<=` (nhỏ hơn hoặc bằng)
-- đừng nhầm `=` (gán giá trị cho biến) với `==` (so sánh xem có bằng không)
+- Toán tử so sánh luôn trả về `True` hoặc `False` (kiểu `bool`)
+- Có 6 cái: `==` (bằng), `!=` (khác), `>` (lớn hơn), `<` (nhỏ hơn), `>=` (lớn hơn hoặc bằng), `<=` (nhỏ hơn hoặc bằng)
+- Đừng nhầm `=` (gán giá trị cho biến) với `==` (so sánh xem có bằng không)
 
 ```python
 i = 1
@@ -35,7 +35,7 @@ print(i != 10)
 True
 ```
 
-- string cũng so sánh được y vậy
+- String cũng so sánh được y vậy
 - `==` giữa 2 string là so từng ký tự, có phân biệt hoa/thường (`"Kevin" == "kevin"` là `False`)
 
 ```python
@@ -48,15 +48,17 @@ False
 True
 ```
 
-## Rẽ nhánh
+---
 
-- rẽ nhánh = cho chương trình chạy đoạn code khác nhau tùy điều kiện đúng hay sai
+## **II. Rẽ nhánh**
+
+- Rẽ nhánh = cho chương trình chạy đoạn code khác nhau tùy điều kiện đúng hay sai
 - Python dùng **thụt lề** (thường là 4 dấu cách) để biết dòng nào nằm trong `if`. Dòng nào không thụt lề là đã ra khỏi `if`
 
-### if
+### **1/ `if`**
 
 - `if dieu_kien:` chỉ chạy khối code bên trong khi điều kiện là `True`
-- điều kiện `False` thì bỏ qua khối đó, chạy tiếp mấy dòng phía sau
+- Điều kiện `False` thì bỏ qua khối đó, chạy tiếp mấy dòng phía sau
 
 ```python
 age = 18
@@ -72,11 +74,11 @@ print("keep it going")
 keep it going
 ```
 
-### else
+### **2/ `else`**
 
 - `else:` chạy khi điều kiện của `if` là `False`
 - `if` và `else` luôn chỉ có **đúng 1** nhánh được chạy, không bao giờ cả 2
-- code nằm ngoài `if/else` (không thụt lề) thì nhánh nào chạy xong cũng chạy tới nó
+- Code nằm ngoài `if/else` (không thụt lề) thì nhánh nào chạy xong cũng chạy tới nó
 
 ```python
 age = 18
@@ -111,9 +113,9 @@ you may drink alcohol
 keep it going
 ```
 
-### elif (viết tắt của else if)
+### **3/ `elif` (viết tắt của else if)**
 
-- dùng khi có nhiều hơn 2 trường hợp
+- Dùng khi có nhiều hơn 2 trường hợp
 - Python kiểm tra từ trên xuống: gặp điều kiện đúng **đầu tiên** thì chạy nhánh đó rồi bỏ qua hết phần còn lại
 - `else` ở cuối (không bắt buộc) bắt mọi trường hợp không khớp nhánh nào
 
@@ -134,12 +136,14 @@ you may drink it...only this time okay?
 keep it going
 ```
 
-## Toán tử logic
+---
 
-- dùng để ghép nhiều điều kiện thành 1
-- có 3 cái: `or` (hoặc), `and` (và), `not` (đảo ngược: `not True` là `False`)
+## **III. Toán tử logic**
 
-### or
+- Dùng để ghép nhiều điều kiện thành 1
+- Có 3 cái: `or` (hoặc), `and` (và), `not` (đảo ngược: `not True` là `False`)
+
+### **1/ `or`**
 
 - `A or B` là `True` khi **ít nhất 1** trong 2 vế đúng, chỉ `False` khi cả 2 đều sai
 
@@ -164,7 +168,7 @@ kevinph4n was born in 2000s
 
 - 2008 không nhỏ hơn 2000 và cũng không lớn hơn 2009, cả 2 vế đều sai nên chạy nhánh `else`
 
-### and
+### **2/ `and`**
 
 - `A and B` chỉ `True` khi **cả 2** vế đều đúng, sai 1 vế là `False`
 
@@ -185,4 +189,4 @@ if (born_year > 2007) and (born_year < 2009):
 kevinph4n was born in 2008
 ```
 
-- mẹo nhỏ: Python cho viết gọn `2007 < born_year < 2009`, nghĩa y như dòng `and` ở trên
+- Mẹo nhỏ: Python cho viết gọn `2007 < born_year < 2009`, nghĩa y như dòng `and` ở trên
