@@ -419,7 +419,7 @@ begin
   if char_length(v_title) not between 1 and 200 then
     raise exception 'bad_title' using errcode = '22023';
   end if;
-  if char_length(btrim(v_content)) = 0 or char_length(v_content) > 50000 then
+  if char_length(btrim(v_content)) = 0 or char_length(v_content) > 100000 then
     raise exception 'bad_content' using errcode = '22023';
   end if;
   if char_length(coalesce(v_abstract, '')) > 2000 then
