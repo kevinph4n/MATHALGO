@@ -227,3 +227,8 @@ h3 {
 [data-theme='dark'] .quest-banner__title {
   color: #efdc9e;
 }
+
+/* trang đi qua 404.html mà chưa chạy JS xong thì ẩn chữ Không tìm thấy trang, xem headTags trong docusaurus.config.js */
+html.route-pending .notFoundContent {
+  visibility: hidden;
+}

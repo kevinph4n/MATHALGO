@@ -177,6 +177,14 @@ const config = {
   headTags: [
     {tagName: 'link', attributes: {rel: 'preconnect', href: 'https://fonts.googleapis.com'}},
     {tagName: 'link', attributes: {rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous'}},
+    // bài chưa có trang tĩnh và trang hồ sơ đi qua 404.html, nên lúc JS chưa tải xong sẽ thấy chữ Không tìm thấy trang
+    // script này chạy trước khi vẽ trang, ẩn chữ đó đi, src/theme/NotFound gỡ class ra khi đã biết trang nào
+    {
+      tagName: 'script',
+      attributes: {},
+      innerHTML:
+        "(function(){try{var p=location.pathname;if(/^\\/articles\\/\\d{1,15}(\\/v\\/[^/]+)?\\/?$/.test(p)||/^\\/[A-Za-z0-9][A-Za-z0-9_-]{1,28}[A-Za-z0-9]\\/?$/.test(p)){document.documentElement.classList.add('route-pending')}}catch(e){}})();",
+    },
   ],
 
   plugins: [

@@ -17,7 +17,10 @@ export default function NotFoundWrapper(props) {
   const [mounted, setMounted] = useState(false);
 
   // first render matches the static 404.html, then switch before paint (no hydration mismatch)
-  useIsomorphicLayoutEffect(() => setMounted(true), []);
+  useIsomorphicLayoutEffect(() => {
+    setMounted(true);
+    document.documentElement.classList.remove('route-pending');
+  }, []);
 
   const username = mounted ? usernameFromPath(pathname) : null;
   // bài chưa có trang tĩnh (đăng sau lần build gần nhất / nháp / đã rút): /articles/12, /articles/12/v/1.0.0
