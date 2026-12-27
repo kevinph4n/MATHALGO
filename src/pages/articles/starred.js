@@ -5,6 +5,7 @@ import clsx from 'clsx';
 import { supabase } from '../../supabaseClient';
 import { withDevDetail } from '../../lib/devError';
 import { attachAuthorUsernames } from '../../lib/articleAuthors';
+import PageHero from '../../components/PageHero';
 import ArticleList from '../../components/Articles/ArticleList';
 import useAuthSession from '../../components/Auth/useAuthSession';
 import styles from '../../components/Articles/styles.module.css';
@@ -73,14 +74,13 @@ export default function StarredArticles() {
 
   return (
     <Layout title={PAGE_TITLE}>
-      <main className={styles.page}>
+      <main className={styles.pageWide}>
         <Link className={styles.back} to="/articles">
           ← Tất cả bài viết
         </Link>
-        <header className={styles.pageHeader}>
-          <h1 className={styles.pageTitle}>{PAGE_TITLE}</h1>
-          <p className={styles.pageIntro}>{INTRO}</p>
-        </header>
+        <PageHero title={PAGE_TITLE}>
+          <p>{INTRO}</p>
+        </PageHero>
         {body}
       </main>
     </Layout>

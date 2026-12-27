@@ -11,25 +11,26 @@ description: 15 bài tập cho người mới, có lời giải đầy đủ ch�
 Ý tưởng các bài tập lấy cảm hứng từ PYnative, đề bài và giải thích được viết lại theo cách của MathAlgo.
 :::
 
-## Bài 1. Tích hai số và điều kiện
+## **I. Bài 1. Tích hai số và điều kiện**
 
-**Đề bài:** Viết hàm nhận vào 2 số nguyên. Nếu tích của chúng nhỏ hơn hoặc bằng 1000 thì trả về tích, còn không thì trả về tổng.
+***Đề: viết hàm nhận vào 2 số nguyên. Nếu tích của chúng nhỏ hơn hoặc bằng 1000 thì trả về tích, còn không thì trả về tổng.***
 
-**Luyện được gì:** dùng `if / else` để chọn kết quả dựa trên một ngưỡng.
+***Luyện được gì:*** dùng `if / else` để chọn kết quả dựa trên một ngưỡng.
 
-**Input cho sẵn:**
+***Input cho sẵn:***
 
 - Trường hợp 1: number1 = 20, number2 = 30
 - Trường hợp 2: number1 = 40, number2 = 30
 
-**Output mong muốn:**
+***Output mong muốn:***
 
 ```text
 The result is 600
 The result is 70
 ```
 
-**Lời giải:**
+<details>
+<summary>Xem lời giải</summary>
 
 ```python
 # Bài 1. Tích hai số và điều kiện
@@ -55,15 +56,19 @@ The result is 70
 
 - 20 x 30 = 600 (không quá 1000) nên trả về tích; 40 x 30 = 1200 (quá 1000) nên trả về tổng 40 + 30 = 70
 
-## Bài 2. Cộng số hiện tại với số trước nó
+</details>
 
-**Đề bài:** Chạy qua 10 số đầu tiên (0 tới 9). Mỗi vòng in ra số hiện tại, số ngay trước nó, và tổng của 2 số đó.
+---
 
-**Luyện được gì:** "nhớ" một giá trị từ vòng lặp trước để dùng ở vòng sau. Đây là nền tảng của mấy bài như dãy Fibonacci hay cộng dồn.
+## **II. Bài 2. Cộng số hiện tại với số trước nó**
 
-**Input cho sẵn:** `numbers = range(10)`
+***Đề: chạy qua 10 số đầu tiên (0 tới 9). Mỗi vòng in ra số hiện tại, số ngay trước nó, và tổng của 2 số đó.***
 
-**Output mong muốn:**
+***Luyện được gì:*** "nhớ" một giá trị từ vòng lặp trước để dùng ở vòng sau. Đây là nền tảng của mấy bài như dãy Fibonacci hay cộng dồn.
+
+***Input cho sẵn:*** `numbers = range(10)`
+
+***Output mong muốn:***
 
 ```text
 Printing current and previous number sum in a range(10)
@@ -75,7 +80,8 @@ Current Number 8 Previous Number 7 Sum: 15
 Current Number 9 Previous Number 8 Sum: 17
 ```
 
-**Lời giải:**
+<details>
+<summary>Xem lời giải</summary>
 
 ```python
 print("Printing current and previous number sum in a range(10)")
@@ -108,15 +114,19 @@ Current Number 8 Previous Number 7 Sum: 15
 Current Number 9 Previous Number 8 Sum: 17
 ```
 
-## Bài 3. Lấy ký tự ở vị trí chẵn
+</details>
 
-**Đề bài:** Chỉ in ra các ký tự nằm ở index chẵn (0, 2, 4,...) của một string.
+---
 
-**Luyện được gì:** index bắt đầu từ 0, và cú pháp slicing có bước nhảy `[start:end:step]`.
+## **III. Bài 3. Lấy ký tự ở vị trí chẵn**
 
-**Input cho sẵn:** `String = "pynative"`
+***Đề: chỉ in ra các ký tự nằm ở index chẵn (0, 2, 4,...) của một string.***
 
-**Output mong muốn:**
+***Luyện được gì:*** index bắt đầu từ 0, và cú pháp slicing có bước nhảy `[start:end:step]`.
+
+***Input cho sẵn:*** `String = "pynative"`
+
+***Output mong muốn:***
 
 ```text
 Original String is pynative
@@ -127,7 +137,8 @@ t
 v
 ```
 
-**Lời giải:**
+<details>
+<summary>Xem lời giải</summary>
 
 ```python
 String = "pynative"
@@ -150,27 +161,32 @@ v
 
 - `[0::2]` nghĩa là bắt đầu từ index 0, đi tới hết string, mỗi lần nhảy 2 bước
 
-## Bài 4. Bỏ n ký tự đầu của string
+</details>
 
-**Đề bài:** Viết hàm bỏ đi các ký tự từ index 0 tới trước index n, trả về string mới.
+---
 
-**Luyện được gì:** cắt bớt dữ liệu dạng chữ, một việc rất hay gặp khi làm sạch data.
+## **IV. Bài 4. Bỏ n ký tự đầu của string**
 
-**Input cho sẵn:**
+***Đề: viết hàm bỏ đi các ký tự từ index 0 tới trước index n, trả về string mới.***
+
+***Luyện được gì:*** cắt bớt dữ liệu dạng chữ, một việc rất hay gặp khi làm sạch data.
+
+***Input cho sẵn:***
 
 ```python title="Given"
 remove_chars("pynative", 4)
 remove_chars("pynative", 2)
 ```
 
-**Output mong muốn:**
+***Output mong muốn:***
 
 ```text
 tive
 native
 ```
 
-**Lời giải:**
+<details>
+<summary>Xem lời giải</summary>
 
 ```python
 def remove_chars(word, n):
@@ -194,22 +210,27 @@ native
 
 - `word[n:]` bỏ trống vị trí kết thúc nghĩa là lấy tới cuối string
 
-## Bài 5. Đổi chỗ 2 biến
+</details>
 
-**Đề bài:** Đổi giá trị của 2 biến `a` và `b` cho nhau mà không dùng biến tạm thứ 3.
+---
 
-**Luyện được gì:** tuple unpacking của Python. Nhiều ngôn ngữ như C hay Java cần thêm một biến tạm để đổi chỗ, còn Python làm được trong 1 dòng.
+## **V. Bài 5. Đổi chỗ 2 biến**
 
-**Input cho sẵn:** `a = 5, b = 10`
+***Đề: đổi giá trị của 2 biến `a` và `b` cho nhau mà không dùng biến tạm thứ 3.***
 
-**Output mong muốn:**
+***Luyện được gì:*** tuple unpacking của Python. Nhiều ngôn ngữ như C hay Java cần thêm một biến tạm để đổi chỗ, còn Python làm được trong 1 dòng.
+
+***Input cho sẵn:*** `a = 5, b = 10`
+
+***Output mong muốn:***
 
 ```text
 Before Swap: a = 5, b = 10
 After Swap: a = 10, b = 5
 ```
 
-**Lời giải:**
+<details>
+<summary>Xem lời giải</summary>
 
 ```python
 a = 5
@@ -227,21 +248,26 @@ After Swap: a = 10, b = 5
 
 - vế phải `b, a` được tính xong thành tuple `(10, 5)` trước, rồi mới gán lần lượt vào `a` và `b`, nên không bị mất giá trị
 
-## Bài 6. Tính giai thừa bằng vòng lặp
+</details>
 
-**Đề bài:** Tính giai thừa của một số (ví dụ 5!) bằng vòng lặp `for`.
+---
 
-**Luyện được gì:** nhân dồn qua từng vòng lặp. Ví dụ 5! = 5 x 4 x 3 x 2 x 1.
+## **VI. Bài 6. Tính giai thừa bằng vòng lặp**
 
-**Input cho sẵn:** `number = 5`
+***Đề: tính giai thừa của một số (ví dụ 5!) bằng vòng lặp `for`.***
 
-**Output mong muốn:**
+***Luyện được gì:*** nhân dồn qua từng vòng lặp. Ví dụ 5! = 5 x 4 x 3 x 2 x 1.
+
+***Input cho sẵn:*** `number = 5`
+
+***Output mong muốn:***
 
 ```text
 The factorial of 5 is 120
 ```
 
-**Lời giải:**
+<details>
+<summary>Xem lời giải</summary>
 
 ```python
 num = 5
@@ -261,21 +287,26 @@ print(f"The factorial of {num} is {factorial}")
 The factorial of 5 is 120
 ```
 
-## Bài 7. Thêm và xóa phần tử trong list
+</details>
 
-**Đề bài:** Tạo list 5 loại trái cây. Thêm một loại mới vào cuối list, rồi xóa loại thứ 2 (index 1).
+---
 
-**Luyện được gì:** list thường xuyên thay đổi (giỏ hàng, danh sách user, kho hàng,...), nên phải quen thêm / xóa phần tử.
+## **VII. Bài 7. Thêm và xóa phần tử trong list**
 
-**Input cho sẵn:** `fruits = ["apple", "banana", "cherry", "date", "elderberry"]`
+***Đề: tạo list 5 loại trái cây. Thêm một loại mới vào cuối list, rồi xóa loại thứ 2 (index 1).***
 
-**Output mong muốn:**
+***Luyện được gì:*** list thường xuyên thay đổi (giỏ hàng, danh sách user, kho hàng,...), nên phải quen thêm / xóa phần tử.
+
+***Input cho sẵn:*** `fruits = ["apple", "banana", "cherry", "date", "elderberry"]`
+
+***Output mong muốn:***
 
 ```text
 ['apple', 'cherry', 'date', 'elderberry', 'fig']
 ```
 
-**Lời giải:**
+<details>
+<summary>Xem lời giải</summary>
 
 ```python
 fruits = ['apple', 'banana', 'cherry', 'date', 'elderberry']
@@ -290,21 +321,26 @@ print(fruits)
 
 - `.pop(1)` xóa phần tử ở index 1 (`'banana'`) và trả về nó; `.append('fig')` thêm vào cuối list
 
-## Bài 8. Đảo ngược string
+</details>
 
-**Đề bài:** Đảo ngược một string (ví dụ "Python" thành "nohtyP").
+---
 
-**Luyện được gì:** slicing với bước âm, một cú pháp gọn thay cho cả đoạn vòng lặp.
+## **VIII. Bài 8. Đảo ngược string**
 
-**Input cho sẵn:** `text = "Python"`
+***Đề: đảo ngược một string (ví dụ "Python" thành "nohtyP").***
 
-**Output mong muốn:**
+***Luyện được gì:*** slicing với bước âm, một cú pháp gọn thay cho cả đoạn vòng lặp.
+
+***Input cho sẵn:*** `text = "Python"`
+
+***Output mong muốn:***
 
 ```text
 Reversed: nohtyP
 ```
 
-**Lời giải:**
+<details>
+<summary>Xem lời giải</summary>
 
 ```python
 text = "Python"
@@ -320,21 +356,26 @@ text = Python
 Reversed: nohtyP
 ```
 
-## Bài 9. Đếm nguyên âm
+</details>
 
-**Đề bài:** Đếm tổng số nguyên âm (a, e, i, o, u) trong một câu.
+---
 
-**Luyện được gì:** kiểm tra một ký tự có thuộc một nhóm hay không bằng `in`. Đây là bước đầu để làm mấy công cụ phân tích văn bản hay lọc spam.
+## **IX. Bài 9. Đếm nguyên âm**
 
-**Input cho sẵn:** `sentence = "Learning Python is fun!"`
+***Đề: đếm tổng số nguyên âm (a, e, i, o, u) trong một câu.***
 
-**Output mong muốn:**
+***Luyện được gì:*** kiểm tra một ký tự có thuộc một nhóm hay không bằng `in`. Đây là bước đầu để làm mấy công cụ phân tích văn bản hay lọc spam.
+
+***Input cho sẵn:*** `sentence = "Learning Python is fun!"`
+
+***Output mong muốn:***
 
 ```text
 Number of vowels: 6
 ```
 
-**Lời giải:**
+<details>
+<summary>Xem lời giải</summary>
 
 ```python
 sentence = "Learning Python is fun!"
@@ -356,22 +397,27 @@ print(f"Number of vowels: {count}")
 Number of vowels: 6
 ```
 
-## Bài 10. Tìm số lớn nhất và nhỏ nhất trong list
+</details>
 
-**Đề bài:** Cho một list số nguyên, in ra số lớn nhất và số nhỏ nhất.
+---
 
-**Luyện được gì:** các hàm tổng hợp có sẵn. Biết được khoảng giá trị (nhỏ nhất tới lớn nhất) của dữ liệu là bước rất hay làm trước khi xử lý data.
+## **X. Bài 10. Tìm số lớn nhất và nhỏ nhất trong list**
 
-**Input cho sẵn:** `nums = [45, 2, 89, 12, 7]`
+***Đề: cho một list số nguyên, in ra số lớn nhất và số nhỏ nhất.***
 
-**Output mong muốn:**
+***Luyện được gì:*** các hàm tổng hợp có sẵn. Biết được khoảng giá trị (nhỏ nhất tới lớn nhất) của dữ liệu là bước rất hay làm trước khi xử lý data.
+
+***Input cho sẵn:*** `nums = [45, 2, 89, 12, 7]`
+
+***Output mong muốn:***
 
 ```text
 Largest: 89
 Smallest: 2
 ```
 
-**Lời giải:**
+<details>
+<summary>Xem lời giải</summary>
 
 ```python
 nums = [45, 2, 89, 12, 7]
@@ -391,21 +437,26 @@ Largest: 89
 Smallest: 2
 ```
 
-## Bài 11. Bỏ phần tử trùng trong list
+</details>
 
-**Đề bài:** Từ một list có phần tử trùng, tạo list mới chỉ giữ các phần tử không trùng.
+---
 
-**Luyện được gì:** dữ liệu thực tế hay bị trùng dòng. Đổi list sang set (set không cho trùng) là cách nhanh nhất để lọc.
+## **XI. Bài 11. Bỏ phần tử trùng trong list**
 
-**Input cho sẵn:** `data = [1, 2, 2, 3, 4, 4, 4, 5]`
+***Đề: từ một list có phần tử trùng, tạo list mới chỉ giữ các phần tử không trùng.***
 
-**Output mong muốn:**
+***Luyện được gì:*** dữ liệu thực tế hay bị trùng dòng. Đổi list sang set (set không cho trùng) là cách nhanh nhất để lọc.
+
+***Input cho sẵn:*** `data = [1, 2, 2, 3, 4, 4, 4, 5]`
+
+***Output mong muốn:***
 
 ```text
 Unique List: [1, 2, 3, 4, 5]
 ```
 
-**Lời giải:**
+<details>
+<summary>Xem lời giải</summary>
 
 ```python
 data = [1, 2, 2, 3, 4, 4, 4, 5]
@@ -422,20 +473,24 @@ Unique List: [1, 2, 3, 4, 5]
 
 - lưu ý: set không giữ thứ tự, nên với dữ liệu khác thì thứ tự kết quả có thể bị đổi. Cần giữ đúng thứ tự ban đầu thì dùng `list(dict.fromkeys(data))`
 
-## Bài 12. So sánh số đầu và số cuối của list
+</details>
 
-**Đề bài:** Viết hàm trả về `True` nếu số đầu tiên và số cuối cùng của list bằng nhau, khác nhau thì trả về `False`.
+---
 
-**Luyện được gì:** truy cập 2 đầu của list và trả về giá trị `True / False`.
+## **XII. Bài 12. So sánh số đầu và số cuối của list**
 
-**Input cho sẵn:**
+***Đề: viết hàm trả về `True` nếu số đầu tiên và số cuối cùng của list bằng nhau, khác nhau thì trả về `False`.***
+
+***Luyện được gì:*** truy cập 2 đầu của list và trả về giá trị `True / False`.
+
+***Input cho sẵn:***
 
 ```python title="Given"
 numbers_x = [10, 20, 30, 40, 10]
 numbers_y = [75, 65, 35, 75, 30]
 ```
 
-**Output mong muốn:**
+***Output mong muốn:***
 
 ```text
 Given list: [10, 20, 30, 40, 10]
@@ -444,7 +499,8 @@ Given list: [75, 65, 35, 75, 30]
 result is False
 ```
 
-**Lời giải:**
+<details>
+<summary>Xem lời giải</summary>
 
 ```python
 def first_last_same(number_list):
@@ -475,15 +531,19 @@ Given list: [75, 65, 35, 75, 30]
 result is False
 ```
 
-## Bài 13. Lọc các số chia hết cho 5
+</details>
 
-**Đề bài:** Duyệt qua một list số và chỉ in ra các số chia hết cho 5.
+---
 
-**Luyện được gì:** toán tử chia lấy dư `%` và lọc dữ liệu trong vòng lặp.
+## **XIII. Bài 13. Lọc các số chia hết cho 5**
 
-**Input cho sẵn:** `num_list = [10, 20, 33, 46, 55]`
+***Đề: duyệt qua một list số và chỉ in ra các số chia hết cho 5.***
 
-**Output mong muốn:**
+***Luyện được gì:*** toán tử chia lấy dư `%` và lọc dữ liệu trong vòng lặp.
+
+***Input cho sẵn:*** `num_list = [10, 20, 33, 46, 55]`
+
+***Output mong muốn:***
 
 ```text
 Given list is [10, 20, 33, 46, 55]
@@ -493,7 +553,8 @@ Divisible by 5:
 55
 ```
 
-**Lời giải:**
+<details>
+<summary>Xem lời giải</summary>
 
 ```python
 num_list = [10, 20, 33, 46, 55]
@@ -519,21 +580,26 @@ Divisible by 5:
 55
 ```
 
-## Bài 14. Đếm số lần một từ xuất hiện
+</details>
 
-**Đề bài:** Đếm xem chữ "Emma" xuất hiện bao nhiêu lần trong một string.
+---
 
-**Luyện được gì:** tìm một chuỗi con trong chuỗi lớn, nền tảng của tìm kiếm và kiểm tra dữ liệu dạng chữ.
+## **XIV. Bài 14. Đếm số lần một từ xuất hiện**
 
-**Input cho sẵn:** `str_x = "Emma is good developer. Emma is a writer"`
+***Đề: đếm xem chữ "Emma" xuất hiện bao nhiêu lần trong một string.***
 
-**Output mong muốn:**
+***Luyện được gì:*** tìm một chuỗi con trong chuỗi lớn, nền tảng của tìm kiếm và kiểm tra dữ liệu dạng chữ.
+
+***Input cho sẵn:*** `str_x = "Emma is good developer. Emma is a writer"`
+
+***Output mong muốn:***
 
 ```text
 Emma appeared 2 times
 ```
 
-**Lời giải:**
+<details>
+<summary>Xem lời giải</summary>
 
 ```python
 str_x = "Emma is good developer. Emma is a writer"
@@ -547,15 +613,19 @@ Emma appeared 2 times
 
 - `.count(x)` đếm số lần `x` xuất hiện (không chồng lên nhau), có phân biệt hoa / thường
 
-## Bài 15. In hình bằng vòng lặp lồng nhau
+</details>
 
-**Đề bài:** In ra hình bên dưới, dòng thứ n có số n lặp lại n lần.
+---
 
-**Luyện được gì:** vòng lặp lồng nhau: vòng ngoài lo từng dòng, vòng trong lo các phần tử trên dòng đó.
+## **XV. Bài 15. In hình bằng vòng lặp lồng nhau**
 
-**Input cho sẵn:** từ 1 tới 5
+***Đề: in ra hình bên dưới, dòng thứ n có số n lặp lại n lần.***
 
-**Output mong muốn:**
+***Luyện được gì:*** vòng lặp lồng nhau: vòng ngoài lo từng dòng, vòng trong lo các phần tử trên dòng đó.
+
+***Input cho sẵn:*** từ 1 tới 5
+
+***Output mong muốn:***
 
 ```text
 1
@@ -565,7 +635,8 @@ Emma appeared 2 times
 5 5 5 5 5
 ```
 
-**Lời giải:**
+<details>
+<summary>Xem lời giải</summary>
 
 ```python
 # vòng ngoài: mỗi vòng là 1 dòng
@@ -587,3 +658,5 @@ for num in range(1, 6):
 4 4 4 4
 5 5 5 5 5
 ```
+
+</details>

@@ -13,6 +13,15 @@ export function plainText(text, max = 300) {
     .replace(/\$([^$\n]+)\$/g, '$1')
     .replace(/\[\^[^\]\n]+\]/g, '')
     .replace(/\[([^\]\n]+)\]\([^)\n]+\)/g, '$1')
+    .replace(/\\(implies|Rightarrow)\b/g, '⇒')
+    .replace(/\\(to|rightarrow)\b/g, '→')
+    .replace(/\\(epsilon|varepsilon)\b/g, 'ε')
+    .replace(/\\(infty)\b/g, '∞')
+    .replace(/\\(leq?|leqslant)\b/g, '≤')
+    .replace(/\\(geq?|geqslant)\b/g, '≥')
+    .replace(/\\mathbb\{?([A-Z])\}?/g, '$1')
+    .replace(/\\(?:text|mathrm|mathbf|mathit|operatorname)\{([^{}]*)\}/g, '$1')
+    .replace(/\\([A-Za-z]+)/g, '$1')
     .replace(/\*\*|\*|`/g, '')
     .replace(/\s+/g, ' ')
     .trim();
@@ -41,7 +50,8 @@ export function versionDates(info, viewing, fallback) {
 export function buildArticleMeta({ article, info, version }) {
   const latest = (info && info.latest) || '';
   const viewing = version || latest;
-  const url = SITE_URL + articlePath(article.id, version);
+  // trang của bản mới nhất và trang bài giống hệt nhau, nên cùng trỏ về trang bài để Google không coi là trùng
+  const url = SITE_URL + articlePath(article.id, version && version !== latest ? version : '');
   const { first, current } = versionDates(info, viewing, article.created_at);
   const description = plainText(article.abstract);
   const authorName = String(article.author_name ?? '').trim();
@@ -70,4 +80,34 @@ export function buildArticleMeta({ article, info, version }) {
   const jsonLd = JSON.stringify(ld).replace(/</g, '\\u003c');
 
   return { url, description, jsonLd };
+}
+
+// ký tự đặc biệt trong BibTeX
+const bibEscape = (value) => String(value ?? '').replace(/[{}\\]/g, '').replace(/([&%$#_])/g, '\\$1');
+
+// -> { text, bibtex } trỏ đúng phiên bản đang xem
+export function buildCitations({ article, info, version, url }) {
+  const { current } = versionDates(info, version, article.created_at);
+  const at = current ? new Date(new Date(current).getTime() + 7 * 3600 * 1000) : null; // giờ Việt Nam
+  const year = at ? at.getUTCFullYear() : '';
+  const month = at ? at.getUTCMonth() + 1 : '';
+  const people = [article.author_name, ...(article.collaborators || [])
+    .filter((item) => !item.status || item.status === 'accepted')
+    .map((item) => item.name || item.username)].filter(Boolean);
+  const day = at ? `${at.getUTCDate()}/${month}/${year}` : '';
+  const suffix = version ? ` (v${version})` : '';
+  return {
+    text: `${people.join(', ')}. “${article.title}”${suffix}. MathAlgo, ${day}. ${url}`,
+    bibtex: [
+      `@misc{mathalgo${article.id}${version ? `v${version.replace(/\./g, '')}` : ''},`,
+      `  author       = {${people.map(bibEscape).join(' and ')}},`,
+      `  title        = {${bibEscape(article.title)}},`,
+      `  year         = {${year}},`,
+      `  month        = {${month}},`,
+      `  howpublished = {MathAlgo},`,
+      ...(version ? [`  note         = {Version ${version}},`] : []),
+      `  url          = {${url}}`,
+      '}',
+    ].join('\n'),
+  };
 }

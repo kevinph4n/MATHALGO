@@ -1,18 +1,18 @@
 ---
 id: functions
 slug: /python-tutorials/functions
-title: Hàm (Function)
-sidebar_label: Hàm (Function)
+title: "(Lập Trình Python) Hàm (Function)"
+sidebar_label: "(Lập Trình Python) Hàm (Function)"
 sidebar_position: 9
-description: Hàm có sẵn, tự viết hàm, tham số (argument) và phạm vi biến (scope).
+description: "Hàm có sẵn: len(), sum(), sorted() và .sort(); Tự viết hàm; Nhiều tham số và *args; Phạm vi biến (scope)"
 ---
+---
+## **I. Hàm**
 
-## Hàm
-
-- hàm (function) đơn giản là một đoạn code đóng gói lại để **xài lại nhiều lần** (tự viết hoặc dùng hàm người khác viết)
+- Hàm (function) đơn giản là một đoạn code đóng gói lại để **xài lại nhiều lần** (tự viết hoặc dùng hàm người khác viết)
 - Python có sẵn rất nhiều hàm (built-in function) như `print()`, `len()`, `sum()`,...
-- luồng chạy: **đưa input vào** (tham số) -> hàm xử lý -> **trả kết quả ra** bằng `return`
-- kết quả `return` của hàm này có thể làm input cho hàm khác, như `f2(f1(1))` bên dưới
+- Luồng chạy: **đưa input vào** (tham số) -> hàm xử lý -> **trả kết quả ra** bằng `return`
+- Kết quả `return` của hàm này có thể làm input cho hàm khác, như `f2(f1(1))` bên dưới
 
 ```python
 # ví dụ: f1 -> f2 -> f2 -> f1
@@ -45,9 +45,11 @@ print(f2(f1(1)))
 
 - `f1(1)` = 2, rồi `f2(2)` = 4: Python chạy hàm **bên trong trước**, lấy kết quả đưa cho hàm bên ngoài
 
-## Hàm có sẵn của Python
+---
 
-### len()
+## **II. Hàm có sẵn của Python**
+
+### **1/ `len()`**
 
 - `len()` trả về **số phần tử** của list, tuple, string, dict,...
 
@@ -59,7 +61,7 @@ print(len(['A', 'B', 1]))
 3
 ```
 
-- ví dụ này hơi lừa: `sum([1, 1, 1])` = 3, nên list bên ngoài là `[3]`, chỉ có 1 phần tử
+- Ví dụ này hơi lừa: `sum([1, 1, 1])` = 3, nên list bên ngoài là `[3]`, chỉ có 1 phần tử
 
 ```python
 print(len([sum([1, 1, 1])]))
@@ -79,10 +81,10 @@ print(marks_len)
 5
 ```
 
-### sum()
+### **2/ `sum()`**
 
 - `sum()` cộng hết các số trong list / tuple
-- trong list có số thực (`float`) thì kết quả cũng là số thực
+- Trong list có số thực (`float`) thì kết quả cũng là số thực
 
 ```python
 marks = [8.5, 8.0, 9.0, 5.5, 6.5]
@@ -94,11 +96,11 @@ print(sum_marks)
 37.5
 ```
 
-### sorted() vs .sort()
+### **3/ `sorted()` vs `.sort()`**
 
 - `sorted(list)` là **hàm**: trả về **một list mới** đã sắp xếp, list gốc giữ nguyên
 - `list.sort()` là **method**: sắp xếp **thẳng trên list gốc**, không tạo list mới (và trả về `None`, nên đừng viết `A = A.sort()`)
-- cả 2 mặc định sắp tăng dần, thêm `reverse=True` để sắp giảm dần
+- Cả 2 mặc định sắp tăng dần, thêm `reverse=True` để sắp giảm dần
 
 ```python
 A = [2, 4, 6, 7]
@@ -132,11 +134,13 @@ print(marks)
 [5.5, 6.5, 8.0, 8.5, 9.0]
 ```
 
-## Tự viết hàm
+---
 
-- cú pháp: `def ten_ham(tham_so):`, thân hàm thụt lề vào trong
+## **III. Tự viết hàm**
+
+- Cú pháp: `def ten_ham(tham_so):`, thân hàm thụt lề vào trong
 - `return gia_tri` trả kết quả về cho chỗ gọi hàm, và hàm **dừng ngay** tại dòng `return`
-- dòng chuỗi trong 3 dấu nháy ngay dưới `def` gọi là **docstring**, dùng để mô tả hàm làm gì (không bắt buộc nhưng nên có)
+- Dòng chuỗi trong 3 dấu nháy ngay dưới `def` gọi là **docstring**, dùng để mô tả hàm làm gì (không bắt buộc nhưng nên có)
 
 ```python
 def add1(x):
@@ -151,9 +155,9 @@ print(add1(2))
 3
 ```
 
-### Nhiều tham số
+### **1/ Nhiều tham số**
 
-- hàm nhận được nhiều tham số, cách nhau bằng dấu phẩy
+- Hàm nhận được nhiều tham số, cách nhau bằng dấu phẩy
 - Python không bắt khai báo kiểu, nên `*` chạy được với cả số lẫn string: số `*` string = lặp lại string đó
 
 ```python
@@ -171,8 +175,8 @@ print(mult(2, 'kevin'))
 kevinkevin
 ```
 
-- hàm **không có `return`** thì tự động trả về `None`
-- ví dụ dưới: hàm in `Kevin Phan` lúc được gọi, rồi `print()` bên ngoài in tiếp giá trị trả về, tức là `None`
+- Hàm **không có `return`** thì tự động trả về `None`
+- Ví dụ dưới: hàm in `Kevin Phan` lúc được gọi, rồi `print()` bên ngoài in tiếp giá trị trả về, tức là `None`
 
 ```python
 def kevinph4n():
@@ -186,9 +190,9 @@ Kevin Phan
 None
 ```
 
-### Hàm làm nhiều việc
+### **2/ Hàm làm nhiều việc**
 
-- một hàm vừa `print` vừa `return` được
+- Một hàm vừa `print` vừa `return` được
 - `print` chỉ hiện chữ lên màn hình, còn `return` mới là giá trị đưa ra ngoài để dùng tiếp
 - `print` với nhiều giá trị thì tự chèn 1 dấu cách giữa chúng, nên `'plus 1 is '` (có sẵn dấu cách cuối) + dấu cách tự chèn thành ra 2 dấu cách trước số 3
 
@@ -206,9 +210,9 @@ print(add1(2))
 3
 ```
 
-### Vòng lặp trong hàm
+### **3/ Vòng lặp trong hàm**
 
-- trong hàm dùng vòng lặp, if/else,... thoải mái như code bình thường
+- Trong hàm dùng vòng lặp, if/else,... thoải mái như code bình thường
 
 ```python
 def print_function(X):
@@ -241,10 +245,10 @@ Marks 3 The mark is  5.5
 Marks 4 The mark is  6.5
 ```
 
-### Gom nhiều tham số (*args)
+### **4/ Gom nhiều tham số (`*args`)**
 
-- thêm `*` trước tên tham số (`*marks`) thì hàm nhận **bao nhiêu giá trị cũng được**
-- bên trong hàm, `marks` là một **tuple** chứa hết các giá trị được truyền vào
+- Thêm `*` trước tên tham số (`*marks`) thì hàm nhận **bao nhiêu giá trị cũng được**
+- Bên trong hàm, `marks` là một **tuple** chứa hết các giá trị được truyền vào
 
 ```python
 def Marks(*marks):
@@ -260,11 +264,11 @@ Marks(8.5, 8.0, 5.5)
 5.5
 ```
 
-### Phạm vi biến (scope)
+### **5/ Phạm vi biến (scope)**
 
-- biến tạo **bên trong** hàm là biến cục bộ (local): chỉ sống trong hàm, ra ngoài là mất
-- biến tạo **bên ngoài** mọi hàm là biến toàn cục (global): hàm nào cũng **đọc** được
-- gán lại tên đó bên trong hàm (như `x = x + "A"`) chỉ đổi biến local trong hàm, biến global bên ngoài không bị ảnh hưởng
+- Biến tạo **bên trong** hàm là biến cục bộ (local): chỉ sống trong hàm, ra ngoài là mất
+- Biến tạo **bên ngoài** mọi hàm là biến toàn cục (global): hàm nào cũng **đọc** được
+- Gán lại tên đó bên trong hàm (như `x = x + "A"`) chỉ đổi biến local trong hàm, biến global bên ngoài không bị ảnh hưởng
 
 ```python
 def A(x):
@@ -280,7 +284,7 @@ z = A(x)  # biến tạo ở ngoài mọi hàm (như x = 'B') gọi là biến g
 BA
 ```
 
-- sau khi chạy xong, `x` bên ngoài vẫn là `'B'`, chỉ `z` mới là `'BA'`
+- Sau khi chạy xong, `x` bên ngoài vẫn là `'B'`, chỉ `z` mới là `'BA'`
 
 ```python
 def Apocalypse(x):
@@ -297,4 +301,4 @@ print(Likes)
 100
 ```
 
-- hàm đọc được biến global `Likes`; `Z` là `101` nhưng `Likes` vẫn là `100` vì hàm chỉ đọc chứ không gán lại `Likes`
+- Hàm đọc được biến global `Likes`; `Z` là `101` nhưng `Likes` vẫn là `100` vì hàm chỉ đọc chứ không gán lại `Likes`

@@ -1,7 +1,7 @@
 ---
 title: Jupyter Notebook Installation
 sidebar_position: 3
-description: "jupyter notebook inside vs code: extensions, kernel, cells, shortcuts."
+description: "Dùng Jupyter Notebook ngay trong VS Code, gồm extension, kernel, cell và phím tắt."
 ---
 ### ***1/ Pre-installation***
 - Python downloaded on windows

@@ -4,6 +4,7 @@ import clsx from 'clsx';
 import { supabase } from '../../supabaseClient';
 import { withDevDetail } from '../../lib/devError';
 import { groupPeople, teamAnchor } from '../../lib/people';
+import PageHero from '../../components/PageHero';
 import PeopleGroup from '../../components/People/PeopleGroup';
 import styles from '../../components/People/styles.module.css';
 
@@ -36,7 +37,7 @@ export default function People() {
           status: 'error',
           teams: [],
           people: [],
-          errorText: withDevDetail('Could not load people. Please try again later.', error),
+          errorText: withDevDetail('Không tải được danh sách. Bạn thử lại sau nha.', error),
         });
       } else {
         setState({ status: 'ready', teams: teamsRes.data || [], people: peopleRes.data || [], errorText: '' });
@@ -51,17 +52,17 @@ export default function People() {
   const teams = useMemo(() => groupPeople(state.teams, state.people), [state.teams, state.people]);
 
   return (
-    <Layout title="People" description="The people behind MathAlgo">
+    <Layout title="People" description="Đội ngũ điều hành, cố vấn và cộng tác viên của MathAlgo.">
       <main className={styles.directory}>
-        <header className={styles.directoryHeader}>
-          <h1 className={styles.directoryTitle}>MathAlgo's People</h1>
-        </header>
+        <PageHero title="People">
+          <p>Đội ngũ điều hành, cố vấn và cộng tác viên của MathAlgo.</p>
+        </PageHero>
 
-        {state.status === 'loading' && <div className={styles.notice}>Loading</div>}
+        {state.status === 'loading' && <div className={styles.notice}>Đang tải…</div>}
 
         {state.status === 'unconfigured' && (
           <div className={clsx(styles.notice, styles.noticeError)}>
-            The site is not configured (missing Supabase environment variables).
+            Trang web chưa được cấu hình (thiếu biến môi trường Supabase).
           </div>
         )}
 

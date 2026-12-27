@@ -1,92 +1,26 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
+import clsx from 'clsx';
 import styles from './styles.module.css';
 
-// topic filter dropdown ('' = all)
-export default function TopicFilter({ topics, value, onChange, label = 'Chủ đề', id = 'article-topic-filter' }) {
-  const [open, setOpen] = useState(false);
-  const [draft, setDraft] = useState(value);
-  const rootRef = useRef(null);
-
-  // sync when cleared from outside (x chip)
-  useEffect(() => {
-    setDraft(value);
-  }, [value]);
-
-  // close on outside click / esc
-  useEffect(() => {
-    if (!open) return undefined;
-    const onPointerDown = (event) => {
-      if (rootRef.current && !rootRef.current.contains(event.target)) setOpen(false);
-    };
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') setOpen(false);
-    };
-    document.addEventListener('mousedown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [open]);
-
-  const apply = (event) => {
-    event.preventDefault();
-    onChange(draft);
-    setOpen(false);
-  };
-
+// dãy nút lọc, '' là tất cả. Điện thoại thì vuốt ngang
+// counts { [nhãn]: số lượng }, số 0 thì không hiện
+export default function TopicFilter({ topics, value, onChange, label = 'Chủ đề', counts = null, total = null }) {
+  const options = [{ key: '', text: 'Tất cả', count: total }].concat(
+    topics.map((topic) => ({ key: topic, text: topic, count: counts ? counts[topic] || 0 : null })),
+  );
   return (
-    <div className={styles.filter} ref={rootRef}>
-      {value && (
+    <div className={styles.chips} role="group" aria-label={`Lọc theo ${label.toLowerCase()}`}>
+      {options.map((option) => (
         <button
+          key={option.key || 'all'}
           type="button"
-          className={styles.activeFilter}
-          onClick={() => onChange('')}
-          title="Bỏ lọc"
-        >
-          {label}: <strong>{value}</strong> <span aria-hidden="true">×</span>
-          <span className={styles.srOnly}>Bỏ lọc</span>
+          className={clsx(styles.chip, value === option.key && styles.chipOn)}
+          aria-pressed={value === option.key}
+          onClick={() => onChange(option.key)}>
+          {option.text}
+          {option.count > 0 && <span className={styles.chipCount}>{option.count}</span>}
         </button>
-      )}
-
-      <button
-        type="button"
-        className={styles.filterButton}
-        aria-haspopup="true"
-        aria-expanded={open}
-        onClick={() => setOpen((current) => !current)}
-      >
-        Lọc <span className={styles.caret} aria-hidden="true" />
-      </button>
-
-      {open && (
-        <form className={styles.filterPanel} onSubmit={apply}>
-          <div className={styles.filterHead}>Chỉ hiện:</div>
-          <div className={styles.filterField}>
-            <label className={styles.filterLabel} htmlFor={id}>
-              {label}:
-            </label>
-            <select
-              id={id}
-              className={styles.select}
-              value={draft}
-              onChange={(event) => setDraft(event.target.value)}
-            >
-              <option value="">(Tất cả)</option>
-              {topics.map((topic) => (
-                <option key={topic} value={topic}>
-                  {topic}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className={styles.filterFoot}>
-            <button type="submit" className="button button--primary button--sm">
-              Áp dụng
-            </button>
-          </div>
-        </form>
-      )}
+      ))}
     </div>
   );
 }

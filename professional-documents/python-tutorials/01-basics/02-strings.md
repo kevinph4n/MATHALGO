@@ -1,21 +1,21 @@
 ---
 id: string
 slug: /python-tutorials/string
-title: Chuỗi (String)
-sidebar_label: Chuỗi (String)
+title: "(Lập Trình Python) Chuỗi (String)"
+sidebar_label: "(Lập Trình Python) Chuỗi (String)"
 sidebar_position: 2
-description: Ký tự escape và mấy method hay dùng của string.
+description: "Ký tự đặc biệt (escape character); Method của string: .upper(), .replace(), .find(), .title()"
 ---
+---
+## **I. Ký tự đặc biệt trong string**
 
-## **Ký tự đặc biệt trong string**
-
-- trong string, dấu `\` (backslash) báo cho Python biết ký tự ngay sau nó là ký tự đặc biệt, gọi là **escape character**
+- Trong string, dấu `\` (backslash) báo cho Python biết ký tự ngay sau nó là ký tự đặc biệt, gọi là **escape character**
 - 3 cái hay gặp nhất: `\n` (xuống dòng), `\t` (tab), `\\` (in ra đúng 1 dấu `\`)
 
-### Xuống dòng: \n
+### **1/ Xuống dòng: `\n`**
 
 - `\n` = ngắt dòng ngay tại chỗ đó, phần phía sau in ở dòng mới
-- để ý: khoảng trắng sau `\n` vẫn được giữ, nên dòng 2 bị thụt vào 1 ô
+- Để ý: khoảng trắng sau `\n` vẫn được giữ, nên dòng 2 bị thụt vào 1 ô
 
 ```python
 print("Hey \n baby")
@@ -26,7 +26,7 @@ Hey
  baby
 ```
 
-### Tab: \t
+### **2/ Tab: `\t`**
 
 - `\t` = chèn 1 ký tự tab, hay dùng để canh cột cho thẳng
 
@@ -38,9 +38,9 @@ print("Hey \t baby")
 Hey 	 baby
 ```
 
-### Dấu backslash: \\
+### **3/ Dấu backslash: `\\`**
 
-- muốn in ra dấu `\` thì phải gõ 2 lần `\\`, vì 1 dấu `\` đứng một mình sẽ bị hiểu là bắt đầu escape
+- Muốn in ra dấu `\` thì phải gõ 2 lần `\\`, vì 1 dấu `\` đứng một mình sẽ bị hiểu là bắt đầu escape
 
 ```python
 print("Hey \\ baby")
@@ -50,15 +50,17 @@ print("Hey \\ baby")
 Hey \ baby
 ```
 
-## **Method của string**
+---
 
-- method = hàm "gắn" vào object, gọi bằng dấu chấm: `chuoi.ten_method()`
-- string là **immutable** (không sửa được tại chỗ): mấy method dưới đây đều **trả về một string mới**, string gốc giữ nguyên. Muốn dùng kết quả thì gán nó vào biến (như `B = A.upper()`)
+## **II. Method của string**
 
-### .upper()
+- Method = hàm "gắn" vào object, gọi bằng dấu chấm: `chuoi.ten_method()`
+- String là **immutable** (không sửa được tại chỗ): mấy method dưới đây đều **trả về một string mới**, string gốc giữ nguyên. Muốn dùng kết quả thì gán nó vào biến (như `B = A.upper()`)
 
-- trả về string mới với tất cả chữ cái viết hoa
-- ngược lại có `.lower()`: viết thường hết (hay dùng khi so sánh mà không muốn phân biệt hoa/thường)
+### **1/ `.upper()`**
+
+- Trả về string mới với tất cả chữ cái viết hoa
+- Ngược lại có `.lower()`: viết thường hết (hay dùng khi so sánh mà không muốn phân biệt hoa/thường)
 
 ```python
 A = "i can't help it but fall in love with you"
@@ -70,10 +72,10 @@ print(B)
 I CAN'T HELP IT BUT FALL IN LOVE WITH YOU
 ```
 
-### .replace()
+### **2/ `.replace()`**
 
 - `.replace(cu, moi)` thay **tất cả** chỗ xuất hiện của `cu` bằng `moi`
-- không tìm thấy `cu` thì trả về string y như cũ, không báo lỗi
+- Không tìm thấy `cu` thì trả về string y như cũ, không báo lỗi
 
 ```python
 A = "kevinph4n is handsome-ish"
@@ -85,11 +87,11 @@ print(B)
 kevinph4n is handsome
 ```
 
-### .find()
+### **3/ `.find()`**
 
 - `.find(x)` trả về **index của lần xuất hiện đầu tiên** của `x` (đếm từ 0)
-- không tìm thấy thì trả về `-1` (không báo lỗi)
-- trong ví dụ: `"Kevin Phan"` có `K` ở index 0, dấu cách ở index 5, nên `Phan` bắt đầu ở index 6
+- Không tìm thấy thì trả về `-1` (không báo lỗi)
+- Trong ví dụ: `"Kevin Phan"` có `K` ở index 0, dấu cách ở index 5, nên `Phan` bắt đầu ở index 6
 
 ```python
 name = "Kevin Phan"
@@ -104,10 +106,10 @@ print(B)
 0
 ```
 
-### .title()
+### **4/ `.title()`**
 
-- viết hoa chữ cái đầu của mỗi "từ", phần còn lại viết thường
-- "từ" ở đây là cụm chữ cái liền nhau, nên chữ cái đứng ngay sau số hay dấu câu cũng bị viết hoa (xem bài luyện tập 4)
+- Viết hoa chữ cái đầu của mỗi "từ", phần còn lại viết thường
+- "từ" ở đây là cụm chữ cái liền nhau, nên chữ cái đứng ngay sau số hay dấu câu cũng bị viết hoa (xem Bài 4 trong phần Bài tự luyện)
 
 ```python
 name = "im a beast iykyk"
@@ -119,15 +121,18 @@ print(A)
 Im A Beast Iykyk
 ```
 
-## **Luyện tập**
+---
 
-### 1/
+## **Bài tự luyện**
 
-- mỗi `\n` là một lần xuống dòng, nên 1 string in ra thành 3 dòng
+***Bài 1: đoán output của đoạn code sau.***
 
 ```python
 print("AB\nC\nDE")
 ```
+
+<details>
+<summary>Xem đáp án</summary>
 
 ```text title="Output"
 AB
@@ -135,25 +140,33 @@ C
 DE
 ```
 
-### 2/
+- Mỗi `\n` là một lần xuống dòng, nên 1 string in ra thành 3 dòng
 
-- `"Phan"` bắt đầu ở index 3 của `"heyPhan"` (`h`=0, `e`=1, `y`=2, `P`=3)
+</details>
+
+***Bài 2: đoán output của đoạn code sau.***
 
 ```python
 print("heyPhan".find("Phan"))
 ```
 
+<details>
+<summary>Xem đáp án</summary>
+
 ```text title="Output"
 3
 ```
 
-### 3/
+- `"Phan"` bắt đầu ở index 3 của `"heyPhan"` (`h`=0, `e`=1, `y`=2, `P`=3)
 
-Cho `Name = "Kevin Phan"`, vậy `Name[-1]` là gì?
+</details>
 
--> Đáp án: n
+***Bài 3: cho `Name = "Kevin Phan"`, vậy `Name[-1]` là gì?***
 
-- index âm đếm từ cuối lên: `[-1]` là ký tự cuối, `[-2]` là ký tự kế cuối,...
+<details>
+<summary>Xem đáp án</summary>
+
+Đáp án: `n`
 
 ```python
 Name = "Kevin Phan"
@@ -164,9 +177,11 @@ print(Name[-1])
 n
 ```
 
-### 4/
+- Index âm đếm từ cuối lên: `[-1]` là ký tự cuối, `[-2]` là ký tự kế cuối,...
 
-- để ý `Kevinph4N`: chữ `n` đứng ngay sau số `4` nên `.title()` coi nó là đầu một "từ" mới và viết hoa luôn
+</details>
+
+***Bài 4: đoán output của đoạn code sau.***
 
 ```python
 A = "python basics kevinph4n"
@@ -174,6 +189,13 @@ B = A.title()
 print(B)
 ```
 
+<details>
+<summary>Xem đáp án</summary>
+
 ```text title="Output"
 Python Basics Kevinph4N
 ```
+
+- Để ý `Kevinph4N`: chữ `n` đứng ngay sau số `4` nên `.title()` coi nó là đầu một "từ" mới và viết hoa luôn
+
+</details>

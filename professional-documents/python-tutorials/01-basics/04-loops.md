@@ -1,17 +1,17 @@
 ---
 id: loops
 slug: /python-tutorials/loops
-title: Vòng Lặp
-sidebar_label: Vòng Lặp
+title: "(Lập Trình Python) Vòng Lặp"
+sidebar_label: "(Lập Trình Python) Vòng Lặp"
 sidebar_position: 4
-description: range(), vòng lặp for với enumerate, và vòng lặp while.
+description: "range(); Vòng lặp for và enumerate(); Vòng lặp while"
 ---
-
-## range(N)
+---
+## **I. `range(N)`**
 
 - `range(N)` tạo dãy số từ `0` tới `N - 1` (không lấy `N`)
 - `range(a, b)` chạy từ `a` tới `b - 1`, `range(a, b, step)` thì nhảy mỗi lần `step` đơn vị
-- in `range` ra trực tiếp chỉ thấy `range(0, 5)`, muốn xem các số bên trong thì đổi sang list bằng `list()`
+- In `range` ra trực tiếp chỉ thấy `range(0, 5)`, muốn xem các số bên trong thì đổi sang list bằng `list()`
 
 ```python
 print(range(5))
@@ -24,9 +24,11 @@ range(0, 5)
 [0, 1, 2, 3, 4]
 ```
 
-## Vòng lặp for
+---
 
-- vòng lặp = làm đi làm lại một việc
+## **II. Vòng lặp `for`**
+
+- Vòng lặp = làm đi làm lại một việc
 - `for x in day:` lần lượt lấy từng phần tử của dãy (list, string, range,...) gán vào `x`, rồi chạy khối code bên trong 1 lần cho mỗi phần tử
 
 ```python
@@ -46,7 +48,7 @@ BA
 CA
 ```
 
-- cần cả **vị trí** lẫn **giá trị** thì dùng `enumerate()`: mỗi vòng trả về 1 cặp `(index, phần tử)`, index đếm từ 0
+- Cần cả **vị trí** lẫn **giá trị** thì dùng `enumerate()`: mỗi vòng trả về 1 cặp `(index, phần tử)`, index đếm từ 0
 
 ```python
 for i, x in enumerate(['A', 'B', 'C']):
@@ -63,11 +65,13 @@ for i, x in enumerate(['A', 'B', 'C']):
 2 C
 ```
 
-## Vòng lặp while
+---
+
+## **III. Vòng lặp `while`**
 
 - `while dieu_kien:` chạy lặp lại **chừng nào** điều kiện còn `True`, điều kiện thành `False` thì dừng
-- dùng khi không biết trước phải lặp bao nhiêu lần
-- nhớ cập nhật biến bên trong vòng lặp (như `x = x - 1`), không thì điều kiện không bao giờ sai và vòng lặp chạy mãi (vòng lặp vô hạn)
+- Dùng khi không biết trước phải lặp bao nhiêu lần
+- Nhớ cập nhật biến bên trong vòng lặp (như `x = x - 1`), không thì điều kiện không bao giờ sai và vòng lặp chạy mãi (vòng lặp vô hạn)
 
 ```python
 x = 5
@@ -82,7 +86,7 @@ while x != 2:
 3
 ```
 
-- tới khi `x` bằng 2 thì điều kiện `x != 2` sai, vòng lặp dừng nên số 2 không được in
+- Tới khi `x` bằng 2 thì điều kiện `x != 2` sai, vòng lặp dừng nên số 2 không được in
 
 ```python
 colors = ['red', 'red', 'blue', 'red', 'green']
@@ -102,4 +106,4 @@ print(new_colors)
 ['red', 'red']
 ```
 
-- vòng lặp dừng ngay ở `'blue'` (index 2), nên chữ `'red'` ở index 3 không được lấy dù nó cũng là `'red'`
+- Vòng lặp dừng ngay ở `'blue'` (index 2), nên chữ `'red'` ở index 3 không được lấy dù nó cũng là `'red'`

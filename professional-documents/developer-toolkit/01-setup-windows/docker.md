@@ -1,7 +1,7 @@
 ---
 title: Docker Installation
 sidebar_position: 4
-description: why docker, wsl2 + docker desktop on windows, basic commands.
+description: "Docker để làm gì, cài WSL2 và Docker Desktop trên Windows, các lệnh cơ bản."
 ---
 
 ### **I. Why Docker?**

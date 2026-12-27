@@ -1562,3 +1562,102 @@
 .liveMathDisplay :global(.katex) {
   font-size: 1.05em;
 }
+
+/* ---------- khung bài viết tham khảo + quyền lợi người viết (WriterGuide.js) ---------- */
+.outline {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ma-line);
+  border-radius: 6px;
+  background: var(--ifm-background-surface-color);
+}
+
+.outline summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.outline ol {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+  padding-left: 1.3rem;
+  font-size: 0.92rem;
+  color: var(--ifm-font-color-secondary);
+}
+
+.outline strong {
+  color: var(--ifm-font-color-base);
+}
+
+.outline p,
+.promisesNote {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ifm-font-color-secondary);
+}
+
+.promises {
+  margin: 0 0 2rem;
+}
+
+.promises ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.1rem 2rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.promises li {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ma-line);
+}
+
+.promises li strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.promises li span {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ifm-font-color-secondary);
+}
+
+/* ---------- tự lưu ---------- */
+.saveState {
+  flex: 1 1 12rem;
+  font-size: 0.85rem;
+  text-align: right;
+  color: var(--ifm-font-color-secondary);
+}
+
+.saveStateError {
+  color: var(--ifm-color-danger);
+}
+
+.recovery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--ma-butter);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ma-butter) 12%, transparent);
+}
+
+.recovery > span {
+  flex: 1 1 18rem;
+}
+
+@media (max-width: 640px) {
+  .saveState {
+    order: -1;
+    flex-basis: 100%;
+    text-align: left;
+  }
+}

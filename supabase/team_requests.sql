@@ -14,7 +14,7 @@ create table if not exists public.team_requests (
   reviewed_by           uuid        references auth.users (id) on delete set null,
   reviewed_at           timestamptz,
   created_at            timestamptz not null default now(),
-  updated_at            timestamptz not null default now()
+  updated_at            timestamptz not null default now() 
 );
 
 alter table public.team_requests drop constraint if exists team_requests_valid;

@@ -1,30 +1,37 @@
-/* folder cards */
+/* thẻ khóa học */
 .grid {
   display: grid;
-  /* auto-fit: few courses stretch to fill the row instead of leaving empty columns */
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.25rem;
-  margin: 1.5rem 0 2.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.grid.grid > li {
+  margin: 0;
+}
+
+.categoryPage {
+  margin: 0.5rem 0 3rem;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  padding: 0.6rem;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 16px;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--ma-line);
+  border-radius: 6px;
   background: var(--ifm-background-surface-color);
   color: inherit;
-  text-decoration: none;
-  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
 .card:hover {
+  border-color: var(--ifm-color-primary);
   color: inherit;
   text-decoration: none;
-  border-color: var(--ifm-color-primary);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
-  transform: translateY(-2px);
 }
 
 .card:focus-visible {
@@ -32,12 +39,10 @@
   outline-offset: 2px;
 }
 
-/* cover */
 .cover {
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 10px;
-  background: var(--ifm-color-emphasis-200);
+  background: var(--ma-line);
 }
 
 .coverImage {
@@ -51,86 +56,43 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
   height: 100%;
   padding: 1rem;
-  background: linear-gradient(135deg, #0f766e, #1e3a8a);
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 1.25rem;
+  background: var(--ma-lavender-soft);
+  color: var(--ma-ink-on-pastel);
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.4rem;
   font-weight: 800;
   text-align: center;
 }
 
-/* text */
 .body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.45rem;
-  padding: 0.8rem 0.4rem 0.4rem;
-}
-
-.provider {
-  display: flex;
-  align-items: center;
   gap: 0.5rem;
-  font-size: 0.9rem;
-}
-
-.providerLogo {
-  width: 30px;
-  height: 30px;
-  padding: 3px;
-  border-radius: 6px;
-  background: #fff;
-  object-fit: contain;
+  padding: 1.1rem 1.2rem 1.2rem;
 }
 
 .title {
-  margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.35;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.25rem;
+  line-height: 1.3;
 }
 
 .description {
-  margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.45;
-  color: var(--ifm-color-emphasis-700);
+  font-family: var(--ma-font-serif);
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--ifm-font-color-secondary);
 }
 
 .meta {
   margin-top: auto;
-  font-size: 0.8rem;
-  color: var(--ifm-color-emphasis-600);
-}
-
-/* folder index list (src/theme/DocCardList) */
-.docList {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-/* document cards inside a folder (src/theme/DocCard) */
-.docCard {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.9rem 1rem;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 12px;
-  background: var(--ifm-background-surface-color);
-  color: inherit;
-  text-decoration: none;
-  transition: border-color 0.15s ease;
-}
-
-.docCard:hover {
-  color: inherit;
-  text-decoration: none;
-  border-color: var(--ifm-color-primary);
+  padding-top: 0.4rem;
+  font-family: var(--ma-font-mono);
+  font-size: 0.78rem;
+  color: var(--ifm-color-primary);
 }
 
 .docIndex {
@@ -140,32 +102,9 @@
   justify-content: center;
   width: 2.2rem;
   height: 2.2rem;
-  border-radius: 8px;
-  background: var(--ifm-color-emphasis-200);
-  font-size: 0.85rem;
-  font-weight: 800;
+  font-family: var(--ma-font-mono);
+  font-size: 1.05rem;
   color: var(--ifm-color-primary);
-}
-
-.docText {
-  min-width: 0;
-}
-
-.docTitle {
-  margin: 0;
-  font-size: 0.98rem;
-  line-height: 1.35;
-}
-
-.docDescription {
-  margin: 0.15rem 0 0;
-  font-size: 0.82rem;
-  line-height: 1.4;
-  color: var(--ifm-color-emphasis-700);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
 }
 
 /* ===== dòng bài / thư mục (giống 1 dòng Bài viết) ===== */
@@ -174,7 +113,7 @@
   grid-template-columns: 42px minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.9rem;
-  padding: 0.7rem 1rem;
+  padding: 1rem 0.5rem;
   color: var(--ifm-font-color-base);
   text-decoration: none;
 }
@@ -224,22 +163,42 @@
   color: #4fbf8a;
 }
 
-.docRowThumb {
-  width: 42px;
-  height: 42px;
-  border-radius: 8px;
-  object-fit: cover;
-}
-
 @media (max-width: 720px) {
   .docRow {
     grid-template-columns: 38px minmax(0, 1fr) auto;
-    padding: 0.65rem 0.8rem;
+    padding: 0.85rem 0;
   }
 
-  .docRow .docIndex,
-  .docRowThumb {
+  .docRow .docIndex {
     width: 38px;
     height: 38px;
+  }
+}
+
+/* danh sách bài trong 1 khóa, không đóng khung, chỉ kẻ ngang */
+.lessonList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lessonList.lessonList > li {
+  margin: 0;
+  border-bottom: 1px solid var(--ma-line);
+}
+
+.lessonList > li > div {
+  padding-left: calc(0.5rem + 42px + 0.9rem);
+}
+
+.lessonList a > span:nth-child(2) {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .lessonList > li > div {
+    padding-left: calc(38px + 0.9rem);
   }
 }

@@ -50,7 +50,8 @@
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
-[data-theme='dark'] {
+/* phải có html ở đầu, thiếu là thua độ ưu tiên của docusaurus và nền tối quay về màu mặc định */
+html[data-theme='dark'] {
   --ifm-color-primary: #c9b8ff;
   --ifm-color-primary-dark: #b39dff;
   --ifm-color-primary-darker: #a890ff;
@@ -82,6 +83,60 @@
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
+/* chữ phụ, nhạt hơn chữ thường một chút */
+:root {
+  --ifm-font-color-secondary: #5a5566;
+}
+
+html[data-theme='dark'] {
+  --ifm-font-color-secondary: #b3adbd;
+}
+
+/* chân trang, docusaurus đặt màu riêng cho footer--dark nên phải đặt lại ở đây */
+.footer--dark {
+  --ifm-footer-background-color: #1d1b24;
+  --ifm-footer-title-color: #ece8e1;
+  --ifm-footer-link-color: #b3adbd;
+  --ifm-footer-link-hover-color: #c9b8ff;
+  --ifm-footer-color: #8f8a9b;
+  border-top: 1px solid var(--ma-line);
+}
+
+html[data-theme='dark'] .footer--dark {
+  --ifm-footer-background-color: #0d0d10;
+}
+
+/* chân trang thẳng hàng với nội dung */
+.footer .container {
+  max-width: 1272px;
+}
+
+.footer {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.footer__title {
+  font-family: var(--ma-font-mono);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer__copyright {
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+/* main nằm trong khung flex dọc, có margin auto thì tự phình theo nội dung rộng nhất
+   thiếu dòng này một công thức dài là cả trang tràn ngang trên điện thoại */
+.main-wrapper > main {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
 /* chữ trên nút màu chính: tối trên nền oải hương nhạt (dark mode)
    nút viền (outline) thì không: nền trong suốt, chữ tối sẽ bị chìm */
 [data-theme='dark'] .button--primary:not(.button--outline) {
@@ -103,6 +158,15 @@ h3 {
 
 /* mobile navbar: hide right logo link */
 @media (max-width: 996px) {
+  .navbar__brand {
+    margin-right: 0;
+  }
+
+  /* logo đã có chữ MathAlgo rồi, để thêm tên thì bị cắt thành Mat... */
+  .navbar__title {
+    display: none;
+  }
+
   .navbar__items--right .navbar__item[href*="mathalgo"],
   .navbar__items--right a[class*="mathalgo"],
   .navbar__items--right .navbar__item:has(img) {
@@ -226,4 +290,104 @@ h3 {
 
 [data-theme='dark'] .quest-banner__title {
   color: #efdc9e;
+}
+
+/* trang đi qua 404.html mà chưa chạy JS xong thì ẩn chữ Không tìm thấy trang, xem headTags trong docusaurus.config.js */
+html.route-pending .notFoundContent {
+  visibility: hidden;
+}
+
+/* ===== trang tài liệu trong Góc Học Tập ===== */
+.breadcrumbs__link,
+.breadcrumbs__item--active .breadcrumbs__link {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--ma-font-mono);
+  font-size: 0.78rem;
+}
+
+.breadcrumbs__item:not(:last-child)::after {
+  margin: 0 0.6rem;
+}
+
+.breadcrumbs {
+  overflow-wrap: anywhere;
+}
+
+.theme-doc-markdown > header h1,
+.theme-doc-markdown > h1 {
+  font-size: clamp(1.8rem, 4.6vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.theme-doc-markdown h2 {
+  margin-top: 2.5rem;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+}
+
+.theme-doc-markdown h3 {
+  font-size: clamp(1.1rem, 2.4vw, 1.3rem);
+}
+
+.theme-doc-markdown hr {
+  height: 1px;
+  background: var(--ma-line);
+}
+
+.theme-doc-markdown table {
+  display: block;
+  overflow-x: auto;
+}
+
+.theme-code-block {
+  border: 1px solid var(--ma-line);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.theme-doc-markdown details {
+  --ifm-alert-background-color: var(--ifm-background-surface-color);
+  --ifm-alert-border-color: var(--ma-line);
+  border: 1px solid var(--ma-line);
+  border-radius: 6px;
+  box-shadow: none;
+  color: inherit;
+}
+
+.theme-doc-markdown details > summary {
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+}
+
+.table-of-contents {
+  font-size: 0.82rem;
+}
+
+.table-of-contents__link--active {
+  font-weight: 600;
+}
+
+/* ===== trang viết bằng mdx (Dự án, Chính sách bảo mật) ===== */
+.mdx-page .container--fluid {
+  max-width: 1272px;
+  margin-top: 2.5rem;
+}
+
+.mdx-page h2 {
+  margin-top: 2.5rem;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+}
+
+.mdx-page .col > article > :is(p, ul, table),
+.mdx-page .col > :is(p, ul, table) {
+  max-width: 46rem;
+}
+
+@media (max-width: 640px) {
+  .mdx-page .container--fluid {
+    margin-top: 1.5rem;
+  }
 }

@@ -35,7 +35,14 @@ $$;
 alter table public.competitions drop constraint if exists competitions_category_valid;
 alter table public.competitions
   add constraint competitions_category_valid
-  check (category in ('Hackathon', 'Competitive Programming', 'Others'));
+  check (category in (
+    'Hackathon',
+    'Business Case',
+    'Quant',
+    'Mathematics Contest',
+    'Programming Contest',
+    'Startup / Startup Ideation'
+  ));
 
 alter table public.competitions drop constraint if exists competitions_text_lengths;
 alter table public.competitions
@@ -186,7 +193,7 @@ Four tasks will connect the three core themes. Specific challenge details will b
       interval '6 days'
     ),
     (
-      'Others',
+      'Startup / Startup Ideation',
       'Swin-Biz-Rockstar 2026 - Season 6',
       null,
       '2026-10-27 23:59:00+07',
@@ -207,7 +214,7 @@ With the theme “FROM IDEAS TO IMPACT: Innovation Changes Lives,” the competi
       interval '5 days'
     ),
     (
-      'Others',
+      'Startup / Startup Ideation',
       'Zalo AI Challenge 2026',
       null,
       null,

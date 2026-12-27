@@ -1,7 +1,7 @@
 ---
 title: Python Installation
 sidebar_position: 2
-description: python + pip on windows, PATH, vs code extension, venv and common errors.
+description: "Cài Python và pip trên Windows, thêm PATH, extension VS Code, venv và các lỗi hay gặp."
 ---
 
 ### **I. Why Python?**

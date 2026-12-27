@@ -1,8 +1,8 @@
 ---
 id: variables-types
 slug: /python-tutorials/variables-types
-title: Biến và Kiểu Dữ Liệu
-sidebar_label: Biến và Kiểu Dữ Liệu
+title: "(Lập Trình Python) Biến và Kiểu Dữ Liệu"
+sidebar_label: "(Lập Trình Python) Biến và Kiểu Dữ Liệu"
 sidebar_position: 1
 description: "print, input, số, boolean, ép kiểu và f-string."
 draft: true

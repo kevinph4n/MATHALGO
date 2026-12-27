@@ -444,6 +444,15 @@ export default function AuthForm({ initialMode = 'signin', onSuccess }) {
                 ? 'Đăng ký'
                 : 'Đăng nhập'}
         </button>
+        {isSignUp && (
+          <p className={styles.legal}>
+            Khi đăng ký, bạn đồng ý với{' '}
+            <a href="/privacy" target="_blank" rel="noopener">
+              Chính sách bảo mật
+            </a>
+            .
+          </p>
+        )}
         {isForgot && (
           <button
             type="button"

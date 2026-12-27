@@ -68,7 +68,7 @@ create table if not exists public.article_revisions (
   title             text        not null check (char_length(btrim(title)) between 1 and 200),
   topic             text        not null check (char_length(btrim(topic)) between 1 and 30),
   abstract          text        check (abstract is null or char_length(abstract) <= 2000),
-  content           text        not null check (char_length(content) between 1 and 50000),
+  content           text        not null check (char_length(content) between 1 and 100000),
   ai_use            text        check (ai_use is null or ai_use in ('none', 'language', 'assist', 'drafting')),
   ai_detail         text        check (ai_detail is null or char_length(ai_detail) <= 500),
   tools_detail      text        check (tools_detail is null or char_length(tools_detail) <= 500),
@@ -236,7 +236,7 @@ begin
   if char_length(v_title) not between 1 and 200 then
     raise exception 'bad_title' using errcode = '22023';
   end if;
-  if char_length(btrim(v_content)) = 0 or char_length(v_content) > 50000 then
+  if char_length(btrim(v_content)) = 0 or char_length(v_content) > 100000 then
     raise exception 'bad_content' using errcode = '22023';
   end if;
   if char_length(coalesce(v_abstract, '')) > 2000 then

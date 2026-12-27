@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { MOTH_PROGRAMS } from './mothPrograms';
 import styles from './styles.module.css';
 
-// Cột phải của hero (màn hình rộng): con bướm đêm ("the first computer bug") được "viết" bằng code C++.
+// Trang 404 (src/theme/NotFound/Content): con bướm đêm ("the first computer bug") được "viết" bằng code C++.
 // Mỗi vòng = 1 chương trình TRỌN VẸN trong mothPrograms.js (lũy thừa nhanh, Fibonacci, Euclid, sàng nguyên tố...),
 // gõ lần lượt từ ký tự đầu theo thứ tự đọc (trái -> phải, trên -> dưới), giữ lại, mờ dần, rồi sang chương trình kế.
 // -> chụp màn hình lúc nào cũng thấy phần đầu của 1 chương trình, kg bao giờ là đuôi bài này dính đầu bài kia.

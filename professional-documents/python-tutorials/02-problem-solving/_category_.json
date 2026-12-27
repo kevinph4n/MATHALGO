@@ -4,9 +4,9 @@
   "link": {
     "type": "generated-index",
     "slug": "/python-tutorials/problem-solving",
-    "description": "Rèn tư duy giải quyết vấn đề qua các thử thách Python và bài toán DSA."
+    "description": "Rèn tư duy giải quyết vấn đề qua các thử thách Python cho đến các Bài toán DSA. Mục tiêu lớn nhất là giúp các bạn hiểu được bản chất và thuật toán đằng sau mỗi bài toán, thay vì học thuộc cách giải.\n\nMọi lời giải, giải thích chi tiết,... cho các thử thách được biên soạn bởi **MathAlgo**.\n\nNgoài ra, các bạn có thể luyện thêm trên [LeetCode](https://leetcode.com/), [Codeforces](https://codeforces.com/), [VNOJ](https://oj.vnoi.info/)."
   },
   "customProps": {
-    "description": "Rèn tư duy giải quyết vấn đề qua các thử thách Python và bài toán DSA."
+    "description": "Sau khi học xong Python Cơ Bản, MathAlgo xây dựng bộ thử thách từ Trung bình cho đến các Bài toán DSA. Mục tiêu lớn nhất là giúp các bạn hiểu được bản chất và thuật toán đằng sau mỗi bài toán, thay vì học thuộc cách giải.\n\nMọi lời giải, giải thích chi tiết,... cho các thử thách được biên soạn bởi **MathAlgo**.\n\nNgoài ra, các bạn có thể luyện thêm trên [LeetCode](https://leetcode.com/), [Codeforces](https://codeforces.com/), [VNOJ](https://oj.vnoi.info/)."
   }
 }

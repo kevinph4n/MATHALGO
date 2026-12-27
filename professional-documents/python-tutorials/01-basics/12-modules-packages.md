@@ -1,8 +1,8 @@
 ---
 id: modules-packages
 slug: /python-tutorials/modules-packages
-title: Module, Package và pip
-sidebar_label: Module, Package và pip
+title: "(Lập Trình Python) Module, Package và pip"
+sidebar_label: "(Lập Trình Python) Module, Package và pip"
 sidebar_position: 12
 description: "import, tự viết module, thư viện chuẩn, pip và môi trường ảo (virtual environment)."
 draft: true

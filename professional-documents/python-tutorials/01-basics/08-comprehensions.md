@@ -1,8 +1,8 @@
 ---
 id: comprehensions
 slug: /python-tutorials/comprehensions
-title: Comprehension và Chọn Cấu Trúc Dữ Liệu
-sidebar_label: Comprehension và Chọn Cấu Trúc Dữ Liệu
+title: "(Lập Trình Python) Comprehension và Chọn Cấu Trúc Dữ Liệu"
+sidebar_label: "(Lập Trình Python) Comprehension và Chọn Cấu Trúc Dữ Liệu"
 sidebar_position: 8
 description: "List, dict và set comprehension, zip / enumerate / sorted, và cách chọn đúng cấu trúc dữ liệu."
 draft: true

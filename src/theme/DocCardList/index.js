@@ -2,9 +2,9 @@ import React from 'react';
 import clsx from 'clsx';
 import { useCurrentSidebarSiblings, filterDocCardListItems } from '@docusaurus/plugin-content-docs/client';
 import DocCard from '@theme/DocCard';
-import articleStyles from '@site/src/components/Articles/styles.module.css';
+import styles from '@site/src/components/Documents/styles.module.css';
 
-// danh sách bài trong 1 thư mục: khung + từng dòng giống danh sách Bài viết
+// danh sách bài trong 1 thư mục: đánh số, kẻ ngang giữa các dòng
 function DocCardListForCurrentSidebarCategory({ className }) {
   const items = useCurrentSidebarSiblings();
   return <DocCardList items={items} className={className} />;
@@ -17,9 +17,9 @@ export default function DocCardList(props) {
   }
   const filteredItems = filterDocCardListItems(items);
   return (
-    <ul className={clsx(articleStyles.list, className)}>
+    <ul className={clsx(styles.lessonList, className)}>
       {filteredItems.map((item, index) => (
-        <li key={index} className={articleStyles.item}>
+        <li key={index}>
           <DocCard item={item} index={index} />
         </li>
       ))}

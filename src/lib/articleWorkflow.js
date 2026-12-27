@@ -2,7 +2,7 @@
 import { withDevDetail } from './devError';
 
 export const TITLE_MAX = 200;
-export const CONTENT_MAX = 50000;
+export const CONTENT_MAX = 100000;
 export const NOTE_MAX = 3000;
 export const ABSTRACT_MAX = 2000;
 export const COLLABORATORS_MAX = 5;
@@ -109,7 +109,7 @@ const ERRORS = {
   not_signed_in: 'Bạn cần đăng nhập để làm việc này.',
   need_username: 'Bạn cần đặt username ở trang cá nhân trước khi đăng bài.',
   bad_title: `Tiêu đề phải có từ 1 đến ${TITLE_MAX} kí tự.`,
-  bad_content: 'Nội dung không được để trống và tối đa 50.000 kí tự.',
+  bad_content: 'Nội dung không được để trống và tối đa 100.000 kí tự.',
   bad_topic: 'Chủ đề không hợp lệ. Bạn chọn lại ở ô “Chủ đề” rồi lưu nha.',
   bad_abstract: 'Tóm tắt tối đa 2.000 kí tự.',
   need_abstract: 'Bài cần có phần Tóm tắt trước khi gửi duyệt.',

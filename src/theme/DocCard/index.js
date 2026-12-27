@@ -31,7 +31,8 @@ export default function DocCard({ item, index }) {
 
   // "01 - Introduction" -> title "Introduction"
   const match = /^(\d{1,3})\s*[-.:]\s*(.+)$/.exec(item.label || '');
-  const title = match ? match[2] : item.label;
+  // đang ở trong trang của khóa rồi nên bỏ phần (Lập Trình C) ở đầu cho gọn
+  const title = (match ? match[2] : item.label).replace(/^\([^)]*\)\s*/, '');
   const badge = typeof index === 'number' ? String(index + 1).padStart(2, '0') : match ? match[1] : '•';
   const description = String(
     (isCategory ? item.customProps?.description : item.description ?? doc?.description) ?? '',

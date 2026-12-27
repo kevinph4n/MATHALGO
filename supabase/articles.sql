@@ -56,7 +56,7 @@ alter table public.articles
 alter table public.articles drop constraint if exists articles_content_length;
 alter table public.articles
   add constraint articles_content_length
-  check (char_length(content) between 1 and 50000);
+  check (char_length(content) between 1 and 100000);
 
 alter table public.articles drop constraint if exists articles_view_count_nonneg;
 alter table public.articles

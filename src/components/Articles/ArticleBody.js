@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import clsx from 'clsx';
 import CodeBlock from '@theme/CodeBlock';
 import { parseArticleDocument } from '../../lib/articleFormat';
@@ -144,9 +144,31 @@ export default function ArticleBody({ content, doc, imageFolder }) {
   const parsed = useMemo(() => doc || parseArticleDocument(content), [doc, content]);
   const context = useMemo(() => ({ notes: parsed.notes, refs: parsed.refs }), [parsed]);
 
+  const bodyRef = useRef(null);
+
+  // công thức trong dòng mà dài hơn cột chữ thì cho cuộn riêng nó, không để đẩy cả trang tràn ngang
+  // chỉ đo lại khi bề rộng đổi, đo hết rồi mới gắn class để trình duyệt chỉ phải tính bố cục 1 lần
+  useEffect(() => {
+    const root = bodyRef.current;
+    if (!root || typeof ResizeObserver !== 'function') return undefined;
+    let width = 0;
+    const observer = new ResizeObserver(() => {
+      if (root.clientWidth === width) return;
+      width = root.clientWidth;
+      const formulas = [...root.querySelectorAll('.katex')].filter((el) => !el.closest('.katex-display'));
+      const wide = formulas.map((el) => {
+        const room = el.closest('p, li, div')?.clientWidth || width;
+        return [...el.querySelectorAll('.katex-html > .base')].some((base) => base.offsetWidth > room);
+      });
+      formulas.forEach((el, i) => el.classList.toggle(styles.mathWide, wide[i]));
+    });
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, [parsed]);
+
   return (
     <SidenoteContext.Provider value={context}>
-      <div className={styles.body}>
+      <div ref={bodyRef} className={styles.body}>
         <Blocks blocks={parsed.blocks} imageFolder={imageFolder} />
       </div>
     </SidenoteContext.Provider>

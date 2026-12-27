@@ -89,106 +89,6 @@
   background: var(--ifm-color-emphasis-300);
 }
 
-/* topic filter */
-.filter {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-left: auto;
-}
-
-.filterButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.8rem;
-  border: 1px solid var(--ifm-color-emphasis-400);
-  border-radius: 6px;
-  background: var(--ifm-background-surface-color);
-  color: var(--ifm-font-color-base);
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.filterButton:hover,
-.filterButton[aria-expanded='true'] {
-  border-color: var(--ifm-color-primary);
-}
-
-.caret {
-  width: 0;
-  height: 0;
-  border-left: 4px solid transparent;
-  border-right: 4px solid transparent;
-  border-top: 5px solid currentColor;
-}
-
-.activeFilter {
-  padding: 0.25rem 0.65rem;
-  border: 1px solid var(--ifm-color-primary);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ifm-font-color-base);
-  font: inherit;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-
-.activeFilter:hover {
-  background: var(--ifm-hover-overlay);
-}
-
-.filterPanel {
-  position: absolute;
-  top: calc(100% + 0.4rem);
-  right: 0;
-  z-index: 20;
-  width: 260px;
-  max-width: calc(100vw - 2rem);
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 8px;
-  background: var(--ifm-background-surface-color);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-}
-
-.filterHead {
-  padding: 0.6rem 0.9rem;
-  border-bottom: 1px solid var(--ifm-color-emphasis-300);
-  font-weight: 700;
-}
-
-.filterField {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 0.8rem 0.9rem;
-}
-
-.filterLabel {
-  font-size: 0.85rem;
-  color: var(--ifm-font-color-secondary);
-}
-
-.select {
-  width: 100%;
-  padding: 0.4rem 0.5rem;
-  border: 1px solid var(--ifm-color-emphasis-400);
-  border-radius: 6px;
-  background: var(--ifm-background-color);
-  color: var(--ifm-font-color-base);
-  font: inherit;
-}
-
-.filterFoot {
-  display: flex;
-  justify-content: flex-end;
-  padding: 0.6rem 0.9rem;
-  border-top: 1px solid var(--ifm-color-emphasis-300);
-}
-
 .srOnly {
   position: absolute;
   width: 1px;
@@ -630,6 +530,10 @@
     flex-wrap: wrap;
     gap: 0.25rem 0.5rem;
   }
+
+  .toolbar {
+    margin-right: -1rem;
+  }
 }
 
 @media (max-width: 576px) {
@@ -984,42 +888,6 @@
   margin-bottom: 0;
 }
 
-.outline {
-  margin-top: 1rem;
-  padding: 0.85rem 1rem 0.75rem;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 10px;
-  background: var(--ifm-background-surface-color);
-}
-
-.outlineTitle {
-  margin: 0 0 0.55rem;
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-
-.outlineList {
-  display: grid;
-  gap: 0.4rem;
-  margin: 0;
-  padding-left: 1.3rem;
-  color: var(--ifm-font-color-secondary);
-  font-size: 0.92rem;
-}
-
-.outlineList strong {
-  margin-right: 0.4rem;
-  color: var(--ifm-font-color-base);
-}
-
-.outlineNote {
-  margin: 0.6rem 0 0;
-  color: var(--ifm-font-color-secondary);
-  font-size: 0.82rem;
-  font-style: italic;
-}
-
 @media (max-width: 720px) {
   .rowAbstract {
     padding: 0 0.8rem 0.7rem calc(0.8rem + 38px + 0.75rem);
@@ -1358,7 +1226,11 @@
 
 @media (max-width: 576px) {
   .versionList li {
-    grid-template-columns: 4.5rem minmax(0, 1fr);
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  .versionLog {
+    grid-column: 1 / -1;
   }
 
   .versionDate,
@@ -1907,4 +1779,266 @@
 .commentCancelBtn:hover {
   border-color: var(--ifm-color-primary);
   color: var(--ifm-font-color-base);
+}
+
+/* ===== trang danh sách rộng, dùng với PageHero ===== */
+.pageWide {
+  max-width: 1272px;
+  margin: 2.5rem auto 4rem;
+  padding: 0 1rem;
+}
+
+/* nút lọc, điện thoại thì vuốt ngang chứ không xuống nhiều dòng */
+.chips {
+  display: flex;
+  gap: 0.45rem;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.3rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--ma-line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ifm-font-color-secondary);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-font-color-base);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+.chipOn,
+.chipOn:hover {
+  border-color: var(--ifm-font-color-base);
+  background: var(--ifm-font-color-base);
+  color: var(--ifm-background-color);
+}
+
+.chipCount {
+  font-family: var(--ma-font-mono);
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+/* lưới bài viết */
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.postCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--ma-line);
+  border-radius: 6px;
+  background: var(--ifm-background-surface-color);
+  transition: border-color 0.15s ease;
+}
+
+.postCard:hover,
+.postCard:focus-within {
+  border-color: var(--ifm-color-primary);
+}
+
+.postCardFeature {
+  grid-column: span 2;
+  padding: 1.75rem;
+}
+
+.postTop {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.postDate {
+  margin-left: auto;
+  font-family: var(--ma-font-mono);
+  font-size: 0.75rem;
+  color: var(--ifm-font-color-secondary);
+}
+
+.postTitle {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.postCardFeature .postTitle {
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+.postTitle a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.postTitle a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.postCard:hover .postTitle a {
+  color: var(--ifm-color-primary);
+}
+
+.postAbstract {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-family: var(--ma-font-serif);
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--ifm-font-color-secondary);
+}
+
+.postCardFeature .postAbstract {
+  -webkit-line-clamp: 5;
+  font-size: 1.02rem;
+}
+
+.postAuthor {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-size: 0.88rem;
+}
+
+.postAuthor a {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 996px) {
+  .cardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .pageWide {
+    margin-top: 1.5rem;
+  }
+
+  .cardGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .postCardFeature {
+    grid-column: auto;
+    padding: 1.25rem;
+  }
+}
+
+/* ===== tác giả + trích dẫn cuối bài (CiteBox.js) ===== */
+.cite {
+  margin: 2.5rem 0 0;
+  padding: 1.25rem;
+  border: 1px solid var(--ma-line);
+  border-radius: 6px;
+  background: var(--ifm-background-surface-color);
+  font-family: var(--ifm-font-family-base);
+}
+
+.citeAuthor {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.citeAuthor strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.citeHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+}
+
+.citeHead h2 {
+  margin: 0;
+}
+
+.citeText {
+  margin: 0.8rem 0 0;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--ma-line);
+  border-radius: 4px;
+  background: var(--ifm-background-color);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* công thức trong dòng dài hơn cột chữ (ArticleBody.js gắn class này) */
+.body .mathWide {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.15rem 0;
+  vertical-align: middle;
+}
+
+/* điện thoại và máy tính bảng, đoạn chưa cuộn tới thì chưa vẽ, bài dài mở nhanh hơn nhiều
+   đoạn có tham chiếu hay chú thích thì bỏ qua vì khung bật lên sẽ bị cắt */
+@media (max-width: 1099px) {
+  .body > p:not(:has(button, .xref)),
+  .body > .mathBlock,
+  .body > .codeBlock {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 6rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .engageBtn {
+    min-height: 2.4rem;
+  }
+
+  .xrefTip {
+    max-width: 70vw;
+  }
 }

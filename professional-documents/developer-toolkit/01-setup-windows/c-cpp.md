@@ -1,7 +1,7 @@
 ---
 title: C/C++ Installation
 sidebar_position: 1
-description: vs code + msys2 (gcc / g++) on windows, PATH, first program and common errors.
+description: "Cài VS Code và MSYS2 (gcc, g++) trên Windows, thêm PATH, chạy chương trình đầu tiên và sửa các lỗi hay gặp."
 ---
 
 ### **I. What do we need?**
