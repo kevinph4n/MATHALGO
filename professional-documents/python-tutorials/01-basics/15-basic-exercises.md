@@ -1,9 +1,9 @@
 ---
 id: exercises-python
 slug: /python-tutorials/exercises-python
-title: Bài Tập Python - Dễ
-sidebar_label: Dễ
-sidebar_position: 1
+title: Luyện Tập Cơ Bản
+sidebar_label: Luyện Tập Cơ Bản
+sidebar_position: 15
 description: 15 bài tập cho người mới, có lời giải đầy đủ chạy được ngay.
 ---
 
