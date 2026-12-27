@@ -133,7 +133,7 @@ function ProjectCard({ project }) {
         {(project.finished_on || project.duration) && (
           <div className={styles.when}>
             {project.finished_on && <span className={clsx('badge', styles.dateBadge)}>{formatDay(project.finished_on)}</span>}
-            {project.duration && <span className={styles.duration}>finished in {project.duration}</span>}
+            {project.duration && <span className={styles.duration}>hoàn thành trong {project.duration}</span>}
           </div>
         )}
         {project.github_url && /^https:\/\//.test(project.github_url) && (
