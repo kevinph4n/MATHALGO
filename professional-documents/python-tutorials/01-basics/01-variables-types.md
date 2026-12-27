@@ -15,7 +15,7 @@ chưa viết. `draft: true` = chỉ hiện khi chạy `npm start`, trên web th�
 ### cần có gì
 - `print()` và `input()`, comment
 - biến và cách đặt tên (snake_case)
-- `int`, `float`, `str`, `bool`, `None`, `type()`
+- `int`, `float`, `str`, `bool`, `None`, `type()` 
 - ép kiểu: `int("3")`, `str(3)`, `float()`, và cái bẫy kinh điển: `input()` luôn trả về string
 - phép tính: `+ - * / // % **`, thứ tự ưu tiên
 - f-string: `f"{name} is {age}"`, làm tròn với `{x:.2f}`
