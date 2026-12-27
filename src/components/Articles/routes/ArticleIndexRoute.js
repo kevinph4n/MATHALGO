@@ -96,8 +96,20 @@ export default function ArticleIndexRoute({ list }) {
             </>
           }>
           <p>
-            Bài viết về Toán, thuật toán, AI và lập trình. Mỗi bài đều có người đọc và góp ý trước khi đăng, có số phiên
-            bản và link trích dẫn cố định.
+            Có thể bạn chưa biết: Jeremy Kun viết blog{' '}
+            <a href="https://www.jeremykun.com/" target="_blank" rel="noopener noreferrer">
+              Math ∩ Programming
+            </a>{' '}
+            và xây dựng uy tín học thuật từ chính những bài viết ở đó. Terence Tao cũng duy trì{' '}
+            <a href="https://terrytao.wordpress.com/" target="_blank" rel="noopener noreferrer">
+              blog toán học cá nhân
+            </a>{' '}
+            suốt nhiều năm. Viết blog học thuật cho thấy người viết có tư duy chặt chẽ, tự đọc hiểu được paper gốc và
+            truyền tải kiến thức khoa học một cách rõ ràng.
+          </p>
+          <p>
+            MathAlgo mong muốn tạo ra một môi trường viết chuyên nghiệp và chủ động cho các thành viên, nơi khơi dậy
+            những bước đầu tiên trên con đường nghiên cứu.
           </p>
         </PageHero>
 
