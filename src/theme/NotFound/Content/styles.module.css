@@ -1,0 +1,50 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  max-width: 1272px;
+  margin: 0 auto;
+  padding: 4rem 1rem;
+}
+
+@media (min-width: 997px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+}
+
+.kicker {
+  margin-bottom: 0.7rem;
+  font-family: var(--ma-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--ifm-color-primary);
+}
+
+.page .title {
+  margin: 0 0 0.8rem;
+  font-size: clamp(2.1rem, 6vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.figure {
+  margin: 0;
+}
+
+.figure figcaption {
+  max-width: 34rem;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ifm-font-color-secondary);
+}

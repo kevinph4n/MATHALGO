@@ -6,6 +6,7 @@ import { useLocation } from '@docusaurus/router';
 import { supabase } from '../../supabaseClient';
 import { parseArticleId } from '../../lib/articleFormat';
 import { withDevDetail } from '../../lib/devError';
+import { selectCompetitions } from '../../lib/competitionQuery';
 import { attachAuthorUsernames } from '../../lib/articleAuthors';
 import CompetitionView from '../../components/Competitions/CompetitionView';
 import styles from '../../components/Articles/styles.module.css';
@@ -39,7 +40,7 @@ export default function CompetitionRead() {
     setState({ status: 'loading', competition: null, errorText: '' });
 
     (async () => {
-      const { data, error } = await supabase.from('competitions').select(COLUMNS).eq('id', id).maybeSingle();
+      const { data, error } = await selectCompetitions(COLUMNS, (query) => query.eq('id', id).maybeSingle());
 
       const [competition] =
         data && !error ? await attachAuthorUsernames([data], 'get_competition_authors') : [data];

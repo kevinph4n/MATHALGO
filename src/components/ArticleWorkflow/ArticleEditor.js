@@ -15,6 +15,7 @@ import {
   workflowError,
 } from '../../lib/articleWorkflow';
 import { articlePath, formatCount } from '../../lib/articleFormat';
+import { clearLocalDraft, readLocalDraft, writeLocalDraft } from '../../lib/articleDraft';
 import ArticleView from '../Articles/ArticleView';
 import BlockEditor from './BlockEditor';
 import CollaboratorsField from './CollaboratorsField';
@@ -26,6 +27,15 @@ import ReviewNotes from './ReviewNotes';
 import RevisionMetaForm from './RevisionMetaForm';
 import StatusBadge from './StatusBadge';
 import styles from './styles.module.css';
+
+// tự lưu lên server sau mỗi 2 phút nếu có thay đổi, còn trên máy thì lưu ngay sau khi ngừng gõ
+const AUTOSAVE_MS = 2 * 60 * 1000;
+const LOCAL_SAVE_MS = 1000;
+
+const clock = (value = Date.now()) => {
+  const at = new Date(value);
+  return `${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}`;
+};
 
 const EMPTY = {
   title: '',
@@ -43,7 +53,7 @@ const EMPTY = {
 
 // viết mới (id = null) hoặc sửa bài nháp / bị trả về
 // onSaved(id): sau lần lưu đầu của bài mới, onSubmitted(): sau khi gửi duyệt
-export default function ArticleEditor({ id, isReviewer, authorName, onSaved, onSubmitted }) {
+export default function ArticleEditor({ id, userId, isReviewer, authorName, onSaved, onSubmitted }) {
   // status: 'loading' | 'ready' | 'locked' | 'notfound' | 'error'
   // isRevision: đang soạn bản sửa của bài đã đăng (người đọc vẫn thấy bản cũ), currentVersion: bản đang đăng
   const [load, setLoad] = useState({
@@ -80,7 +90,18 @@ export default function ArticleEditor({ id, isReviewer, authorName, onSaved, onS
   };
   const [busy, setBusy] = useState('');
   const [message, setMessage] = useState({ kind: '', text: '' });
-  const [dirty, setDirty] = useState(false);
+  const [dirty, setDirtyState] = useState(false);
+  // đếm số lần sửa, lưu xong mà số này đã tăng nghĩa là người viết vừa gõ thêm trong lúc lưu
+  const editSeqRef = useRef(0);
+  const setDirty = useCallback((value) => {
+    if (value) editSeqRef.current += 1;
+    setDirtyState(value);
+  }, []);
+  // lần lưu đang chạy, lưu tay và tự lưu phải xếp hàng, không thì bài mới bị tạo 2 lần
+  const savingRef = useRef(null);
+  // kind là '' | 'saving' | 'ok' | 'local' | 'error'
+  const [autosave, setAutosave] = useState({ kind: '', at: 0 });
+  const [recovery, setRecovery] = useState(null);
   const savedIdRef = useRef(undefined);
   const contentRef = useRef(null);
 
@@ -139,6 +160,8 @@ export default function ArticleEditor({ id, isReviewer, authorName, onSaved, onS
     if (id && savedIdRef.current === id) return undefined;
     savedIdRef.current = id;
     setMessage({ kind: '', text: '' });
+    setAutosave({ kind: '', at: 0 });
+    setRecovery(readLocalDraft(userId, id));
     if (!id) {
       setLoad({ status: 'ready', articleStatus: 'draft', isRevision: false, currentVersion: null, errorText: '' });
       setForm(EMPTY);
@@ -203,6 +226,7 @@ export default function ArticleEditor({ id, isReviewer, authorName, onSaved, onS
     return () => {
       active = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   // 2) warn before leaving with unsaved changes
@@ -226,7 +250,8 @@ export default function ArticleEditor({ id, isReviewer, authorName, onSaved, onS
     setDirty(true);
   };
 
-  const save = async () => {
+  const runSave = async () => {
+    const seq = editSeqRef.current;
     if (!topicValid) throw new Error('bad_topic'); // báo ngay, kg cần gọi DB
     const { data, error } = await supabase.rpc('save_my_article', {
       p_id: savedIdRef.current ? Number(savedIdRef.current) : null,
@@ -237,6 +262,14 @@ export default function ArticleEditor({ id, isReviewer, authorName, onSaved, onS
     });
     if (error) throw error;
     const newId = String(data);
+    const isFirstSave = !savedIdRef.current;
+    // nhớ id ngay, mấy bước sau có lỗi thì lần lưu kế vẫn sửa đúng bài này chứ không tạo bài mới
+    savedIdRef.current = newId;
+    if (isFirstSave) {
+      clearLocalDraft(userId, null);
+      writeLocalDraft(userId, newId, snapshotRef.current);
+      if (onSaved) onSaved(newId);
+    }
     // khai báo lưu riêng (cùng lúc với nội dung)
     const declaration = await supabase.rpc('save_my_article_declaration', {
       p_id: Number(newId),
@@ -261,18 +294,79 @@ export default function ArticleEditor({ id, isReviewer, authorName, onSaved, onS
       p_usernames: collaborators.map((item) => item.username),
     });
     if (collab.error) throw collab.error;
-    if (Array.isArray(collab.data)) setCollaborators(collab.data);
-    const isFirstSave = !savedIdRef.current;
-    savedIdRef.current = newId;
-    setDirty(false);
-    return { newId, isFirstSave };
+    if (editSeqRef.current === seq) {
+      if (Array.isArray(collab.data)) setCollaborators(collab.data);
+      setDirty(false);
+      clearLocalDraft(userId, newId);
+    }
+    setAutosave({ kind: 'ok', at: Date.now() });
+    return { newId };
+  };
+
+  // luôn gọi bản mới nhất của runSave, vì trong lúc xếp hàng người viết có thể đã gõ thêm
+  const runSaveRef = useRef(runSave);
+  runSaveRef.current = runSave;
+  const save = async () => {
+    while (savingRef.current) await savingRef.current.catch(() => {});
+    const job = runSaveRef.current();
+    savingRef.current = job;
+    try {
+      return await job;
+    } finally {
+      if (savingRef.current === job) savingRef.current = null;
+    }
+  };
+
+  // lưu trên máy ngay khi ngừng gõ, để mất mạng hay lỡ đóng trang vẫn còn bài
+  const snapshotRef = useRef(null);
+  snapshotRef.current = { form, collaborators };
+  useEffect(() => {
+    if (!dirty || load.status !== 'ready') return undefined;
+    const store = () => writeLocalDraft(userId, savedIdRef.current, snapshotRef.current);
+    const timer = window.setTimeout(store, LOCAL_SAVE_MS);
+    window.addEventListener('pagehide', store);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('pagehide', store);
+    };
+  }, [dirty, form, collaborators, load.status, userId]);
+
+  // tự lưu lên server mỗi 2 phút. Bài chưa có tiêu đề hay nội dung thì server không nhận, khi đó chỉ giữ trên máy
+  const autosaveRef = useRef(() => {});
+  autosaveRef.current = async () => {
+    if (!dirty || load.status !== 'ready' || busy || savingRef.current) return;
+    if (!form.title.trim() || !form.content.trim() || !topicValid) {
+      setAutosave({ kind: 'local', at: Date.now() });
+      return;
+    }
+    setAutosave((current) => ({ ...current, kind: 'saving' }));
+    try {
+      await save();
+    } catch {
+      setAutosave({ kind: 'error', at: Date.now() });
+    }
+  };
+  useEffect(() => {
+    const timer = window.setInterval(() => autosaveRef.current(), AUTOSAVE_MS);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const restoreDraft = () => {
+    if (!recovery) return;
+    setForm({ ...EMPTY, ...recovery.form });
+    if (Array.isArray(recovery.collaborators)) setCollaborators(recovery.collaborators);
+    setDirty(true);
+    setRecovery(null);
+  };
+  const discardDraft = () => {
+    clearLocalDraft(userId, savedIdRef.current);
+    setRecovery(null);
   };
 
   // up ảnh cho bài chưa lưu lần nào: lưu nháp trước để có id (folder articles/<id>)
   const ensureSaved = async () => {
     if (savedIdRef.current) return savedIdRef.current;
-    const { newId, isFirstSave } = await save();
-    if (isFirstSave && onSaved) onSaved(newId);
+    const { newId } = await save();
     return newId;
   };
 
@@ -294,12 +388,8 @@ export default function ArticleEditor({ id, isReviewer, authorName, onSaved, onS
     setBusy('save');
     setMessage({ kind: '', text: '' });
     try {
-      const { newId, isFirstSave } = await save();
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      setMessage({ kind: 'ok', text: `Đã lưu nháp lúc ${hh}:${mm}.` });
-      if (isFirstSave && onSaved) onSaved(newId);
+      await save();
+      setMessage({ kind: 'ok', text: `Đã lưu nháp lúc ${clock()}.` });
     } catch (error) {
       setMessage({ kind: 'error', text: workflowError(error, 'Không lưu được. Bạn thử lại sau nha.') });
     } finally {
@@ -488,6 +578,13 @@ export default function ArticleEditor({ id, isReviewer, authorName, onSaved, onS
   };
   const working = Boolean(busy);
 
+  let saveText = 'Tự lưu mỗi 2 phút';
+  if (autosave.kind === 'saving') saveText = 'Đang tự lưu…';
+  else if (autosave.kind === 'error') saveText = `Tự lưu lúc ${clock(autosave.at)} không được, bài vẫn được giữ trên máy này`;
+  else if (autosave.kind === 'local') saveText = 'Đang giữ trên máy này, có tiêu đề và nội dung thì mới lưu lên tài khoản';
+  else if (dirty) saveText = autosave.at ? `Có thay đổi mới, lưu gần nhất lúc ${clock(autosave.at)}` : 'Có thay đổi chưa lưu, tự lưu mỗi 2 phút';
+  else if (autosave.kind === 'ok') saveText = `Đã lưu lúc ${clock(autosave.at)}`;
+
   return (
     <div className={styles.editor}>
       {load.isRevision && (
@@ -501,6 +598,20 @@ export default function ArticleEditor({ id, isReviewer, authorName, onSaved, onS
       {load.articleStatus === 'returned' && (
         <div className={styles.returnedBanner}>
           Bài bị trả về. Bạn sửa theo góp ý bên dưới rồi bấm <strong>Gửi duyệt lại</strong> nha.
+        </div>
+      )}
+      {recovery && (
+        <div className={styles.recovery} role="status">
+          <span>
+            Máy này còn giữ bản bạn viết lúc <strong>{clock(recovery.at)}</strong> ngày{' '}
+            <strong>{new Date(recovery.at).toLocaleDateString('vi-VN')}</strong> mà chưa lưu lên tài khoản.
+          </span>
+          <button type="button" className="button button--sm button--primary" onClick={restoreDraft}>
+            Khôi phục
+          </button>
+          <button type="button" className="button button--sm button--secondary" onClick={discardDraft}>
+            Bỏ bản đó
+          </button>
         </div>
       )}
       <ReviewNotes notes={notes} />
@@ -753,7 +864,9 @@ export default function ArticleEditor({ id, isReviewer, authorName, onSaved, onS
         <Link className="button button--link" to="/articles/write">
           ← Bài viết của tôi
         </Link>
-        <span className={styles.spacer} />
+        <span className={clsx(styles.saveState, autosave.kind === 'error' && styles.saveStateError)} aria-live="polite">
+          {saveText}
+        </span>
         <button type="button" className="button button--secondary" disabled={working} onClick={handleSave}>
           {busy === 'save' ? 'Đang lưu…' : 'Lưu nháp'}
         </button>

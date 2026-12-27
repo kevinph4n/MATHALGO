@@ -2,8 +2,6 @@ import React, { useState } from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { findFirstSidebarItemLink, useDocsSidebar } from '@docusaurus/plugin-content-docs/client';
-import { RowAbstract } from '../Articles/ArticleList';
-import articleStyles from '../Articles/styles.module.css';
 import styles from './styles.module.css';
 
 // number of documents inside a folder (sub-folders included)
@@ -14,43 +12,46 @@ function countDocs(items) {
   );
 }
 
-// ảnh bìa nhỏ đầu dòng (kg có ảnh: chữ cái đầu)
-function Thumb({ src, label }) {
+// ảnh bìa, không có ảnh thì hiện tên khóa
+function Cover({ src, label }) {
   const resolved = useBaseUrl(src || '/');
   const [failed, setFailed] = useState(false);
-  if (src && !failed) {
-    return <img className={styles.docRowThumb} src={resolved} alt="" loading="lazy" onError={() => setFailed(true)} />;
-  }
   return (
-    <span className={styles.docIndex} aria-hidden="true">
-      {String(label || '?').slice(0, 1)}
-    </span>
+    <div className={styles.cover}>
+      {src && !failed ? (
+        <img className={styles.coverImage} src={resolved} alt="" loading="lazy" onError={() => setFailed(true)} />
+      ) : (
+        <span className={styles.coverPlaceholder}>{label}</span>
+      )}
+    </div>
   );
 }
 
-// 1 thư mục = 1 dòng giống danh sách Bài viết; mô tả (customProps.description) nhiều dòng + link được
-function FolderRow({ item, unit, units }) {
+function FolderCard({ item, unit, units }) {
   const props = item.customProps || {};
   const href = item.href || findFirstSidebarItemLink(item);
   const count = countDocs(item.items);
   if (!href) return null;
-  const description = String(props.description ?? '').trim();
+  // thẻ chỉ lấy đoạn đầu, đọc đủ thì vào trang khóa học
+  const description = String(props.description ?? '').trim().split('\n\n')[0];
 
   return (
-    <li className={articleStyles.item}>
-      <Link to={href} className={styles.docRow}>
-        <Thumb src={props.image} label={item.label} />
-        <span className={articleStyles.rowTitle}>{item.label}</span>
-        <span className={styles.docCount}>
-          {count} {count === 1 ? unit : units}
+    <li>
+      <Link to={href} className={styles.card}>
+        <Cover src={props.image} label={item.label} />
+        <span className={styles.body}>
+          <strong className={styles.title}>{item.label}</strong>
+          {description && <span className={styles.description}>{description}</span>}
+          <span className={styles.meta}>
+            {count} {count === 1 ? unit : units}
+          </span>
         </span>
       </Link>
-      {description && <RowAbstract text={description} />}
     </li>
   );
 }
 
-// trang đầu Góc Học Tập: mỗi thư mục lớn 1 dòng (thông tin trong _category_.json: customProps.description, image)
+// trang đầu Góc Học Tập: mỗi khóa 1 thẻ (thông tin trong _category_.json: customProps.description, image)
 // unit / units: chữ đếm số bài
 export default function DocFolders({ unit = 'bài', units = unit }) {
   const sidebar = useDocsSidebar();
@@ -58,9 +59,9 @@ export default function DocFolders({ unit = 'bài', units = unit }) {
   if (folders.length === 0) return null;
 
   return (
-    <ul className={articleStyles.list}>
+    <ul className={styles.grid}>
       {folders.map((item) => (
-        <FolderRow key={item.label} item={item} unit={unit} units={units} />
+        <FolderCard key={item.label} item={item} unit={unit} units={units} />
       ))}
     </ul>
   );

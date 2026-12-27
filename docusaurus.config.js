@@ -158,6 +158,8 @@ const config = {
             '/login',
             '/reset-password',
             '/roadmap',
+            // bản cũ của bài viết vẫn mở và trích dẫn được, chỉ không đưa vào sitemap vì trùng nội dung
+            '/articles/*/v/**',
           ],
         },
         theme: {
@@ -215,6 +217,8 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      // ảnh hiện khi share link lên Facebook, Zalo
+      image: 'img/og-mathalgo.png',
       colorMode: {
         defaultMode: 'dark',
         respectPrefersColorScheme: false,
@@ -306,6 +310,7 @@ const config = {
             title: 'Liên hệ',
             items: [
               {label: 'Facebook', href: 'https://www.facebook.com/mathalgo.tth'},
+              {label: 'Chính sách bảo mật', to: '/privacy'},
             ],
           },
         ],

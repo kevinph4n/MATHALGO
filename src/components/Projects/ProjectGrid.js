@@ -61,7 +61,7 @@ function ProjectImage({ src, title, level, tagType, tagLabel }) {
         <img className={styles.image} src={resolved} alt={title} loading="lazy" onError={() => setFailed(true)} />
       ) : (
         <div className={styles.placeholder} aria-hidden="true">
-          <span>Ảnh dự án</span>
+          <span>{String(title || '').split(/\s+[-–:]\s+/)[0]}</span>
         </div>
       )}
     </div>

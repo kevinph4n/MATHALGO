@@ -6,8 +6,6 @@ import { BUMP_LABELS, compareVersions } from '../../lib/articleWorkflow';
 import AuthorName from './AuthorName';
 import styles from './styles.module.css';
 
-const SITE = 'https://www.mathalgo.com';
-
 // "Bạn đang xem v1.0.0, đã có v1.1.0" (vàng) / có bản MAJOR sau đó: sửa lỗi nội dung (đỏ)
 export function VersionBanner({ articleId, viewing, latest, versions }) {
   if (!viewing || !latest || viewing === latest) return null;
@@ -32,8 +30,6 @@ export function VersionBanner({ articleId, viewing, latest, versions }) {
 // links = false: bài đã rút (chỉ còn danh sách, kg mở được nội dung)
 export default function VersionHistory({ articleId, versions, viewing, latest, links = true }) {
   if (!versions || versions.length === 0) return null;
-  // link trích dẫn: luôn trỏ đúng 1 bản (bất biến)
-  const citeUrl = viewing ? `${SITE}${articlePath(articleId, viewing)}` : '';
 
   return (
     <section className={styles.versions} aria-label="Lịch sử phiên bản">
@@ -69,11 +65,6 @@ export default function VersionHistory({ articleId, versions, viewing, latest, l
           );
         })}
       </ol>
-      {links && citeUrl && (
-        <p className={styles.versionNote}>
-          Trích dẫn bản này: <code>{citeUrl}</code>
-        </p>
-      )}
       <p className={styles.versionNote}>
         Mỗi bản đã đăng được khoá cứng: không ai sửa hay xoá được, kể cả tác giả và ban quản trị. Mã cuối dòng là
         SHA-256 của tiêu đề, tóm tắt và nội dung bản đó.

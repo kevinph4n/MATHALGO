@@ -5,7 +5,7 @@ import {useAllDocsData} from '@docusaurus/plugin-content-docs/client';
 import Layout from '@theme/Layout';
 import TypewriterHeading from '../components/Home/TypewriterHeading';
 import FlipWordmark from '../components/Home/FlipWordmark';
-import BinaryMoth from '../components/Home/BinaryMoth';
+import MathVortex from '../components/Home/MathVortex';
 import {supabase} from '../supabaseClient';
 import LatestArticles from '../components/Home/LatestArticles';
 import AboutMathAlgo from '../components/Home/AboutMathAlgo';
@@ -14,47 +14,36 @@ import styles from './index.module.css';
 const DOCS_PLUGIN_ID = 'professional';
 const DOCS_BASE = '/professional-documents';
 
-// khóa học trong Góc Học Tập (folder = thư mục trong professional-documents), chỉ để đếm số khóa học ở hero
-// khóa có 0 bài (đang ẩn trong config exclude) kg được tính
-const COURSE_FOLDERS = ['python-tutorials', 'cpp-programming', 'developer-toolkit', 'postgresql', 'data-analysis'];
-
 // các phần khác của web
 const EXPLORE = [
   {
     title: 'Góc Học Tập',
-    description: 'Tài liệu Python, C/C++, dữ liệu do thành viên tự soạn, kèm bài tập và lời giải.',
+    description: 'Khóa học và tài liệu về Toán, lập trình và khoa học máy tính, từ nền tảng đến nâng cao.',
     link: `${DOCS_BASE}/`,
   },
   {
     title: 'Cuộc thi',
-    description: 'Hackathon, lập trình thi đấu và sự kiện để cùng lập team.',
+    description: 'Thông tin các cuộc thi học thuật, công nghệ, tài chính và khởi nghiệp dành cho sinh viên.',
     link: '/competitions',
   },
   {
     title: 'Dự án',
-    description: 'Dự án thật của thành viên MathAlgo, có link GitHub để tham khảo.',
+    description: 'Sản phẩm và nghiên cứu do thành viên thực hiện, từ ý tưởng đến triển khai.',
     link: '/projects',
   },
   {
     title: 'People',
-    description: 'Những người đứng sau MathAlgo: thành viên, cố vấn và người đóng góp.',
+    description: 'Đội ngũ điều hành, cố vấn và cộng tác viên của MathAlgo.',
     link: '/people',
   },
 ];
 
-// lessons per course folder, from docs global data
-function useLessonCounts() {
+// tổng số bài học trong Góc Học Tập, tự đếm lúc build. Bài nháp và khóa đang ẩn không được tính
+function useLessonCount() {
   const allDocs = useAllDocsData();
   return useMemo(() => {
     const docs = allDocs?.[DOCS_PLUGIN_ID]?.versions?.[0]?.docs || [];
-    const counts = {};
-    for (const doc of docs) {
-      const slash = doc.id.indexOf('/');
-      if (slash === -1) continue; // landing page
-      const folder = doc.id.slice(0, slash);
-      counts[folder] = (counts[folder] || 0) + 1;
-    }
-    return counts;
+    return docs.filter((doc) => doc.id.includes('/')).length;
   }, [allDocs]);
 }
 
@@ -78,7 +67,7 @@ function useArticleCount() {
   return count;
 }
 
-function HomepageHeader({courseCount, articleCount}) {
+function HomepageHeader({lessonCount, articleCount}) {
   const {siteConfig} = useDocusaurusContext();
   return (
     <header className={styles.heroBanner}>
@@ -108,13 +97,13 @@ function HomepageHeader({courseCount, articleCount}) {
           <ul className={styles.stats}>
             {/* "–" khi chưa đếm xong: giữ chỗ, dòng kg bị nhảy */}
             <li><strong>{articleCount ?? '–'}</strong> bài viết</li>
-            {courseCount > 0 && <li><strong>{courseCount}</strong> khóa học</li>}
+            {lessonCount > 0 && <li><strong>{lessonCount}</strong> bài học</li>}
             <li><strong>100%</strong> miễn phí</li>
           </ul>
         </div>
-        {/* binary moth bên phải (chỉ màn hình rộng). Danh sách bài viết đã chuyển xuống mục "Bài viết mới" */}
+        {/* lốc xoáy ký hiệu toán, màn hình rộng nằm bên phải, màn hình nhỏ chìm sau chữ */}
         <div className={styles.newsWrap}>
-          <BinaryMoth />
+          <MathVortex />
         </div>
       </div>
     </header>
@@ -169,16 +158,15 @@ function JoinSection() {
 // home page: hero -> tụi mình là ai + mục tiêu -> bài viết mới -> cùng làm MathAlgo -> khám phá thêm
 // (giới thiệu đứng trước vì người vào trang chủ đa số là người mới; khi có nhiều bài hay thì có thể đảo lại)
 export default function Home() {
-  const counts = useLessonCounts();
-  const courseCount = COURSE_FOLDERS.filter((folder) => counts[folder] > 0).length;
+  const lessonCount = useLessonCount();
   const articleCount = useArticleCount();
 
   return (
     <Layout
-      title="Trang chủ"
-      description="MathAlgo: cộng đồng Toán - Tin của sinh viên HCMUS. Bài viết học thuật, tài liệu Python, C/C++, cuộc thi và dự án, miễn phí.">
+      title="Cộng đồng Toán, thuật toán và lập trình"
+      description="Bài viết học thuật có bình duyệt, khóa học lập trình C/C++ và Python, cuộc thi và dự án dành cho người học Toán và Khoa học Máy tính. Miễn phí.">
       <main className={styles.main}>
-        <HomepageHeader courseCount={courseCount} articleCount={articleCount} />
+        <HomepageHeader lessonCount={lessonCount} articleCount={articleCount} />
         <AboutMathAlgo />
         <LatestArticles />
         <JoinSection />

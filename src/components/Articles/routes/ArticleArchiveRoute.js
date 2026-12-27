@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import { articlePath, formatPostedAt } from '../../../lib/articleFormat';
+import PageHero from '../../PageHero';
 import styles from '../styles.module.css';
 
 // /articles/archive: mọi bài đã đăng, nhóm theo tháng đăng lần đầu, toàn link HTML thường
@@ -28,9 +29,7 @@ export default function ArticleArchiveRoute({ list }) {
         <Link className={styles.back} to="/articles">
           ← Tất cả bài viết
         </Link>
-        <header className={styles.pageHeader}>
-          <h1 className={styles.pageTitle}>Lưu trữ bài viết</h1>
-        </header>
+        <PageHero title="Lưu trữ bài viết" />
         {groups.length === 0 && <div className={styles.notice}>Chưa có bài viết nào.</div>}
         {groups.map((group) => (
           <section key={group.key} className={styles.archiveMonth} aria-label={group.label}>

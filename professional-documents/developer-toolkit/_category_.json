@@ -4,10 +4,10 @@
   "link": {
     "type": "generated-index",
     "slug": "/developer-toolkit",
-    "description": "Những thứ dev nào cũng cần ngoài việc viết code: cài đặt công cụ (Windows / macOS), DevOps, Git, deploy,..."
+    "description": "Những thứ dev nào cũng cần ngoài việc viết code, bắt đầu từ cài đặt công cụ trên Windows và macOS."
   },
   "customProps": {
-    "description": "Setup Windows / macOS, DevOps, Git, CI/CD,... những thứ dev nào cũng cần ngoài code.",
+    "description": "Cài đặt C/C++, Python, Jupyter Notebook và Docker trên Windows, macOS.",
     "image": "img/documents/hanhtrangdev.jpg"
   }
 }

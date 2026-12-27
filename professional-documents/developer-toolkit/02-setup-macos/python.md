@@ -1,7 +1,7 @@
 ---
 title: Python Installation
 sidebar_position: 2
-description: python3 + pip3 on macos, certificates, vs code extension, venv and common errors.
+description: "Cài Python 3 và pip trên macOS, chứng chỉ, extension VS Code, venv và các lỗi hay gặp."
 ---
 
 ### **I. Why Python?**

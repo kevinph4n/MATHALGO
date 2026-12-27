@@ -5,6 +5,8 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import DocCardList from '@theme/DocCardList';
 import DocBreadcrumbs from '@theme/DocBreadcrumbs';
 import DocIntro from '@site/src/components/Documents/DocIntro';
+import PageHero from '@site/src/components/PageHero';
+import docStyles from '@site/src/components/Documents/styles.module.css';
 import articleStyles from '@site/src/components/Articles/styles.module.css';
 
 // trang 1 thư mục trong Góc Học Tập (vd /professional-documents/python-tutorials)
@@ -23,12 +25,11 @@ export default function DocCategoryGeneratedIndexPage({ categoryGeneratedIndex }
         keywords={categoryGeneratedIndex.keywords}
         image={image}
       />
-      <div className={articleStyles.page}>
+      <div className={docStyles.categoryPage}>
         <DocBreadcrumbs />
-        <header className={articleStyles.pageHeader}>
-          <h1 className={articleStyles.pageTitle}>{categoryGeneratedIndex.title}</h1>
+        <PageHero title={categoryGeneratedIndex.title}>
           <DocIntro value={intro} className={articleStyles.pageIntro} />
-        </header>
+        </PageHero>
         <DocCardList items={category.items} />
       </div>
     </>

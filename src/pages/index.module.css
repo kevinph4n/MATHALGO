@@ -12,19 +12,22 @@
   border-bottom: 1px solid var(--ma-line);
   background-color: var(--ifm-background-color);
   color: var(--ifm-font-color-base);
-  /* the binary moth is wider than its column: never cause a sideways scroll */
+  /* khung lốc xoáy rộng hơn cột của nó, cắt phần thừa để trang không cuộn ngang */
   overflow-x: clip;
 }
 
-/* binary moth bên phải hero (chỉ màn hình rộng; dưới 1100px moth ẩn nên bỏ luôn cột này) */
+/* chỗ của lốc xoáy, dưới 1100px thì phủ kín hero phía sau chữ */
 .newsWrap {
-  position: relative;
-  display: none;
-  width: 100%;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
 }
 
 @media (min-width: 1100px) {
   .newsWrap {
+    position: relative;
+    inset: auto;
+    width: 100%;
     display: flex;
     justify-content: center;
     min-height: 340px;
@@ -45,7 +48,7 @@
 
 .heroMain {
   position: relative;
-  z-index: 2; /* text stays above the moth wings */
+  z-index: 2; /* chữ luôn nằm trên lốc xoáy */
   width: 100%;
   max-width: 720px;
   text-align: center;

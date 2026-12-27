@@ -252,3 +252,10 @@
   outline: 2px solid var(--ifm-color-primary);
   outline-offset: 1px;
 }
+
+.legal {
+  margin: 0.75rem 0 0;
+  font-size: 0.82rem;
+  text-align: center;
+  color: var(--ifm-font-color-secondary);
+}

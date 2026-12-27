@@ -1,41 +1,17 @@
 /* people directory (/people) */
 .directory {
-  --people-text: #1f2328;
-  --people-muted: #6b7280;
-  --people-rule: #1f2328;
-  --people-ring: #e5e7eb;
+  --people-text: var(--ifm-font-color-base);
+  --people-muted: var(--ifm-font-color-secondary);
+  --people-ring: var(--ma-line);
 
-  max-width: 960px;
+  max-width: 1272px;
   margin: 2.5rem auto 4rem;
   padding: 0 1rem;
   color: var(--people-text);
 }
 
-[data-theme='dark'] .directory {
-  --people-text: #e6e8eb;
-  --people-muted: #a7adb8;
-  --people-rule: #e6e8eb;
-  --people-ring: #3a3d42;
-}
-
-.directoryHeader {
-  margin-bottom: 2.5rem;
-  padding: 0 1.25rem;
-}
-
-.directoryTitle {
-  margin: 0 0 0.35rem;
-  font-size: 2rem;
-}
-
-.directoryIntro {
-  margin: 0;
-  color: var(--people-muted);
-}
-
 /* group: title with a rule under it, then the grid */
 .group {
-  padding: 0 1.25rem;
   scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
 }
 
@@ -45,8 +21,6 @@
 
 .groupTitle {
   margin: 0;
-  padding-bottom: 0.3rem;
-  border-bottom: 2px solid var(--people-rule);
   font-size: 1.35rem;
   font-weight: 700;
 }
@@ -57,40 +31,38 @@
   color: var(--people-muted);
 }
 
-/* grid: 3 per row, last row centered */
 .grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin: 1.75rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
   padding: 0;
   list-style: none;
 }
 
 .tileItem {
-  box-sizing: border-box;
-  width: 33.333%;
-  margin-bottom: 1.75rem;
-  padding: 0 0.75rem;
+  min-width: 0;
 }
 
 .tile {
   display: flex;
   flex-direction: column;
   align-items: center;
+  height: 100%;
+  padding: 1.5rem 1rem;
+  border: 1px solid var(--ma-line);
+  border-radius: 6px;
+  background: var(--ifm-background-surface-color);
+  transition: border-color 0.15s ease;
   text-align: center;
   color: inherit;
   text-decoration: none;
 }
 
 .tile:hover {
+  border-color: var(--ifm-color-primary);
   color: inherit;
   text-decoration: none;
-}
-
-.tile:hover .photo {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
 }
 
 .tileName {
@@ -184,25 +156,20 @@
 @media (max-width: 700px) {
   .directory {
     margin-top: 1.5rem;
-    padding: 0;
   }
 
-  .group {
-    padding: 0 1rem;
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
   }
 
-  .directoryHeader {
-    padding: 0 1rem;
-  }
-
-  .tileItem {
-    width: 50%;
-    padding: 0 0.5rem;
+  .tile {
+    padding: 1.1rem 0.6rem;
   }
 
   .photoTile {
-    width: 120px;
-    height: 120px;
+    width: 104px;
+    height: 104px;
   }
 
   .photoTile.photoFallback {

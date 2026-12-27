@@ -7,6 +7,7 @@ import ArticleBody from '../Articles/ArticleBody';
 import MathText from '../Articles/MathText';
 import AuthorName from '../Articles/AuthorName';
 import CategoryBadge from './CategoryBadge';
+import OrganizerLogo from './OrganizerLogo';
 import articleStyles from '../Articles/styles.module.css';
 import styles from './styles.module.css';
 
@@ -42,8 +43,12 @@ export default function CompetitionView({ competition, before = null }) {
     <div className={articleStyles.reader}>
     <article className={articleStyles.readerMain}>
       {before}
-      <div className={articleStyles.articleTopic}>
-        <CategoryBadge category={competition.category} />
+      <div className={styles.viewHead}>
+        <OrganizerLogo competition={competition} />
+        <div>
+          <CategoryBadge category={competition.category} />
+          {competition.organizer && <p className={styles.organizer}>{competition.organizer}</p>}
+        </div>
       </div>
       <h1 className={articleStyles.articleTitle}>{competition.title}</h1>
 

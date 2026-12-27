@@ -355,36 +355,57 @@
   }
 }
 
-/* con moth viết bằng code C++ (src/components/Home/BinaryMoth.js, chương trình ở mothPrograms.js): cột phải hero */
-.moth {
+/* lốc xoáy ký hiệu toán (MathVortex.js), màn hình nhỏ thì phủ kín hero và rất mờ để không át chữ */
+.vortex {
+  --vortex-a: #6d5bd0;
+  --vortex-b: #d0764f;
+  --vortex-c: #3f9a78;
+
   position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 0;
-  /* to hơn cột (400px), lệch sang trái vào khoảng trống giữa 2 cột để kg tràn ra mép phải màn hình */
-  width: clamp(520px, 46vw, 720px);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+[data-theme='dark'] .vortex {
+  --vortex-a: #c9b8ff;
+  --vortex-b: #f3c3a3;
+  --vortex-c: #a9dcc6;
+}
+
+@media (min-width: 1100px) {
+  .vortex {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    width: clamp(520px, 44vw, 660px);
+    height: 420px;
+    opacity: 0.6;
+    transform: translate(-58%, -50%);
+  }
+}
+
+/* con moth viết bằng code C++ (BinaryMoth.js, chương trình ở mothPrograms.js), giờ nằm ở trang 404 */
+.moth {
+  display: block;
+  width: 100%;
+  max-width: 640px;
   aspect-ratio: 200 / 110;
-  transform: translate(-64%, -50%);
   pointer-events: none;
   /* màu chữ code: thường / từ khoá / số / chú thích / đầu bút (đang gõ) */
   --moth-color: #1d1b24;
-  --moth-kw: #6d5bd0; /* oải hương */
-  --moth-num: #d0764f; /* đào đất, như ALGO */
+  --moth-kw: #6d5bd0;
+  --moth-num: #d0764f;
   --moth-com: #8a8496;
   --moth-fresh: #000000;
 }
 
 [data-theme='dark'] .moth {
-  --moth-color: #a9dcc6; /* mint */
+  --moth-color: #a9dcc6;
   --moth-kw: #c9b8ff;
   --moth-num: #f3c3a3;
   --moth-com: #77748a;
   --moth-fresh: #ffffff;
-}
-
-/* only on wide screens: on phones the box is full width and the moth would sit under the text */
-@media (max-width: 1099px) {
-  .moth {
-    display: none;
-  }
 }

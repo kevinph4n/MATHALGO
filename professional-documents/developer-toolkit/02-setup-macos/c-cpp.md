@@ -1,7 +1,7 @@
 ---
 title: C/C++ Installation
 sidebar_position: 1
-description: vs code + apple clang (command line tools) on macos, optional gcc via homebrew, first program.
+description: "Cài VS Code và Apple Clang trên macOS, thêm gcc qua Homebrew nếu cần, chạy chương trình đầu tiên."
 ---
 
 ### **I. What do we need?**

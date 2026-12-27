@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import { useHistory, useLocation } from '@docusaurus/router';
@@ -7,12 +7,14 @@ import useMyProfile from '../../components/Profile/useMyProfile';
 import ArticleEditor from '../../components/ArticleWorkflow/ArticleEditor';
 import MyArticles from '../../components/ArticleWorkflow/MyArticles';
 import useReviewer from '../../components/ArticleWorkflow/useReviewer';
+import { ArticleOutline, WriterPromises } from '../../components/ArticleWorkflow/WriterGuide';
+import PageHero from '../../components/PageHero';
 import styles from '../../components/ArticleWorkflow/styles.module.css';
 
 // ===== chữ trên trang: sửa ở đây =====
 const PAGE_TITLE = 'Đăng bài viết';
 const STEPS = [
-  'Viết bài và bấm Lưu nháp bất cứ lúc nào.',
+  'Viết bài, bản nháp tự lưu mỗi 2 phút.',
   'Xong thì bấm Gửi duyệt. Admin / Reviewer sẽ đọc bài của bạn.',
   'Bài được duyệt sẽ hiện trên mục Bài viết và tính vào đóng góp của bạn. Nếu cần sửa, bài được trả về kèm góp ý.',
 ];
@@ -26,13 +28,17 @@ export default function WriteArticle() {
   const { ready, session, isReviewer } = useReviewer();
   const { profile, loading: profileLoading } = useMyProfile(session?.user?.id);
 
-  const params = new URLSearchParams(location.search);
-  const editId = parseArticleId(location.search);
+  // HTML lúc build không biết ?new=1 hay ?id=, nên lần vẽ đầu coi như chưa có để khớp với HTML đó
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const search = mounted ? location.search : '';
+  const params = new URLSearchParams(search);
+  const editId = parseArticleId(search);
   const isNew = params.get('new') === '1';
   const flash = location.state && typeof location.state.flash === 'string' ? location.state.flash : '';
 
   let body;
-  if (!ready || (session && profileLoading)) {
+  if (!mounted || !ready || (session && profileLoading)) {
     body = <div className={styles.notice}>Đang tải…</div>;
   } else if (!session) {
     body = (
@@ -56,6 +62,7 @@ export default function WriteArticle() {
     body = (
       <ArticleEditor
         id={editId}
+        userId={session.user.id}
         isReviewer={isReviewer}
         authorName={profile.full_name || profile.username}
         onSaved={(newId) => history.replace(`/articles/write?id=${newId}`)}
@@ -78,8 +85,7 @@ export default function WriteArticle() {
         <Link className={styles.back} to="/articles">
           ← Tất cả bài viết
         </Link>
-        <header className={styles.header}>
-          <h1 className={styles.title}>{editId ? 'Sửa bài viết' : isNew ? 'Viết bài mới' : PAGE_TITLE}</h1>
+        <PageHero title={editId ? 'Sửa bài viết' : isNew ? 'Viết bài mới' : PAGE_TITLE}>
           {!editId && !isNew && (
             <ol className={styles.steps}>
               {STEPS.map((step) => (
@@ -87,7 +93,9 @@ export default function WriteArticle() {
               ))}
             </ol>
           )}
-        </header>
+        </PageHero>
+        {!editId && !isNew && <WriterPromises />}
+        <ArticleOutline />
         {body}
       </main>
     </Layout>

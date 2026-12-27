@@ -15,6 +15,7 @@ import StatusBadge from '../ArticleWorkflow/StatusBadge';
 import AdminDeleteArticle from '../ArticleWorkflow/AdminDeleteArticle';
 import StarButton from './StarButton';
 import { ArticleEngageBar, CommentDrawer, useArticleEngagement } from './ArticleEngagement';
+import CiteBox from './CiteBox';
 import VersionHistory, { VersionBanner } from './VersionHistory';
 import styles from './styles.module.css';
 
@@ -271,6 +272,7 @@ export default function ArticleReaderPage({ id, version = '', initial = null }) 
                       onOpenComments={() => setCommentsOpen(true)}
                     />
                   )}
+                  {isPublic && <CiteBox article={article} info={info} version={viewing} />}
                   <VersionHistory articleId={article.id} versions={versions} viewing={viewing} latest={latest} />
                   {/* chỉ admin / reviewer thấy: xoá (bài chưa đăng) / rút bài (bài đã đăng) */}
                   <AdminDeleteArticle id={article.id} title={article.title} status={article.status} />

@@ -54,49 +54,38 @@ export function RowAbstract({ text }) {
   );
 }
 
-// forum-style list, row -> /articles/<id>
-export default function ArticleList({ articles }) {
+// lưới thẻ bài viết, dùng ở trang Bài viết và trang bài đã thả sao
+// link ở tiêu đề phủ lên cả thẻ, tên tác giả nằm trên lớp phủ đó nên vẫn bấm riêng được
+// feature thì bài đầu tiên chiếm 2 cột
+export default function ArticleList({ articles, feature = false }) {
   return (
-    <ul className={styles.list}>
-      {articles.map((article) => {
+    <ul className={styles.cardGrid}>
+      {articles.map((article, index) => {
         const posted = formatPostedAt(article.created_at);
         const pinned = Boolean(article.is_pinned);
+        const abstract = String(article.abstract ?? '').trim();
         return (
-          <li key={article.id} className={clsx(styles.item, pinned && styles.itemPinned)}>
-            <Link className={clsx(styles.row, !SHOW_VIEW_COUNT && styles.rowNoViews)} to={articlePath(article.id)}>
-              <Avatar src={article.author_avatar} name={article.author_name} size={42} className={styles.avatar} />
-
-              <div className={styles.rowMain}>
-                <div className={styles.rowTitleLine}>
-                  <TopicBadge topic={article.topic} />
-                  <span className={clsx(styles.rowTitle, pinned && styles.rowTitlePinned)}>
-                    {article.title}
-                  </span>
-                </div>
-                <div className={styles.rowAuthor}>
-                  Đăng bởi{' '}
-                  <AuthorName name={article.author_name} username={article.author_username} inLink />
-                </div>
-              </div>
-
-              <span className={styles.pinCell}>{pinned && <PinIcon />}</span>
-
-              {SHOW_VIEW_COUNT && (
-                <div className={styles.rowViews}>
-                  <span className={styles.statLabel}>Lượt xem:</span>
-                  <span className={styles.statValue}>{formatCount(article.view_count)}</span>
-                </div>
-              )}
-
-              <time className={styles.rowMeta} dateTime={posted.iso}>
-                <span className={styles.metaTime}>
-                  {posted.time}
-                  <span className={styles.metaZone}>GMT+7</span>
-                </span>
-                <span className={styles.metaDate}>{posted.date}</span>
+          <li key={article.id} className={clsx(styles.postCard, feature && index === 0 && styles.postCardFeature)}>
+            <div className={styles.postTop}>
+              <TopicBadge topic={article.topic} />
+              {pinned && <PinIcon />}
+              <time className={styles.postDate} dateTime={posted.iso}>
+                {posted.date}
               </time>
-            </Link>
-            {String(article.abstract ?? '').trim() && <RowAbstract text={article.abstract.trim()} />}
+            </div>
+            <h2 className={styles.postTitle}>
+              <Link to={articlePath(article.id)}>{article.title}</Link>
+            </h2>
+            {abstract && (
+              <div className={styles.postAbstract}>
+                <MathText text={abstract} sidenotes={false} xrefs={false} />
+              </div>
+            )}
+            <div className={styles.postAuthor}>
+              <Avatar src={article.author_avatar} name={article.author_name} size={28} />
+              <AuthorName name={article.author_name} username={article.author_username} />
+              {SHOW_VIEW_COUNT && <span className={styles.postDate}>{formatCount(article.view_count)} lượt xem</span>}
+            </div>
           </li>
         );
       })}

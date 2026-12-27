@@ -3,30 +3,46 @@ import { formatPostedAt, topicKey } from './articleFormat';
 // competitions helpers
 
 // categories, filter order (same values as the db check constraint)
-export const CATEGORY_ORDER = ['Hackathon', 'Competitive Programming', 'Others'];
+export const CATEGORY_ORDER = [
+  'Hackathon',
+  'Business Case',
+  'Quant',
+  'Mathematics Contest',
+  'Programming Contest',
+  'Startup / Startup Ideation',
+];
 
 const CATEGORY_VARIANTS = {
   hackathon: 'hackathon',
-  'competitive programming': 'cp',
-  others: 'others',
+  'business case': 'business',
+  quant: 'quant',
+  'mathematics contest': 'math',
+  'programming contest': 'programming',
+  'startup / startup ideation': 'startup',
 };
 
-// category style: hackathon | cp | others
+// nhãn cũ trong database, chạy competition_categories_logos.sql xong thì không còn gặp nữa
+const LEGACY = {
+  'competitive programming': 'Programming Contest',
+  others: 'Startup / Startup Ideation',
+};
+
+export const categoryLabel = (category) => LEGACY[topicKey(category)] || String(category ?? '').trim();
+
 export function categoryVariant(category) {
-  return CATEGORY_VARIANTS[topicKey(category)] || 'others';
+  return CATEGORY_VARIANTS[topicKey(categoryLabel(category))] || 'default';
 }
 
-// categories present in the list, CATEGORY_ORDER first
-export function collectCategories(competitions) {
-  const present = new Set((competitions || []).map((c) => topicKey(c.category)));
-  return CATEGORY_ORDER.filter((label) => present.has(topicKey(label)));
+// số cuộc thi theo từng loại, loại chưa có cuộc nào thì là 0
+export function countByCategory(competitions) {
+  return Object.fromEntries(CATEGORY_ORDER.map((label) => [label, filterByCategory(competitions, label).length]));
 }
 
 // filter by category ('' = all)
 export function filterByCategory(competitions, category) {
   const key = topicKey(category);
   if (!key) return competitions || [];
-  return (competitions || []).filter((c) => topicKey(c.category) === key);
+  return (competitions || []).filter((c) => topicKey(categoryLabel(c.category)) === key);
 }
 
 // deadline status: open | closed | tba
@@ -49,6 +65,12 @@ export function sortCompetitions(competitions, now = Date.now()) {
     if (sa === 'closed') return time(b.deadline) - time(a.deadline);
     return time(b.created_at) - time(a.created_at);
   });
+}
+
+// 'Còn 5 ngày', chỉ dùng khi còn hạn
+export function daysLeft(deadline, now = Date.now()) {
+  const days = Math.ceil((new Date(deadline).getTime() - now) / 86400000);
+  return days <= 1 ? 'Hạn chót hôm nay' : `Còn ${days} ngày`;
 }
 
 // deadline -> { time, date, longDate, iso } in GMT+7
