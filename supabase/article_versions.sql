@@ -242,7 +242,7 @@ begin
   if char_length(coalesce(v_abstract, '')) > 2000 then
     raise exception 'bad_abstract' using errcode = '22023';
   end if;
-  if v_topic not in ('AI/ML', 'Algorithms', 'Mathematics', 'Programming')
+  if v_topic not in ('AI/ML', 'Algorithms', 'Mathematics', 'Programming', 'Mathematical Finance')
      and not (v_topic = 'Thông báo' and public.is_reviewer()) then
     raise exception 'bad_topic' using errcode = '22023';
   end if;

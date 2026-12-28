@@ -77,6 +77,10 @@
   background: var(--ma-mint);
 }
 
+.topic_finance {
+  background: #f3c4d4;
+}
+
 .topic_programming {
   background: var(--ma-butter);
 }

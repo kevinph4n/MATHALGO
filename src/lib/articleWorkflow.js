@@ -8,7 +8,7 @@ export const ABSTRACT_MAX = 2000;
 export const COLLABORATORS_MAX = 5;
 
 // chủ đề người viết được chọn, 'Thông báo' chỉ admin / reviewer
-export const AUTHOR_TOPICS = ['Mathematics', 'Algorithms', 'AI/ML', 'Programming'];
+export const AUTHOR_TOPICS = ['Mathematics', 'Mathematical Finance', 'Algorithms', 'AI/ML', 'Programming'];
 export const REVIEWER_TOPICS = ['Thông báo', ...AUTHOR_TOPICS];
 
 // khai báo AI (giống supabase/article_declaration.sql)

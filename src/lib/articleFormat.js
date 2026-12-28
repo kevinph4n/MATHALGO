@@ -53,7 +53,7 @@ export function formatCount(value) {
 // topics
 
 // colored topics, filter order (đổi danh sách thì sửa cả supabase/article_abstract_topics.sql)
-export const TOPIC_ORDER = ['Thông báo', 'AI/ML', 'Algorithms', 'Mathematics', 'Programming'];
+export const TOPIC_ORDER = ['Thông báo', 'AI/ML', 'Algorithms', 'Mathematics', 'Mathematical Finance', 'Programming'];
 
 // database topic -> style (chủ đề cũ trước 21/11/2026 vẫn hiện, màu xám)
 const TOPIC_VARIANTS = {
@@ -62,6 +62,7 @@ const TOPIC_VARIANTS = {
   'ai/ml': 'ai',
   algorithms: 'algorithms',
   mathematics: 'mathematics',
+  'mathematical finance': 'finance',
   programming: 'programming',
   knowledge: 'knowledge',
   'kiến thức': 'knowledge',
@@ -76,6 +77,7 @@ const TOPIC_LABELS = {
   ai: 'AI/ML',
   algorithms: 'Algorithms',
   mathematics: 'Mathematics',
+  finance: 'Mathematical Finance', 
   programming: 'Programming',
   knowledge: 'Kiến thức',
   guide: 'Hướng dẫn',
