@@ -3,140 +3,27 @@ id: functions
 slug: /python-tutorials/functions
 title: "(Lập Trình Python) Hàm (Function)"
 sidebar_label: "(Lập Trình Python) Hàm (Function)"
-sidebar_position: 9
-description: "Hàm có sẵn: len(), sum(), sorted() và .sort(); Tự viết hàm; Nhiều tham số và *args; Phạm vi biến (scope)"
+sidebar_position: 11
+description: "Tự viết hàm; print khác return; Tham số mặc định và *args; Phạm vi biến (scope)"
+draft: true
 ---
 ---
-## **I. Hàm**
+:::note nháp
+Khung bài. Viết xong chỗ nào thì xóa ô "cần viết" ở chỗ đó. Xong cả bài thì xóa ô này và dòng `draft: true`.
+:::
+
+## **I. Vấn đề**
+
+:::note cần viết
+- Đoạn code tính điểm bị copy ra 3 chỗ, sửa công thức thì quên 1 chỗ
+:::
+
+---
+
+## **II. Hàm là gì**
 
 - Hàm (function) đơn giản là một đoạn code đóng gói lại để **xài lại nhiều lần** (tự viết hoặc dùng hàm người khác viết)
-- Python có sẵn rất nhiều hàm (built-in function) như `print()`, `len()`, `sum()`,...
 - Luồng chạy: **đưa input vào** (tham số) -> hàm xử lý -> **trả kết quả ra** bằng `return`
-- Kết quả `return` của hàm này có thể làm input cho hàm khác, như `f2(f1(1))` bên dưới
-
-```python
-# ví dụ: f1 -> f2 -> f2 -> f1
-def f1(input):
-    """ cộng 1 vào input """
-    output = input + 1
-    return output
-# khi gọi hàm f1, ta đưa 1 giá trị input vào
-# giá trị đó chạy qua các dòng code bên trong hàm
-# hàm trả về 'output', là một giá trị có thể dùng tiếp
-
-def f2(input):
-    """ cộng 2 vào input """
-    output = input + 2
-    return output
-# gọi tiếp hàm f2 thì giá trị lại chạy qua một đoạn code khác
-# rồi trả về một giá trị mới
-# cứ vậy, giá trị được chuyền qua từng hàm bạn gọi
-
-# -> mấy hàm này lưu lại xài nhiều lần được, hoặc xài hàm người khác viết
-
-print(f1(1))
-print(f2(f1(1)))
-```
-
-```text title="Output"
-2
-4
-```
-
-- `f1(1)` = 2, rồi `f2(2)` = 4: Python chạy hàm **bên trong trước**, lấy kết quả đưa cho hàm bên ngoài
-
----
-
-## **II. Hàm có sẵn của Python**
-
-### **1/ `len()`**
-
-- `len()` trả về **số phần tử** của list, tuple, string, dict,...
-
-```python
-print(len(['A', 'B', 1]))
-```
-
-```text title="Output"
-3
-```
-
-- Ví dụ này hơi lừa: `sum([1, 1, 1])` = 3, nên list bên ngoài là `[3]`, chỉ có 1 phần tử
-
-```python
-print(len([sum([1, 1, 1])]))
-```
-
-```text title="Output"
-1
-```
-
-```python
-marks = [8.5, 8.0, 9.0, 5.5, 6.5]
-marks_len = len(marks)
-print(marks_len)
-```
-
-```text title="Output"
-5
-```
-
-### **2/ `sum()`**
-
-- `sum()` cộng hết các số trong list / tuple
-- Trong list có số thực (`float`) thì kết quả cũng là số thực
-
-```python
-marks = [8.5, 8.0, 9.0, 5.5, 6.5]
-sum_marks = sum(marks)
-print(sum_marks)
-```
-
-```text title="Output"
-37.5
-```
-
-### **3/ `sorted()` vs `.sort()`**
-
-- `sorted(list)` là **hàm**: trả về **một list mới** đã sắp xếp, list gốc giữ nguyên
-- `list.sort()` là **method**: sắp xếp **thẳng trên list gốc**, không tạo list mới (và trả về `None`, nên đừng viết `A = A.sort()`)
-- Cả 2 mặc định sắp tăng dần, thêm `reverse=True` để sắp giảm dần
-
-```python
-A = [2, 4, 6, 7]
-A.sort()
-print(A)
-```
-
-```text title="Output"
-[2, 4, 6, 7]
-```
-
-```python
-marks = [8.5, 8.0, 9.0, 5.5, 6.5]
-sorted_marks = sorted(marks)
-print(sorted_marks)
-# ở đây sorted_marks là một list mới
-```
-
-```text title="Output"
-[5.5, 6.5, 8.0, 8.5, 9.0]
-```
-
-```python
-marks = [8.5, 8.0, 9.0, 5.5, 6.5]
-marks.sort()
-print(marks)
-# ở đây list marks bị sửa luôn, không có list mới nào được tạo
-```
-
-```text title="Output"
-[5.5, 6.5, 8.0, 8.5, 9.0]
-```
-
----
-
-## **III. Tự viết hàm**
 
 - Cú pháp: `def ten_ham(tham_so):`, thân hàm thụt lề vào trong
 - `return gia_tri` trả kết quả về cho chỗ gọi hàm, và hàm **dừng ngay** tại dòng `return`
@@ -155,97 +42,75 @@ print(add1(2))
 3
 ```
 
-### **1/ Nhiều tham số**
-
-- Hàm nhận được nhiều tham số, cách nhau bằng dấu phẩy
-- Python không bắt khai báo kiểu, nên `*` chạy được với cả số lẫn string: số `*` string = lặp lại string đó
+### **1/ Kết quả hàm này làm input cho hàm khác**
 
 ```python
-def mult(x, y):
-    z = x * y
-    return z
-# -> z = x * y (nếu x = 2, y = 'kevin' -> z = 'kevinkevin')
+def f1(x):
+    return x + 1
 
-print(mult(2, 3))
-print(mult(2, 'kevin'))
+def f2(x):
+    return x + 2
+
+print(f2(f1(1)))
 ```
 
 ```text title="Output"
-6
-kevinkevin
+4
 ```
 
-- Hàm **không có `return`** thì tự động trả về `None`
-- Ví dụ dưới: hàm in `Kevin Phan` lúc được gọi, rồi `print()` bên ngoài in tiếp giá trị trả về, tức là `None`
+- Python chạy hàm **bên trong trước**, lấy kết quả đưa cho hàm bên ngoài
+
+---
+
+## **III. `print` khác `return`**
 
 ```python
-def kevinph4n():
-    print('Kevin Phan')
+def in_ra(x):
+    print(x * 2)
 
-print(kevinph4n())
+def tra_ve(x):
+    return x * 2
+
+a = in_ra(5)
+b = tra_ve(5)
+print("a =", a)
+print("b =", b)
 ```
 
 ```text title="Output"
-Kevin Phan
-None
+10
+a = None
+b = 10
 ```
 
-### **2/ Hàm làm nhiều việc**
-
-- Một hàm vừa `print` vừa `return` được
 - `print` chỉ hiện chữ lên màn hình, còn `return` mới là giá trị đưa ra ngoài để dùng tiếp
-- `print` với nhiều giá trị thì tự chèn 1 dấu cách giữa chúng, nên `'plus 1 is '` (có sẵn dấu cách cuối) + dấu cách tự chèn thành ra 2 dấu cách trước số 3
+- Hàm không có `return` thì trả về `None`
+
+:::note cần viết
+- Đây là chỗ người mới kẹt nhiều nhất, viết kỹ. Nên có 1 ví dụ đời thường
+- Hàm dừng ngay tại `return`, cho ví dụ có code phía sau không chạy
+:::
+
+---
+
+## **IV. Tham số**
+
+### **1/ Giá trị mặc định và gọi theo tên**
 
 ```python
-def add1(x):
-    y = x + 1
-    print(x, 'plus 1 is ', y)
-    return y
+def lam_tron(x, so_chu_so=2):
+    return round(x, so_chu_so)
 
-print(add1(2))
+print(lam_tron(3.14159))
+print(lam_tron(3.14159, so_chu_so=4))
 ```
 
 ```text title="Output"
-2 plus 1 is  3
-3
+3.14
+3.1416
 ```
 
-### **3/ Vòng lặp trong hàm**
-
-- Trong hàm dùng vòng lặp, if/else,... thoải mái như code bình thường
-
-```python
-def print_function(X):
-    for x in X:
-        print(x + '1')
-
-print_function(['a', 'b', 'c'])
-```
-
-```text title="Output"
-a1
-b1
-c1
-```
-
-```python
-def printMarks(marks):
-    for i, s in enumerate(marks):
-        print('Marks', i, "The mark is ", s)
-
-marks = [8.5, 8.0, 9.0, 5.5, 6.5]
-printMarks(marks)
-```
-
-```text title="Output"
-Marks 0 The mark is  8.5
-Marks 1 The mark is  8.0
-Marks 2 The mark is  9.0
-Marks 3 The mark is  5.5
-Marks 4 The mark is  6.5
-```
-
-### **4/ Gom nhiều tham số (`*args`)**
+### **2/ Gom nhiều tham số bằng `*args`**
 
 - Thêm `*` trước tên tham số (`*marks`) thì hàm nhận **bao nhiêu giá trị cũng được**
 - Bên trong hàm, `marks` là một **tuple** chứa hết các giá trị được truyền vào
@@ -264,7 +129,9 @@ Marks(8.5, 8.0, 5.5)
 5.5
 ```
 
-### **5/ Phạm vi biến (scope)**
+---
+
+## **V. Phạm vi biến (scope)**
 
 - Biến tạo **bên trong** hàm là biến cục bộ (local): chỉ sống trong hàm, ra ngoài là mất
 - Biến tạo **bên ngoài** mọi hàm là biến toàn cục (global): hàm nào cũng **đọc** được
@@ -302,3 +169,193 @@ print(Likes)
 ```
 
 - Hàm đọc được biến global `Likes`; `Z` là `101` nhưng `Likes` vẫn là `100` vì hàm chỉ đọc chứ không gán lại `Likes`
+
+---
+
+## **VI. Truyền list vào hàm**
+
+```python
+def them(ds):
+    ds.append(99)
+
+def tang(n):
+    n = n + 1
+
+a = [1]
+b = 1
+them(a)
+tang(b)
+print(a, b)
+```
+
+```text title="Output"
+[1, 99] 1
+```
+
+:::note cần viết
+- Vì sao `a` đổi mà `b` không đổi? Nhắc lại hình cái nhãn ở bài List
+:::
+
+---
+
+## **VII. Lỗi hay gặp**
+
+### **1/ Quên `return`**
+
+```python
+def cong(a, b):
+    tong = a + b
+
+print(cong(2, 3) * 10)
+```
+
+```text title="Thông báo lỗi"
+Traceback (most recent call last):
+  File "bai.py", line 4, in <module>
+    print(cong(2, 3) * 10)
+          ~~~~~~~~~~~^~~~
+TypeError: unsupported operand type(s) for *: 'NoneType' and 'int'
+```
+
+### **2/ Gán lại biến global trong hàm**
+
+```python
+dem = 0
+
+def tang():
+    dem = dem + 1
+
+tang()
+```
+
+```text title="Thông báo lỗi"
+Traceback (most recent call last):
+  File "bai.py", line 6, in <module>
+    tang()
+    ~~~~^^
+  File "bai.py", line 4, in tang
+    dem = dem + 1
+          ^^^
+UnboundLocalError: cannot access local variable 'dem' where it is not associated with a value
+```
+
+### **3/ Đặt tên trùng hàm có sẵn**
+
+```python
+sum = 0
+print(sum([1, 2]))
+```
+
+```text title="Thông báo lỗi"
+Traceback (most recent call last):
+  File "bai.py", line 2, in <module>
+    print(sum([1, 2]))
+          ~~~^^^^^^^^
+TypeError: 'int' object is not callable
+```
+
+### **4/ Nâng cao: giá trị mặc định là list**
+
+```python
+def them(x, ds=[]):
+    ds.append(x)
+    return ds
+
+print(them(1))
+print(them(2))
+```
+
+```text title="Output"
+[1]
+[1, 2]
+```
+
+:::note cần viết
+- Giải thích và sửa từng lỗi
+- Lỗi 4 sửa bằng `ds=None`
+:::
+
+---
+
+## **VIII. Bài mẫu**
+
+***Đề: viết lại trò đoán số ở bài Vòng Lặp bằng 3 hàm: đọc số đoán, so sánh, chạy cả trò chơi.***
+
+***Ý tưởng và code:***
+
+:::note cần viết
+- Hàm nào nên `return`, hàm nào nên `print`?
+:::
+
+***Test:***
+
+- Chơi y như cũ
+- `so_sanh(50, 42)` trả về `"nhỏ hơn"` chứ không in ra
+
+---
+
+## **Bài tự luyện**
+
+***Bài 1: đoán output của đoạn code sau.***
+
+```python
+def f(x):
+    return x + 1
+    print("xong")
+
+print(f(f(1)))
+```
+
+<details>
+<summary>Xem lời giải</summary>
+
+Chưa viết.
+
+</details>
+
+***Bài 2: hàm dưới đây luôn trả về kết quả của phần tử đầu tiên. Tìm lỗi và sửa.***
+
+```python
+def co_so_am(ds):
+    for x in ds:
+        if x < 0:
+            return True
+        else:
+            return False
+```
+
+<details>
+<summary>Xem lời giải</summary>
+
+Chưa viết.
+
+</details>
+
+***Bài 3: viết hàm `tinh_bmi(can_nang, chieu_cao)` và hàm `xep_loai(bmi)`, gọi hàm này với kết quả của hàm kia.***
+
+<details>
+<summary>Xem lời giải</summary>
+
+Chưa viết.
+
+</details>
+
+***Bài 4: viết hàm `thong_ke(*so)` trả về cùng lúc nhỏ nhất, lớn nhất và trung bình.***
+
+<details>
+<summary>Xem lời giải</summary>
+
+Chưa viết.
+
+</details>
+
+---
+
+## **Tham khảo**
+
+- [Python Docs, Defining Functions](https://docs.python.org/3/tutorial/controlflow.html#defining-functions)
+- [Python Docs, FAQ, giá trị mặc định dùng chung](https://docs.python.org/3/faq/programming.html#why-are-default-values-shared-between-objects)
+- [Python Docs, FAQ, UnboundLocalError](https://docs.python.org/3/faq/programming.html#why-am-i-getting-an-unboundlocalerror-when-the-variable-has-a-value)
+- [Think Python, chương 3, Functions](https://allendowney.github.io/ThinkPython/chap03.html)
+- [Think Python, chương 6, Return Values](https://allendowney.github.io/ThinkPython/chap06.html)
+- [Automate the Boring Stuff, chương 4, Functions](https://automatetheboringstuff.com/3e/chapter4.html)

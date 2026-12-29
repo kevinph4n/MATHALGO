@@ -3,15 +3,28 @@ id: objects-classes
 slug: /python-tutorials/objects-classes
 title: "(Lập Trình Python) Object và Class (OOP Cơ Bản)"
 sidebar_label: "(Lập Trình Python) Object và Class"
-sidebar_position: 14
+sidebar_position: 18
 description: "Object, kiểu (type) và method; Class, __init__ và self; Kế thừa (inheritance)"
+draft: true
 ---
 ---
+:::note nháp
+Khung bài. Viết xong chỗ nào thì xóa ô "cần viết" ở chỗ đó. Xong cả bài thì xóa ô này và dòng `draft: true`.
+:::
+
+## **I. Vấn đề**
+
+:::note cần viết
+- Mỗi sinh viên có tên, tuổi, điểm và vài việc hay làm. Dùng dict thì hàm nằm rải rác
+:::
+
+---
+
+## **II. Object**
+
 - Mọi object trong Python đều có **một kiểu (type), cách lưu dữ liệu bên trong (bản thiết kế), và một bộ thao tác để làm việc với object đó (method)**
 - Một object là một **instance** (thực thể) của một **type** cụ thể
 - Ví dụ: Type 1 có Object 1, Object 2,...
-
-## **I. Object**
 
 ### **1/ Kiểu (type)**
 
@@ -42,9 +55,7 @@ print(type('kevin'))
 
 ---
 
-## **II. Class**
-
-### **1/ Định nghĩa class**
+## **III. Class**
 
 - Class là **bản thiết kế** để tạo object; object tạo ra từ class gọi là instance
 - Class gồm cả **Data attribute** (dữ liệu, ví dụ `brand`, `color`) **và Method** (hành động, ví dụ `drive()`)
@@ -98,6 +109,14 @@ VinFast.drive()
 The red VinFast is driving
 ```
 
+:::note cần viết
+- Chọn 1 ví dụ dùng xuyên suốt cả bài. Bản cũ có tới 4 cái Car, ToanTinTCTA, WorldCup, student
+:::
+
+---
+
+## **IV. Vì sao cần `__init__`**
+
 - **không có `__init__`**: object tạo ra trống trơn, phải tự gán attribute bằng tay cho từng object, dễ quên và dễ sai
 
 ```python
@@ -144,142 +163,199 @@ Hong Phuc
 
 ---
 
-## **III. Thêm ví dụ (OOP trung cấp)**
-
-- In ra một class thì thấy `<class '__main__.TenClass'>`: `__main__` nghĩa là class được định nghĩa ngay trong file đang chạy
+## **V. `self` là ai**
 
 ```python
-# Class
-class WorldCup:
-    pass
+class Car:
+    def __init__(self, brand):
+        self.brand = brand
 
-print(WorldCup)
+    def drive(self):
+        print(self.brand, "is driving")
+
+my_car = Car("VinFast")
+my_car.drive()
+Car.drive(my_car)
 ```
 
 ```text title="Output"
-<class '__main__.WorldCup'>
+VinFast is driving
+VinFast is driving
 ```
 
-- `WorldCup()` tạo ra 1 object; `type(Messi).__name__` lấy tên class của object đó
+:::note cần viết
+- Hai dòng cuối ra y hệt nhau, từ đó giải thích `self`
+:::
 
-```python
-# Object
-class WorldCup:
-    pass
+---
 
-Messi = WorldCup()
-print(type(Messi).__name__)
-```
-
-```text title="Output"
-WorldCup
-```
-
-- Attribute gắn với object qua `self.ten = gia_tri` trong `__init__`, đọc lại bằng `object.ten`
-
-```python
-# biến gắn với object
-class WorldCup_0:
-    def __init__(self, full_name, won_the_wc, has_a_wife):
-        self.full_name = full_name
-        self.won_the_wc = won_the_wc
-        self.has_a_wife = has_a_wife
-
-messi = WorldCup_0("Lionel Messi", "Yes", "1 Wife")
-print(messi.full_name)
-print(messi.won_the_wc)
-print(messi.has_a_wife)
-```
-
-```text title="Output"
-Lionel Messi
-Yes
-1 Wife
-```
-
-- Class không có `__init__` vẫn có method được, như `trash_talk()` dưới đây
-
-```python
-class WorldCup_1:
-    def trash_talk(self):  # method
-        print("I have money!")
-
-messi = WorldCup_1()
-messi.trash_talk()
-```
-
-```text title="Output"
-I have money!
-```
-
-### **1/ Kế thừa (inheritance)**
+## **VI. Kế thừa (inheritance)**
 
 - `class Con(Cha):` nghĩa là class con **kế thừa** class cha: con có sẵn mọi attribute và method của cha, rồi thêm của riêng nó
-- `issubclass(Con, Cha)` kiểm tra quan hệ kế thừa, trả về `True` / `False`
 
 ```python
-# Kế thừa: class con kế thừa từ class cha
-
 class Athlete:
-    pass
-
-class Fighter(Athlete):  # kế thừa
-    pass
-
-print(issubclass(Fighter, Athlete))
-```
-
-```text title="Output"
-True
-```
-
-- `Footballer` không tự viết method `height()` nhưng vẫn gọi được, vì nó kế thừa từ `WorldCup_2`
-
-```python
-# ví dụ dùng kế thừa
-
-class WorldCup_2:
-
-    def height(self, height):
-        # đổi chiều cao thành nhóm chiều cao
-        return "Short"
-
-# class Footballer kế thừa từ WorldCup_2
-class Footballer(WorldCup_2):
-
     def __init__(self, name):
         self.name = name
 
-    def print_name(self):
-        print(self.name)
+    def run(self):
+        print(self.name, "is running")
 
-footballer = Footballer("Messi")
-print(footballer.height(160))
-footballer.print_name()
+class Footballer(Athlete):
+    def kick(self):
+        print(self.name, "kicks the ball")
+
+messi = Footballer("Messi")
+messi.run()
+messi.kick()
+print(isinstance(messi, Athlete))
 ```
 
 ```text title="Output"
-Short
-Messi
+Messi is running
+Messi kicks the ball
+True
 ```
 
-- Mỗi object giữ dữ liệu riêng của nó: `HungDan` và `HongPhuc` cùng class `student` nhưng `age`, `GPA` khác nhau
+:::note cần viết
+- Chỉ kế thừa khi con thật sự là một loại của cha. Cho 1 ví dụ kế thừa sai
+- Khi nào không cần class, chỉ cần hàm và dict?
+:::
+
+---
+
+## **VII. Lỗi hay gặp**
+
+### **1/ Quên `self`**
 
 ```python
-class student:
-    def __init__(self, name, age, GPA):
-        self.GPA = GPA
-        self.name = name
-        self.age = age
+class Car:
+    def drive():
+        print("a")
 
-HungDan = student("Hung Dan", 21, 4.0)
-HongPhuc = student("Hong Phuc", 18, 4.0)
+Car().drive()
+```
 
-print("HongPhuc's age: ", HongPhuc.age)
-print("HungDan's GPA: ", HungDan.GPA)
+```text title="Thông báo lỗi"
+Traceback (most recent call last):
+  File "bai.py", line 5, in <module>
+    Car().drive()
+    ~~~~~~~~~~~^^
+TypeError: Car.drive() takes 0 positional arguments but 1 was given
+```
+
+### **2/ Để list ngoài `__init__`**
+
+```python
+class Lop:
+    ds = []
+
+a = Lop()
+b = Lop()
+a.ds.append("An")
+print(b.ds)
 ```
 
 ```text title="Output"
-HongPhuc's age:  18
-HungDan's GPA:  4.0
+['An']
 ```
+
+### **3/ Quên `self.` khi gán**
+
+```python
+class Car:
+    def __init__(self, brand):
+        brand = brand
+
+print(Car("VinFast").brand)
+```
+
+```text title="Thông báo lỗi"
+Traceback (most recent call last):
+  File "bai.py", line 5, in <module>
+    print(Car("VinFast").brand)
+          ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Car' object has no attribute 'brand'
+```
+
+:::note cần viết
+- Giải thích và sửa từng lỗi
+:::
+
+---
+
+## **VIII. Bài mẫu**
+
+***Đề: class `TaiKhoan` có nạp tiền, rút tiền, xem số dư. Rút quá số dư thì báo lỗi.***
+
+***Ý tưởng và code:***
+
+:::note cần viết
+- Viết ý tưởng bằng lời trước, rồi mới tới code
+:::
+
+***Test:***
+
+- Nạp `100`, rút `30`, số dư `70`
+- Rút `500` thì `raise ValueError`, số dư giữ nguyên `70`
+
+---
+
+## **Bài tự luyện**
+
+***Bài 1: đoán output của đoạn code sau.***
+
+```python
+class A:
+    def __init__(self, x):
+        self.x = x
+
+a = A(1)
+b = a
+b.x = 5
+print(a.x)
+```
+
+<details>
+<summary>Xem lời giải</summary>
+
+Chưa viết.
+
+</details>
+
+***Bài 2: thêm method `__str__` cho class `TaiKhoan` để `print(tk)` ra chữ dễ đọc.***
+
+<details>
+<summary>Xem lời giải</summary>
+
+Chưa viết.
+
+</details>
+
+***Bài 3: class `HinhChuNhat` có `dien_tich()` và `chu_vi()`, class `HinhVuong` kế thừa từ nó.***
+
+<details>
+<summary>Xem lời giải</summary>
+
+Chưa viết.
+
+</details>
+
+***Bài 4: class `LopHoc` chứa danh sách sinh viên, có thêm, xóa, tìm bạn điểm cao nhất.***
+
+<details>
+<summary>Xem lời giải</summary>
+
+Chưa viết.
+
+</details>
+
+---
+
+## **Tham khảo**
+
+- [Python Docs, Classes](https://docs.python.org/3/tutorial/classes.html)
+- [Think Python, chương 14, Classes and Functions](https://allendowney.github.io/ThinkPython/chap14.html)
+- [Think Python, chương 15, Classes and Methods](https://allendowney.github.io/ThinkPython/chap15.html)
+- [Think Python, chương 17, Inheritance](https://allendowney.github.io/ThinkPython/chap17.html)
+- [CS50P, tuần 8, Object-Oriented Programming](https://cs50.harvard.edu/python/weeks/8/)
