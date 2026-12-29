@@ -4,10 +4,14 @@
   "link": {
     "type": "generated-index",
     "slug": "/python-tutorials",
-    "description": "Khóa học này của MathAlgo cung cấp cho bạn những kiến thức thực chiến nhất, từ Python cơ bản cho đến Luyện giải bài tập và các Bài toán DSA."
+    "description": "Viết ít code hơn, giải quyết bài toán sâu hơn. Từ nền tảng Python cho đến Rèn tư duy logic và Các bài toán DSA."
   },
   "customProps": {
-    "description": "Khóa học này của MathAlgo cung cấp cho bạn những kiến thức thực chiến nhất, từ Python cơ bản cho đến Luyện giải bài tập và các Bài toán DSA.",
+    "description": "Viết ít code hơn, giải quyết bài toán sâu hơn. Từ nền tảng Python cho đến Rèn tư duy logic và Các bài toán DSA.",
+    "intro": [
+      "Viết ít code hơn, giải quyết bài toán sâu hơn. Từ nền tảng Python cho đến Rèn tư duy logic và Các bài toán DSA.",
+      "Phần kiến thức được đảm bảo bởi những thành viên xuất thân từ các CLB STEM THPT, VNU - HCMUT (Bách Khoa) ngành Cơ điện tử và VNU - HCMUS (KHTN) các ngành Toán, Khoa học Máy tính, Khoa học Dữ liệu."
+    ],
     "image": "img/documents/laptrinhpython.webp"
   }
 }

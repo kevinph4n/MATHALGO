@@ -4,10 +4,14 @@
   "link": {
     "type": "generated-index",
     "slug": "/developer-toolkit",
-    "description": "Những thứ dev nào cũng cần ngoài việc viết code, bắt đầu từ cài đặt công cụ trên Windows và macOS."
+    "description": "Chuẩn hóa công cụ và môi trường làm việc. Nền tảng cần thiết để bạn bắt nhịp mượt mà với mọi dự án và lộ trình học lập trình."
   },
   "customProps": {
-    "description": "Cài đặt C/C++, Python, Jupyter Notebook và Docker trên Windows, macOS.",
+    "description": "Chuẩn hóa công cụ và môi trường làm việc. Nền tảng cần thiết để bạn bắt nhịp mượt mà với mọi dự án và lộ trình học lập trình.",
+    "intro": [
+      "Chuẩn hóa công cụ và môi trường làm việc. Nền tảng cần thiết để bạn bắt nhịp mượt mà với mọi dự án và lộ trình học lập trình.",
+      "Phần kiến thức được đảm bảo bởi những thành viên xuất thân từ các CLB STEM THPT, VNU - HCMUT (Bách Khoa) ngành Cơ điện tử và VNU - HCMUS (KHTN) các ngành Toán, Khoa học Máy tính, Khoa học Dữ liệu."
+    ],
     "image": "img/documents/hanhtrangdeveloper.webp"
   }
 }

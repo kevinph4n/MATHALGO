@@ -4,10 +4,14 @@
   "link": {
     "type": "generated-index",
     "slug": "/cpp-programming",
-    "description": "Khóa học này của MathAlgo cung cấp cho bạn những kiến thức thực chiến nhất, từ Lập trình C cho đến Lập trình C++ và Lập trình Robot / Vi điều khiển.\n\nPhần kiến thức được đảm bảo bởi những thành viên xuất thân từ các CLB STEM, VNU - HCMUT (Bách Khoa) các ngành Điện - Điện tử, Cơ điện tử và VNU - HCMUS (KHTN) các ngành Toán, Khoa học Máy tính, Khoa học Dữ liệu."
+    "description": "Hiểu máy tính từ tầng sát phần cứng. Lộ trình thực chiến xuyên suốt từ nền tảng C/C++ đến những bước đầu của lập trình thi đấu chuyên nghiệp."
   },
   "customProps": {
-    "description": "Khóa học này của MathAlgo cung cấp cho bạn những kiến thức thực chiến nhất, từ Lập trình C cho đến Lập trình C++ và Lập trình Robot / Vi điều khiển.\n\nPhần kiến thức được đảm bảo bởi những thành viên xuất thân từ các CLB STEM, VNU - HCMUT (Bách Khoa) các ngành Điện - Điện tử, Cơ điện tử và VNU - HCMUS (KHTN) các ngành Toán, Khoa học Máy tính, Khoa học Dữ liệu.",
+    "description": "Hiểu máy tính từ tầng sát phần cứng. Lộ trình thực chiến xuyên suốt từ nền tảng C/C++ đến những bước đầu của lập trình thi đấu chuyên nghiệp.",
+    "intro": [
+      "Hiểu máy tính từ tầng sát phần cứng. Lộ trình thực chiến xuyên suốt từ nền tảng C/C++ đến những bước đầu của lập trình thi đấu chuyên nghiệp.",
+      "Phần kiến thức được đảm bảo bởi những thành viên xuất thân từ các CLB STEM THPT, VNU - HCMUT (Bách Khoa) ngành Cơ điện tử và VNU - HCMUS (KHTN) các ngành Toán, Khoa học Máy tính, Khoa học Dữ liệu."
+    ],
     "image": "img/documents/laptrinhccpp.webp"
   }
 }
