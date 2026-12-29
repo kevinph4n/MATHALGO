@@ -10,11 +10,7 @@ hide_title: true
 import DocFolders from '@site/src/components/Documents/DocFolders';
 import PageHero from '@site/src/components/PageHero';
 
-<PageHero title="Góc Học Tập">
-
-Góc Học Tập là nơi các thành viên MathAlgo ghi lại kiến thức cho người đi sau. Phần lớn bài học do ban [Technical Writers](/people) viết, những bạn chọn viết lại bằng tiếng Việt những gì mình đã học và đã làm, kèm ví dụ, bài tập và lời giải, để người sau đi con đường đó nhanh hơn và ít vấp hơn.
-
-</PageHero>
+<PageHero title="Góc Học Tập" />
 
 <DocFolders />
 
