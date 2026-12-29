@@ -170,6 +170,31 @@ export const NOTE_REF_RE = /\[\^([A-Za-z0-9_-]{1,32})\]/g;
 const NOTE_DEF_RE = /^\[\^([A-Za-z0-9_-]{1,32})\]:\s+(\S.{0,1999})$/;
 
 // khối code ```ngon-ngu
+// ===== dấu $$ bị thừa =====
+// thừa 1 dòng $$ là mọi cặp phía sau ghép lệch, văn xuôi bị nuốt vào công thức
+// chỉ coi là thừa khi số $$ còn lại bị lẻ và phần nằm giữa là văn xuôi, bài viết đúng thì không bị ảnh hưởng
+const TEX_TEXT_RE = /\\(?:text[a-z]*|mbox|operatorname|mathrm|tag|label)\*?\s*\{[^{}]*\}/g;
+const VIET_RE = /[\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u01BF\u1EA0-\u1EF9]/;
+const WORDS_RE = /(?:^|\s)[A-Za-z]{2,}(?:[ ,]+[A-Za-z]{2,}){3,}/;
+
+export function looksLikeProse(text) {
+  const s = String(text ?? '').normalize('NFC').replace(TEX_TEXT_RE, ' ');
+  return VIET_RE.test(s) || s.includes('**') || WORDS_RE.test(s);
+}
+
+// from là dòng ngay sau dấu $$ đóng
+export function isStrayMathOpen(lines, from, body) {
+  if (!looksLikeProse(body)) return false;
+  let count = 0;
+  let inFence = false;
+  for (let i = from; i < lines.length; i += 1) {
+    const t = lines[i].trim();
+    if (t.startsWith('```')) inFence = !inFence;
+    else if (!inFence) count += (t.replace(/\\\$/g, '').match(/\$\$/g) || []).length;
+  }
+  return count % 2 === 1;
+}
+
 const CODE_FENCE_RE = /^```\s*([A-Za-z0-9+#-]{0,20})\s*$/;
 
 // block học thuật: ::: theorem Tên tuỳ chọn {#nhan}
@@ -263,6 +288,7 @@ export function parseArticleContent(content, depth = 0) {
     if (trimmed.startsWith('$$')) {
       const rest = trimmed.slice(2);
       let tex = null;
+      let end = i;
       if (rest.length >= 2 && rest.endsWith('$$') && !rest.slice(0, -2).includes('$$')) {
         tex = rest.slice(0, -2);
       } else if (!rest.includes('$$')) {
@@ -272,16 +298,23 @@ export function parseArticleContent(content, depth = 0) {
           if (next.endsWith('$$')) {
             body.push(next.slice(0, -2));
             tex = body.join('\n');
-            i = j;
+            end = j;
             break;
           }
           body.push(lines[j]);
         }
       }
-      if (tex !== null && tex.trim()) {
+      // dòng $$ thừa thì bỏ riêng dòng đó, đọc tiếp như thường
+      if (tex !== null && !rest && isStrayMathOpen(lines, end + 1, tex)) {
         flushParagraph();
         flushList();
-        blocks.push({ type: 'math', tex: tex.trim() });
+        continue;
+      }
+      if (tex !== null) {
+        flushParagraph();
+        flushList();
+        if (tex.trim()) blocks.push({ type: 'math', tex: tex.trim() });
+        i = end;
         continue;
       }
     }

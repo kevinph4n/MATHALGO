@@ -1,15 +1,15 @@
 import React, { createContext, useContext, useMemo, useState } from 'react';
 import Link from '@docusaurus/Link';
 import clsx from 'clsx';
-import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import { NOTE_REF_RE, XREF_RE, splitMath } from '../../lib/articleFormat';
+import { texHtml } from '../../lib/texRender';
 import { InlineMarkdown } from '../Markdown';
 import { CODE_SPAN_RE, codeSpanText } from '../../lib/markdown';
 import styles from './styles.module.css';
 
 const KATEX_OPTIONS = {
-  throwOnError: false, // a typo shows the formula in red instead of crashing the page
+  throwOnError: false, // 1 lệnh lạ thì chỉ lệnh đó đỏ, hỏng cả công thức thì hiện chữ gốc (lib/texRender.js)
   trust: false, // no \href, \includegraphics, raw html
   strict: 'ignore', // vietnamese text inside \text{...}
   output: 'html',
@@ -20,13 +20,7 @@ const KATEX_OPTIONS = {
 // as: thẻ bọc ngoài. Công thức $$..$$ nằm GIỮA đoạn văn / mục danh sách / ghi chú phải dùng 'span' (CSS display: block):
 // <div> trong <p> là HTML sai, trình duyệt tự sửa lại -> trang tĩnh lệch với React (lỗi hydration #418, cả trang vẽ lại)
 export function Formula({ tex, display = false, className, as }) {
-  const html = useMemo(() => {
-    try {
-      return katex.renderToString(tex, { ...KATEX_OPTIONS, displayMode: display });
-    } catch {
-      return null;
-    }
-  }, [tex, display]);
+  const html = useMemo(() => texHtml(tex, { ...KATEX_OPTIONS, displayMode: display }), [tex, display]);
   const Tag = as || (display ? 'div' : 'span');
   if (html === null) {
     return (

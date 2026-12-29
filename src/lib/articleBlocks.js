@@ -1,7 +1,7 @@
 // editor dạng khối: chữ thuần <-> danh sách khối (giữ nguyên từng ký tự người viết gõ)
 // DB vẫn chỉ lưu chữ thuần (cú pháp ở lib/articleFormat.js), editor khối chỉ là lớp giao diện sinh ra chữ đó
 
-import { ENV_NAMES, IMAGE_LINE_RE } from './articleFormat';
+import { ENV_NAMES, IMAGE_LINE_RE, isStrayMathOpen, looksLikeProse } from './articleFormat';
 
 // các loại khối trong bảng "+ Thêm khối" (name = chữ trên nút; khác với block.label = nhãn @ tham chiếu)
 export const BLOCK_TYPES = [
@@ -76,6 +76,128 @@ export function labelFromTitle(title) {
     .slice(0, 40);
 }
 
+// ===== giữ mỗi khối nằm gọn trong chính nó =====
+// chữ của các khối được nối lại thành 1 chuỗi rồi mới tách ra lần nữa (bấm Xem trước rồi quay lại là chạy qua đây)
+// 1 dấu $$, ``` hay ::: để hở trong khối này sẽ nuốt luôn các khối phía sau, nên phải đóng lại trước khi nối
+
+// trong khối Công thức không cần gõ $$, lỡ gõ hay dán cả $$ vào thì bỏ đi
+export function cleanMath(text) {
+  let s = String(text ?? '').trim();
+  while (s.startsWith('$$')) s = s.slice(2).trim();
+  while (s.endsWith('$$')) s = s.slice(0, -2).trim();
+  return s
+    .split('\n')
+    .filter((line) => !/^\s*(?:\$\$)+\s*$/.test(line))
+    .join('\n')
+    .replace(/\$(?=\$)/g, '$ ')
+    .trim();
+}
+
+// dán cả ```python ... ``` vào khối Code thì bỏ cặp ngoài, dòng ``` nằm giữa thì thêm ký tự ẩn để không đóng khối sớm
+function cleanCode(text) {
+  let lines = String(text ?? '').split('\n');
+  if (lines.length > 1 && FENCE.test(lines[0].trim()) && lines[lines.length - 1].trim() === '```') lines = lines.slice(1, -1);
+  return lines.map((line) => (line.trim() === '```' ? `\u200b${line.trim()}` : line)).join('\n');
+}
+
+// nội dung khối Định lý, Chứng minh... : bỏ dòng ::: thừa, đóng nốt ``` và ::: còn hở
+function closeEnv(text) {
+  const out = [];
+  let level = 0;
+  let inFence = false;
+  for (const line of String(text ?? '').split('\n')) {
+    const t = line.trim();
+    if (t.startsWith('```')) inFence = !inFence;
+    else if (!inFence && ENV_OPEN.test(t)) level += 1;
+    else if (!inFence && t === ':::') {
+      if (level === 0) continue;
+      level -= 1;
+    }
+    out.push(line);
+  }
+  if (inFence) out.push('```');
+  for (; level > 0; level -= 1) out.push(':::');
+  return out.join('\n');
+}
+
+function closeParagraph(text) {
+  const lines = text.replace(/\n{2,}/g, '\n').split('\n');
+  const out = [];
+  // dấu đóng bị thừa thì dính vào cuối dòng trên, vẫn còn chữ mà không mở ra khối mới
+  const glue = (mark) => {
+    const last = out.length ? out[out.length - 1].trim() : '';
+    if (last && !last.startsWith(mark) && !last.endsWith(mark)) out[out.length - 1] = `${out[out.length - 1].trimEnd()} ${mark}`;
+  };
+  for (let i = 0; i < lines.length; i += 1) {
+    const t = lines[i].trim();
+    const rest = lines.slice(i + 1);
+    const hasMore = rest.some((line) => line.trim());
+
+    if (FENCE.test(t)) {
+      const close = rest.findIndex((line) => line.trim() === '```');
+      if (close >= 0) {
+        out.push(...lines.slice(i, i + close + 2));
+        i += close + 1;
+        continue;
+      }
+      if (t === '```' && !hasMore && out.length) {
+        glue(t);
+        return out.join('\n');
+      }
+      out.push(...lines.slice(i), '```');
+      return out.join('\n');
+    }
+
+    if (ENV_OPEN.test(t)) {
+      let level = 1;
+      let inFence = false;
+      let close = -1;
+      for (let j = 0; j < rest.length && close < 0; j += 1) {
+        const u = rest[j].trim();
+        if (u.startsWith('```')) inFence = !inFence;
+        else if (!inFence && ENV_OPEN.test(u)) level += 1;
+        else if (!inFence && u === ':::') {
+          level -= 1;
+          if (level === 0) close = j;
+        }
+      }
+      if (close >= 0) {
+        out.push(...lines.slice(i, i + close + 2));
+        i += close + 1;
+        continue;
+      }
+      out.push(lines[i], closeEnv(rest.join('\n')), ':::');
+      return out.join('\n');
+    }
+
+    if (t.startsWith('$$') && !t.slice(2).includes('$$')) {
+      const close = rest.findIndex((line) => line.trim().endsWith('$$'));
+      if (close >= 0) {
+        out.push(...lines.slice(i, i + close + 2));
+        i += close + 1;
+        continue;
+      }
+      if (t === '$$') {
+        if (hasMore && !looksLikeProse(rest.join('\n'))) {
+          out.push(...lines.slice(i), '$$');
+          return out.join('\n');
+        }
+        glue(t);
+        continue;
+      }
+      if (looksLikeProse(rest.join('\n'))) {
+        out.push(`${lines[i].replace(/\s+$/, '')}$$`);
+        continue;
+      }
+      out.push(...lines.slice(i), '$$');
+      return out.join('\n');
+    }
+
+    out.push(lines[i]);
+  }
+  return out.join('\n');
+}
+
 // chữ thuần -> { blocks, notes: { id: text } }
 // mỗi khối giữ nguyên chữ gốc (danh sách "- ", công thức $..$, link... nằm nguyên trong đoạn văn)
 export function textToBlocks(content) {
@@ -130,7 +252,7 @@ export function textToBlocks(content) {
 
     if (t.startsWith('$$')) {
       const rest = t.slice(2);
-      if (rest.length >= 2 && rest.endsWith('$$')) {
+      if (rest.length >= 2 && rest.endsWith('$$') && !rest.slice(0, -2).includes('$$')) {
         flush();
         blocks.push(makeBlock({ type: 'math', text: rest.slice(0, -2).trim(), oneLine: true }));
         continue;
@@ -147,6 +269,11 @@ export function textToBlocks(content) {
             break;
           }
           body.push(lines[j]);
+        }
+        // bài cũ đã lỡ có dòng $$ thừa thì bỏ riêng dòng đó, các đoạn phía sau tự về đúng chỗ
+        if (closed && !rest && isStrayMathOpen(lines, j + 1, body.join('\n'))) {
+          flush();
+          continue;
         }
         if (closed) {
           flush();
@@ -192,17 +319,19 @@ export function blocksToText(blocks, notes = {}) {
   const parts = [];
   for (const b of blocks) {
     if (b.type === 'p') {
-      if (b.text.trim()) parts.push(b.text.replace(/\n{2,}/g, '\n'));
+      const text = closeParagraph(b.text);
+      if (text.trim()) parts.push(text);
     } else if (b.type === 'h2' || b.type === 'h3') {
       parts.push(`${b.type === 'h2' ? '##' : '###'} ${b.text.replace(/\n/g, ' ').trim()}`);
     } else if (b.type === 'env') {
       const title = b.title.replace(/\n/g, ' ').trim();
       const label = b.kind !== 'proof' && b.label ? ` {#${b.label}}` : '';
-      parts.push(`::: ${b.kind}${title ? ` ${title}` : ''}${label}\n${b.text}\n:::`);
+      parts.push(`::: ${b.kind}${title ? ` ${title}` : ''}${label}\n${closeEnv(b.text)}\n:::`);
     } else if (b.type === 'math') {
-      parts.push(b.oneLine && !b.text.includes('\n') ? `$$${b.text}$$` : `$$\n${b.text}\n$$`);
+      const tex = cleanMath(b.text);
+      if (tex) parts.push(b.oneLine && !tex.includes('\n') ? `$$${tex}$$` : `$$\n${tex}\n$$`);
     } else if (b.type === 'code') {
-      parts.push(`\`\`\`${b.lang || 'text'}\n${b.text}\n\`\`\``);
+      parts.push(`\`\`\`${b.lang || 'text'}\n${cleanCode(b.text)}\n\`\`\``);
     } else if (b.type === 'image') {
       parts.push(`[hình ${b.name}${b.caption.trim() ? ` | ${b.caption.replace(/[\]\n]/g, ' ').trim()}` : ''}]`);
     }

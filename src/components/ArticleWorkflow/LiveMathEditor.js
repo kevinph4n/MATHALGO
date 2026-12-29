@@ -1,7 +1,7 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef } from 'react';
 import clsx from 'clsx';
-import katex from 'katex';
 import 'katex/dist/katex.min.css';
+import { texHtml } from '../../lib/texRender';
 import { findMathRanges } from '../../lib/latexRecommend';
 import styles from './styles.module.css';
 
@@ -13,11 +13,7 @@ const KATEX_LIVE_OPTIONS = {
 };
 
 function renderMathHtml(tex, display) {
-  try {
-    return katex.renderToString(tex, { ...KATEX_LIVE_OPTIONS, displayMode: display });
-  } catch {
-    return null;
-  }
+  return texHtml(tex, { ...KATEX_LIVE_OPTIONS, displayMode: display });
 }
 
 // Công thức nào đóng kín và con trỏ KHÔNG nằm bên trong -> thu gọn thành KaTeX

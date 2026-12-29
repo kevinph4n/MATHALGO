@@ -1,6 +1,5 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import clsx from 'clsx';
-import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import {
   BLOCK_TYPES,
@@ -8,12 +7,14 @@ import {
   NOTEABLE,
   blockLabel,
   blocksToText,
+  cleanMath,
   labelFromTitle,
   makeBlock,
   nextNoteId,
   noteLayout,
   textToBlocks,
 } from '../../lib/articleBlocks';
+import { texHtml } from '../../lib/texRender';
 import { publicImageUrl } from '../../lib/articleImageUpload';
 import { analyzeLatexContext, getTextareaCaretCoords } from '../../lib/latexRecommend';
 import { LatexRecommendPopup, LatexToolbox } from './LatexAssist';
@@ -29,13 +30,7 @@ const KATEX_BLOCK_OPTIONS = {
 };
 
 function MathBlockPreview({ tex, onOpen }) {
-  const html = useMemo(() => {
-    try {
-      return katex.renderToString(tex, KATEX_BLOCK_OPTIONS);
-    } catch {
-      return null;
-    }
-  }, [tex]);
+  const html = useMemo(() => texHtml(cleanMath(tex), KATEX_BLOCK_OPTIONS), [tex]);
   return (
     <div
       role="button"
@@ -49,7 +44,14 @@ function MathBlockPreview({ tex, onOpen }) {
           onOpen();
         }
       }}>
-      {html !== null ? <span dangerouslySetInnerHTML={{ __html: html }} /> : <code>{tex}</code>}
+      {html !== null ? (
+        <span dangerouslySetInnerHTML={{ __html: html }} />
+      ) : (
+        <span className={styles.mathBroken}>
+          <strong>Công thức này gõ chưa đúng, bấm vào để sửa</strong>
+          <code>{tex}</code>
+        </span>
+      )}
     </div>
   );
 }

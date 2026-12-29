@@ -1558,6 +1558,24 @@
   background: color-mix(in srgb, var(--ifm-color-primary) 12%, var(--ifm-background-surface-color));
 }
 
+.mathBroken {
+  display: block;
+  text-align: left;
+}
+
+.mathBroken strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--ifm-color-danger);
+  font-size: 0.85rem;
+}
+
+.mathBroken code {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .liveMathInline :global(.katex),
 .liveMathDisplay :global(.katex) {
   font-size: 1.05em;
