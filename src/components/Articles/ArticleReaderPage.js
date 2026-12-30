@@ -16,6 +16,7 @@ import AdminDeleteArticle from '../ArticleWorkflow/AdminDeleteArticle';
 import StarButton from './StarButton';
 import { ArticleEngageBar, CommentDrawer, useArticleEngagement } from './ArticleEngagement';
 import CiteBox from './CiteBox';
+import ArticlePaper from '../ArticlePaper';
 import VersionHistory, { VersionBanner } from './VersionHistory';
 import styles from './styles.module.css';
 
@@ -159,6 +160,10 @@ export default function ArticleReaderPage({ id, version = '', initial = null }) 
   const isPublic = Boolean(article) && (!article.status || article.status === 'published');
   const [commentsOpen, setCommentsOpen] = useState(false);
   const engagement = useArticleEngagement(article?.id, status === 'ready' && isPublic);
+  // run = 0: chưa ai bấm nút PDF nên chưa dựng bản in
+  const [pdf, setPdf] = useState({ run: 0, busy: false, failed: false });
+  const exportPdf = () => setPdf((cur) => (cur.busy ? cur : { run: cur.run + 1, busy: true, failed: false }));
+  const onPdfDone = (ok) => setPdf((cur) => ({ ...cur, busy: false, failed: !ok }));
   const hashMatch = /^#comment-(\d+)$/.exec(location.hash || '');
   const highlightCommentId = hashMatch ? Number(hashMatch[1]) : null;
 
@@ -245,6 +250,8 @@ export default function ArticleReaderPage({ id, version = '', initial = null }) 
                     version={viewing}
                     engagement={engagement}
                     onOpenComments={() => setCommentsOpen(true)}
+                    onPdf={exportPdf}
+                    pdfBusy={pdf.busy}
                   />
                 ) : null
               }
@@ -270,6 +277,8 @@ export default function ArticleReaderPage({ id, version = '', initial = null }) 
                       version={viewing}
                       engagement={engagement}
                       onOpenComments={() => setCommentsOpen(true)}
+                      onPdf={exportPdf}
+                      pdfBusy={pdf.busy}
                     />
                   )}
                   {isPublic && <CiteBox article={article} info={info} version={viewing} />}
@@ -279,6 +288,17 @@ export default function ArticleReaderPage({ id, version = '', initial = null }) 
                 </>
               }
             />
+            {isPublic && pdf.run > 0 && (
+              <ArticlePaper article={article} info={info} version={viewing} run={pdf.run} onDone={onPdfDone} />
+            )}
+            {pdf.failed && (
+              <div role="alert" className={styles.pdfError}>
+                Trình duyệt này không lưu PDF được. Bạn mở bài bằng Chrome hoặc Safari rồi bấm lại nút PDF nha.
+                <button type="button" onClick={() => setPdf((cur) => ({ ...cur, failed: false }))}>
+                  Đóng
+                </button>
+              </div>
+            )}
             {isPublic && (
               <CommentDrawer
                 open={commentsOpen}

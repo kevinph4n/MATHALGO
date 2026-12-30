@@ -50,6 +50,14 @@ function SidenoteRef({ id, raw }) {
   const [open, setOpen] = useState(false);
   const note = doc && doc.notes && doc.notes[id];
   if (!note) return raw;
+  // bản PDF không bấm mở được, số trỏ xuống mục Chú thích cuối bài
+  if (doc.paper) {
+    return (
+      <sup>
+        <a href={`#paper-note-${note.num}`}>{note.num}</a>
+      </sup>
+    );
+  }
   return (
     <span className={styles.snWrap}>
       <button
@@ -73,6 +81,7 @@ function CrossRef({ label, raw }) {
   const doc = useContext(SidenoteContext);
   const ref = doc && doc.refs && doc.refs[label];
   if (!ref) return raw;
+  if (doc.paper) return <a href={`#${ref.id}`}>{ref.display}</a>;
   return (
     <a href={`#${ref.id}`} className={styles.xref}>
       {ref.display}

@@ -1,0 +1,321 @@
+/* bản in kiểu paper, chữ Latin Modern giống LaTeX. Giấy phép font nằm trong thư mục fonts */
+@font-face {
+  font-family: 'MathAlgo Paper';
+  src: url('./fonts/ma-paper-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'MathAlgo Paper';
+  src: url('./fonts/ma-paper-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'MathAlgo Paper';
+  src: url('./fonts/ma-paper-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'MathAlgo Paper';
+  src: url('./fonts/ma-paper-bolditalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'MathAlgo Paper Mono';
+  src: url('./fonts/ma-paper-mono.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+
+.paper {
+  --paper-side: 27mm;
+  position: relative;
+  box-sizing: border-box;
+  width: 210mm;
+  padding: 0 var(--paper-side);
+  background: #fff;
+  color: #000;
+  font-family: 'MathAlgo Paper', KaTeX_Main, KaTeX_AMS, 'Times New Roman', serif;
+  font-size: 11pt;
+  line-height: 1.32;
+  text-align: justify;
+  overflow-wrap: break-word;
+  orphans: 2;
+  widows: 2;
+}
+
+/* trên màn hình vẫn dàn trang đủ bề rộng để đo công thức, chỉ là không ai thấy */
+@media screen {
+  .paper {
+    position: fixed;
+    top: 0;
+    left: -400mm;
+    height: 100px;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media print {
+  .paper {
+    width: 100%;
+    max-width: 210mm;
+    margin: 0 auto;
+  }
+}
+
+.paper p {
+  margin: 0;
+  text-indent: 1.5em;
+  white-space: pre-line;
+}
+
+.paper .flush {
+  text-indent: 0;
+}
+
+.paper a {
+  color: #00246b;
+  text-decoration: none;
+}
+
+.paper strong {
+  font-weight: 700;
+}
+
+.paper code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: 'MathAlgo Paper Mono', KaTeX_Typewriter, 'Courier New', monospace;
+  font-size: 0.95em;
+}
+
+.paper :global(.ma-link-host) {
+  color: #555;
+  font-size: 0.8em;
+}
+
+.paper :global(.ma-link-blocked) {
+  color: #555;
+}
+
+/* mã bài dựng dọc lề trái trang đầu */
+.stamp {
+  position: absolute;
+  top: 0;
+  left: 9mm;
+  height: 225mm;
+  color: #777;
+  font-size: 15pt;
+  line-height: 1;
+  text-align: center;
+  white-space: pre;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.head {
+  margin: 4mm 0 9mm;
+  text-align: center;
+}
+
+.head h1 {
+  margin: 0 0 6mm;
+  color: #000;
+  font-family: inherit;
+  font-size: 17pt;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.authors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1mm 10mm;
+  font-size: 12pt;
+}
+
+.date {
+  margin-top: 3mm;
+  font-size: 12pt;
+}
+
+.outdated {
+  margin-top: 3mm;
+  font-size: 10pt;
+  font-style: italic;
+}
+
+.abstract {
+  margin: 0 9mm 8mm;
+  font-size: 10pt;
+}
+
+.abstractLabel {
+  margin-bottom: 1.5mm;
+  font-weight: 700;
+  text-align: center;
+}
+
+.paper .heading {
+  margin: 6mm 0 2.5mm;
+  color: #000;
+  font-family: inherit;
+  font-size: 14pt;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-align: left;
+  break-after: avoid;
+}
+
+.paper h3.heading {
+  margin: 4.5mm 0 2mm;
+  font-size: 12pt;
+}
+
+.headingNo {
+  margin-right: 1em;
+}
+
+.paper ul,
+.paper ol {
+  margin: 2mm 0;
+  padding-left: 2em;
+}
+
+.paper li {
+  margin: 0 0 1mm;
+  white-space: pre-line;
+}
+
+.paper li::marker {
+  color: #000;
+}
+
+.env {
+  margin: 3mm 0;
+}
+
+.envItalic {
+  font-style: italic;
+}
+
+.envHead {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.envTitle {
+  font-weight: 400;
+}
+
+.proofHead {
+  font-style: italic;
+}
+
+.qed {
+  display: block;
+  width: 2.2mm;
+  height: 2.2mm;
+  margin: -3.6mm 0 1.4mm auto;
+  border: 0.4pt solid #000;
+  break-before: avoid;
+}
+
+.math {
+  margin: 2.5mm 0;
+  break-inside: avoid;
+}
+
+.paper :global(.katex) {
+  font-size: 1.04em;
+  white-space: normal;
+}
+
+.paper :global(.katex-display) {
+  margin: 0;
+  break-inside: avoid;
+}
+
+.paper :global(.katex-display > .katex) {
+  white-space: nowrap;
+}
+
+.paper [class*='mathInlineDisplay'] {
+  margin: 2mm 0;
+  overflow: visible;
+  text-indent: 0;
+}
+
+.code {
+  margin: 3mm 0;
+  padding: 2mm 0;
+  border: 0;
+  border-top: 0.4pt solid #000;
+  border-bottom: 0.4pt solid #000;
+  border-radius: 0;
+  background: none;
+  color: #000;
+  line-height: 1.3;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+.paper .code code {
+  font-size: 9pt;
+  white-space: inherit;
+}
+
+.figure {
+  margin: 5mm 0;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.figure img {
+  max-width: 100%;
+  max-height: 170mm;
+}
+
+.figure img[hidden] {
+  display: none;
+}
+
+.figure figcaption {
+  margin-top: 2mm;
+  font-size: 10pt;
+}
+
+.backMatter {
+  font-size: 10pt;
+}
+
+.backMatter p {
+  margin-bottom: 1.5mm;
+}
+
+.paper .ragged {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.hash code {
+  font-size: 8pt;
+}

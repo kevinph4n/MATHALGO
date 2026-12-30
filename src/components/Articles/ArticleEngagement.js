@@ -238,6 +238,17 @@ export function useArticleEngagement(articleId, enabled) {
 /**
  * Nút chia sẻ bài viết: copy link, Facebook, LinkedIn, X, hoặc Share gốc trên thiết bị.
  */
+function PdfIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+      <path d="M14 2v6h6" />
+      <path d="M12 12v6" />
+      <path d="m9 15 3 3 3-3" />
+    </svg>
+  );
+}
+
 function ShareControl({ articleId, title, version = '', compact = false }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -358,6 +369,8 @@ export function ArticleEngageBar({
   version = '',
   engagement,
   onOpenComments,
+  onPdf = null,
+  pdfBusy = false,
   compact = false,
 }) {
   const loginTo = `/login?next=${encodeURIComponent(articlePath(articleId, version))}`;
@@ -420,6 +433,18 @@ export function ArticleEngageBar({
             <span>Bình luận</span>
             <span className={styles.engageCount}>{formatCount(commentCount)}</span>
           </button>
+
+          {onPdf && (
+            <button
+              type="button"
+              className={clsx(styles.engageBtn, compact && styles.engageBtnCompact)}
+              title="Lưu bài này thành PDF"
+              disabled={pdfBusy}
+              onClick={onPdf}>
+              <PdfIcon />
+              <span>{pdfBusy ? 'Đang dàn trang...' : 'PDF'}</span>
+            </button>
+          )}
 
           <ShareControl articleId={articleId} title={title} version={version} compact={compact} />
         </div>
