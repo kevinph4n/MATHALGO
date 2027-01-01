@@ -11,6 +11,10 @@
 
 - thế là lúc sau chốt được tên mathalgo.com ngon vch =))))
 
+![alt text](img/image-7.png)
+
+và đây là giao diện đầu tiên của web =)))
+
 ---
 
 ### ***14/11/2026: tech lúc đầu***
@@ -27,6 +31,23 @@
 - sau đó thì là một bước khá quan trọng mà web vẫn chủ yếu chạy tới giờ nhờ nó là tụi tui bắt đầu áp database vô web dùng postgres (supabase)
 - database này sẽ quản các mục về people, articles, projects, competitions (quản gần hết). nên muốn quản lý những mục này thì phải được add vào database của mathalgo
 - trong đó mục people là mới thêm gần đây nhất (tính tới 14/11/2026) để tụi tui list ra contributors đồ (ăn theo ura lab jajajajja) (với làm để nhìn mathalgo nó tuff jajajaja)
+
+---
+
+### ***15/11/2026: Những bất đồng đầu tiên***
+
+Đôi khi những lúc làm việc ban đầu khi chưa hiểu ý nhau lại dễ gợi lên nhiều bất đồng nhất
+
+![alt text](img/image-8.png)
+
+![alt text](img/image-9.png)
+
+![alt text](img/image-10.png)
+
+![alt text](img/image-11.png)
+
+![alt text](img/image-12.png)
+
 
 ---
 
